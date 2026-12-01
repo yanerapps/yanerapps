@@ -1,0 +1,96 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Privacy Policy — Stepmend';
+const description = 'Privacy policy for Stepmend (com.yanerapps.stepmend), an Android app by Yaner Apps that adds walks your phone missed to Health Connect.';
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="Stepmend navigation" class="product-nav">
+      <a href="/privacy">Privacy by app</a> <span aria-hidden="true">/</span> Stepmend
+    </nav>
+    <div class="prose-header">
+      <h1>Privacy Policy</h1>
+      <p class="lede">Stepmend for Android (<code>com.yanerapps.stepmend</code>)</p>
+      <div class="meta">
+        <span>Effective: from Stepmend&rsquo;s release on Google Play</span>
+        <span>&middot;</span>
+        <span>Updated: 1 Dec 2026</span>
+      </div>
+    </div>
+
+    <p>This policy explains what Stepmend does with your data. Stepmend is made by Yaner Apps, an independent developer studio ("we", "us").</p>
+    <div class="card">
+      <p><strong>In short:</strong> Stepmend has no user accounts and no servers of our own. The walks you add, your height and your settings stay on your device and in Health Connect on your device. Google AdMob receives data for advertising in the free version, and Google Play handles purchases. No Health Connect data is ever sent to an advertising service. We never sell your personal information.</p>
+    </div>
+    <h2>1. Data that stays on your device</h2>
+    <p>The following is stored in the app's private storage and is never transmitted to us; we operate no server and have no way to read it:</p>
+    <ul>
+      <li>The entries you add (step count, time, activity, speed, estimated distance)</li>
+      <li>Your height, which is used only to estimate stride length and distance</li>
+      <li>App settings (default activity and speeds, appearance) and ad pacing counters</li>
+    </ul>
+    <p>You can delete entries in the app at any time. Uninstalling the app removes this data from the app, but not steps already written to Health Connect (section 2).</p>
+    <h2>2. Health Connect</h2>
+    <p>Stepmend writes the steps you enter to Health Connect on your device, together with an estimated distance and a walking or running exercise session for the same time. It reads your step total from Health Connect to show today's total, how many of your added steps Health Connect counted, and whether entries it wrote are still there. It reads no other kind of health data, and it never reads or writes your weight or height.</p>
+    <p>Data in Health Connect is managed by Health Connect on your device and by the other apps you allow to read it. Uninstalling Stepmend does not delete steps it already wrote; delete them in Records before uninstalling, or delete them in Health Connect.</p>
+    <p>Stepmend's use and transfer of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements. Health Connect data is never sent to us, to Google AdMob, or to any other third party.</p>
+    <h2>3. Advertising</h2>
+    <p>The free version shows ads supplied by Google AdMob:</p>
+    <ul>
+      <li><strong>Banner ads:</strong> at the bottom of the Records and Settings screens. Never on the screen where you add steps, the result after saving, the first-launch screen or the home-screen widget.</li>
+      <li><strong>Interstitial ads:</strong> may appear only after you close the result shown after a successful save, never during the first three saves, at most once every three saves and at most once each time you open the app.</li>
+      <li><strong>Rewarded ads:</strong> never forced on you; they play only after you tap "Watch an ad for 1 ad-free hour" in Settings.</li>
+    </ul>
+    <p>No ad ever appears before, or as a condition of, adding, editing or deleting steps. No ads are shown while Pro is active or during an ad-free hour.</p>
+    <p>We use Google AdMob only, with no other ad network or mediation layer, and we have not added any analytics or crash-reporting SDK of our own. AdMob collects its own data to show, measure and protect ads: your advertising ID and app set ID, your IP address, information about your device and the app, ad interactions, and diagnostics. We never attach health data, step counts or anything you enter in the app to an ad request.</p>
+    <h3>Consent (EEA, UK and Switzerland)</h3>
+    <p>If you are in the European Economic Area, the United Kingdom or Switzerland, the app asks for your consent before ads are requested, using Google's certified User Messaging Platform. You can review or change your choice at any time under Settings → Ad privacy options. If you decline, the app remains fully usable; Google may still show limited, non-personalised ads.</p>
+    <h3>US state privacy laws</h3>
+    <p>We do not sell your personal information, and we do not share it for cross-context behavioural advertising in exchange for money. Residents of US states with applicable privacy laws are shown a notice with an opt-out choice, delivered through the same Ad privacy options screen.</p>
+    <h3>Controlling the advertising ID</h3>
+    <p>Android lets you reset or delete your advertising ID at any time under Settings → Privacy → Ads (the exact path varies by device). Deleting it stops personalised advertising system-wide. Google's handling of ad data is governed by the Google Privacy Policy; see also how Google uses data in AdMob.</p>
+    <h2>4. Purchases and subscriptions</h2>
+    <p>Pro is optional and only removes ads. It is sold and billed entirely by Google Play, as a monthly or yearly subscription or a one-time purchase. Google Play takes the payment; we never receive your card number, billing address or other payment details, and the app has no server that receives your purchases. Google Play gives us order records for our sales in the Play Console, which we use only for accounting, refunds and support.</p>
+    <p>To unlock Pro, the app asks Google Play which purchases you own and keeps a note that Pro is active, with the time it was last confirmed, in private storage on your device, so it keeps working while you are offline. After a reinstall or on a new device, the app checks with Google Play again; you can also tap Restore purchases. Cancellations, refunds and changes of payment method are handled by Google Play under your Google account, governed by the Google Payments Privacy Notice.</p>
+    <h2>5. Android backup</h2>
+    <p>If Android backup is turned on, the app's data on your device (entries, settings including your height) may be included in your Google backup, which Google manages under your Google account, not us.</p>
+    <h2>6. What we do not do</h2>
+    <ul>
+      <li>No user accounts, sign-in or profiles</li>
+      <li>No servers operated by us, and therefore no copy of your data held by us</li>
+      <li>No analytics or crash-reporting SDKs added by us</li>
+      <li>No sale of personal information</li>
+      <li>No use of Health Connect data for advertising, and no transfer of it to anyone</li>
+    </ul>
+    <h2>7. Children</h2>
+    <p>Stepmend is intended for adults. It is not directed to children, and we do not knowingly collect data from children. Its Google Play target audience is set to adults only.</p>
+    <h2>8. Data retention and deletion</h2>
+    <p>Your data lives on your device, so you control its lifetime: delete entries in Records, delete steps in Health Connect, or uninstall the app. There is nothing for us to delete on our side, since we hold nothing. Data held by Google as a result of advertising or purchases is subject to Google's own retention practices.</p>
+    <h2>9. Security</h2>
+    <p>Network requests made by the Google SDKs use HTTPS. Local data is kept in the app's private storage, which other apps cannot read on a non-rooted device.</p>
+    <h2>10. Additional information for the EEA, UK and Switzerland</h2>
+    <p><strong>Controller:</strong> Yaner Yang, publishing as Yaner Apps, reachable at <a href={mailto()}>{studio.email}</a>. Google acts as an independent controller for the data it receives through AdMob and Google Play, under its own policies.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Purpose</th><th>Data</th><th>Legal basis</th></tr></thead>
+        <tbody>
+          <tr><td>Providing Pro you bought</td><td>Google Play purchase status</td><td>Necessary to perform the contract (Art. 6(1)(b) GDPR)</td></tr>
+          <tr><td>Personalised ads, and storing or reading ad identifiers on your device</td><td>Advertising ID, app set ID, IP address, ad interactions</td><td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Ad privacy options</td></tr>
+          <tr><td>Non-personalised ads, ad measurement and fraud prevention</td><td>IP address, device and app information, ad interactions, diagnostics</td><td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td></tr>
+          <tr><td>Answering your emails</td><td>Your email address and message</td><td>Legitimate interests in responding to you (Art. 6(1)(f)); correspondence is deleted once the matter is closed, within 12 months at the latest</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Data that stays on your device and in Health Connect (sections 1 and 2) is not processed by us at all. We make no decisions based solely on automated processing that have legal or similarly significant effects on you; with your consent, Google may use ad data to personalise the ads you see.</p>
+    <p><strong>International transfers:</strong> Google may process data in the United States and other countries, relying on the EU-U.S. Data Privacy Framework, its UK Extension and the Swiss-U.S. Data Privacy Framework, and on Standard Contractual Clauses where needed.</p>
+    <h2>11. Your rights</h2>
+    <p>Depending on where you live, you may have rights to access, correct, delete or port your personal data, or to object to certain processing. Since the app stores your data only on your device, you can exercise these rights directly in the app and in Health Connect. For advertising data held by Google, use Ad privacy options in the app and Google's own controls. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.</p>
+    <h2>12. Changes to this policy</h2>
+    <p>If this policy changes, the updated version is published on this page with a new "Updated" date. Material changes affecting how data is shared are also noted in the app's release notes.</p>
+    <h2>13. Contact</h2>
+    <p>Yaner Apps — <a href={mailto()}>{studio.email}</a></p>
+  </div>
+</Layout>
