@@ -1,7 +1,7 @@
 /** The studio and its apps, described once for every page that names them. */
 export const studio = {
   name: 'Yaner Apps',
-  email: 'yanerapps@gmail.com',
+  email: 'support@yanerapps.com',
   url: 'https://yanerapps.com/',
 } as const;
 

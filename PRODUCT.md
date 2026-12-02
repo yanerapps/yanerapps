@@ -34,7 +34,7 @@ A small studio that builds native apps per platform and looks after each one unt
 
 - Visitors usually arrive from a Google Play listing link, on a phone.
 - Each app has `/<app>/privacy` and `/<app>/support`; these URLs are given to Google Play and must stay stable.
-- Support happens by email (`yanerapps@gmail.com`); support pages prefill a bug-report template.
+- Support happens by email (`support@yanerapps.com`); support pages prefill a bug-report template.
 - English only; former `/zh` addresses redirect to English pages.
 
 ## Capabilities and Constraints
