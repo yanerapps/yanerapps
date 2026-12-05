@@ -3,7 +3,7 @@ import Layout from '../../studio/layouts/Layout.astro';
 import { mailto, studio } from '../../apps/registry';
 
 const title = 'Privacy Policy — Tunedot';
-const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), an offline music player for Android by Yaner Apps.';
+const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), a music player for the music files on your Android phone, by Yaner Apps.';
 ---
 
 <Layout title={title} description={description}>
@@ -17,12 +17,12 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), an offl
       <div class="meta">
         <span>Effective: from Tunedot&rsquo;s release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 18 Nov 2026</span>
+        <span>Updated: 5 Dec 2026</span>
       </div>
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> Tunedot has no ads, no analytics, no crash reporting and no account. The app itself has no internet permission, so it cannot send anything to us or to anyone else.</p>
+      <p><strong>In short:</strong> Tunedot has no account, no analytics and no crash reporting, and no servers of our own. Your music, library, playlists, places and listening history stay on your phone. The free version shows ads from Google AdMob, which needs the internet; if you buy Tunedot Pro, Google Play processes the purchase and payment, and we never see your payment details. We never sell your personal information.</p>
     </div>
 
     <p>
@@ -35,15 +35,79 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), an offl
       <li><strong>Playlists, Favorites, the Queue and Places</strong>, where you stopped in each album, playlist, folder and long track.</li>
       <li><strong>Listening history</strong>: play counts and Recently played. Clear listening history in Settings removes them.</li>
       <li><strong>Settings.</strong></li>
+      <li><strong>Your Pro status</strong> and, if you watched an ad for an hour of Pro, when that hour ends.</li>
     </ul>
     <p>
       Uninstalling Tunedot removes everything it stored on your phone. Your music files are not touched.
     </p>
+    <h2>Data sent to Google</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Recipient</th>
+            <th>What is sent</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google AdMob and the Google User Messaging Platform (free version only)</td>
+            <td>Your advertising ID (AAID) and app set ID, your IP address (from which Google may estimate a general location), device and app information, ad interactions, SDK diagnostics, and your consent choices</td>
+            <td>To request and display banner and rewarded ads, and to record your consent</td>
+          </tr>
+          <tr>
+            <td>Google Play Billing</td>
+            <td>Your purchase of Tunedot Pro or your subscription to it</td>
+            <td>To sell Pro, confirm that you own it or that your subscription is active, and help Google detect fraud</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Your music, library, playlists, places, listening history and settings are never sent to Google or to any advertising service.
+    </p>
+
+    <h2>Advertising</h2>
+    <p>The free version of Tunedot shows ads supplied by Google AdMob:</p>
+    <ul>
+      <li><strong>One banner</strong> at the bottom of Home, Albums and Library and the pages opened from them. Never in the player, the queue, search, settings, the notification, the lock screen or the widgets.</li>
+      <li><strong>Rewarded ads:</strong> never forced on you. One plays only after you tap "Watch an ad for 1 hour of Pro" on the Tunedot Pro page.</li>
+    </ul>
+    <p>
+      Tunedot shows no full-screen ads you didn't ask for, no ads on a timer, and none that interrupt playback. During an hour of Pro from an ad no banner is shown. Once you buy or subscribe to Pro, Tunedot shows no ads and does not start the ad SDK.
+    </p>
+    <p>
+      We use Google AdMob only, with no other ad network or mediation layer, and we have not added any analytics or crash-reporting SDK. The Google SDKs collect their own diagnostics, which we do not receive.
+    </p>
+
+    <h3>Consent (EEA, UK, and Switzerland)</h3>
+    <p>
+      If you are in the European Economic Area, the United Kingdom, or Switzerland, Tunedot asks for your consent before ads are requested, using Google's certified User Messaging Platform. You can review or change your choice at any time under <strong>Settings &rarr; Ad privacy choices</strong>. If you decline, the app remains fully usable; Google may still show limited, non-personalised ads, and the hour of Pro from an ad is not offered while ads cannot be requested.
+    </p>
+
+    <h3>US state privacy laws</h3>
+    <p>
+      We do not sell your personal information, and we do not share it for cross-context behavioural advertising in exchange for money. Residents of US states with applicable privacy laws are shown a notice with an opt-out choice, delivered through the same Ad privacy choices screen.
+    </p>
+
+    <h3>Controlling the advertising ID</h3>
+    <p>
+      Android lets you reset or delete your advertising ID at any time under <strong>Settings &rarr; Privacy &rarr; Ads</strong> (the exact path varies by device). Deleting it stops personalised advertising system-wide.
+    </p>
+    <p>
+      Google's handling of ad data is governed by the
+      <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>; see also
+      <a href="https://support.google.com/admob/answer/6128543" rel="noopener" target="_blank">how Google uses data in AdMob</a>.
+    </p>
+
     <h2>Permissions</h2>
     <ul>
       <li><strong>Audio files</strong>, to find and play your music. Tunedot does not ask for access to all files.</li>
       <li><strong>Notifications</strong>, for the playback controls. Refusing it never stops playback.</li>
       <li><strong>Foreground service for media playback and keeping the phone awake</strong>, so music keeps playing with the screen off. Both are used only while something plays.</li>
+      <li><strong>Internet access and the advertising ID</strong>, for ads in the free version.</li>
+      <li><strong>Google Play's billing service</strong>, for Tunedot Pro.</li>
     </ul>
     <p>
       Tunedot does not ask for your location, contacts, camera, microphone or photos, and it never fetches covers, tags or lyrics online.
@@ -58,7 +122,7 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), an offl
     </p>
     <h2>Children</h2>
     <p>
-      Tunedot is not directed at children and collects no personal data from anyone.
+      Tunedot is intended for adults. It is not directed to children, and we do not knowingly collect data from children. Its Google Play target audience is set to adults only.
     </p>
     <h2>Changes</h2>
     <p>
@@ -89,6 +153,21 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), an offl
         </thead>
         <tbody>
           <tr>
+            <td>Providing Pro you bought or subscribed to</td>
+            <td>Your Google Play purchase or subscription status and purchase token, and the order records Google Play provides</td>
+            <td>Necessary to perform the contract you entered into when buying (Art. 6(1)(b) GDPR)</td>
+          </tr>
+          <tr>
+            <td>Personalised ads, and storing or reading ad identifiers on your device</td>
+            <td>Advertising ID, app set ID, IP address, ad interactions</td>
+            <td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Ad privacy choices</td>
+          </tr>
+          <tr>
+            <td>Non-personalised ads, ad measurement and fraud prevention</td>
+            <td>IP address, device and app information, ad interactions</td>
+            <td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td>
+          </tr>
+          <tr>
             <td>Answering your emails</td>
             <td>Your email address and your message</td>
             <td>Legitimate interests in responding to you (Art. 6(1)(f)); we delete the correspondence once the matter is closed, and within 12 months at the latest</td>
@@ -98,7 +177,18 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), an offl
     </div>
     <p>
       Data that stays on your device is not processed by us at all. You are not required to
-      provide any personal data. We make no decisions based solely on automated processing.
+      provide any personal data. If you decline consent you see only limited ads. We make no decisions based
+      solely on automated processing that have legal or similarly significant effects on you; with your
+      consent, Google may use ad data to personalise the ads you see.
+    </p>
+
+    <h3>International transfers</h3>
+    <p>
+      Google may process data in the United States and other countries, relying on the EU-U.S. Data Privacy
+      Framework, its UK Extension and the Swiss-U.S. Data Privacy Framework, and on Standard Contractual
+      Clauses where needed (see
+      <a href="https://policies.google.com/privacy/frameworks" rel="noopener" target="_blank">Google's data transfer frameworks</a>).
+      We are based outside the EEA, but we receive none of the data sent to Google.
     </p>
 
     <h3>Your rights under the GDPR</h3>
