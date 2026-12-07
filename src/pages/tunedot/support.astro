@@ -1,0 +1,97 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Support — Tunedot';
+const description = 'Support and contact for Tunedot by Yaner Apps.';
+
+// One tap opens a mail draft with the report fields already laid out.
+const template =
+  `mailto:${studio.email}?` +
+  new URLSearchParams({
+    subject: 'Tunedot: ',
+    body: [
+      'Device model: ',
+      'Android version: ',
+      'Tunedot version (Android Settings → Apps → Tunedot): ',
+      '',
+      'What I did:',
+      '',
+      'What I expected:',
+      '',
+      'What happened instead:',
+      '',
+    ].join('\n'),
+  })
+    .toString()
+    .replace(/\+/g, '%20');
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="Tunedot navigation" class="product-nav">
+      <a href="/support">Support by app</a> <span aria-hidden="true">/</span> <a href="/tunedot">Tunedot</a>
+      <span aria-hidden="true"> · </span><a href="/tunedot/privacy">Privacy</a><span aria-hidden="true"> · </span><a href="/tunedot/terms">Terms</a>
+    </nav>
+    <div class="prose-header">
+      <h1>Support</h1>
+      <p class="lede">Questions, bug reports, and privacy requests for Tunedot.</p>
+      <div class="meta">
+        <span>Updated: 6 Dec 2026</span>
+      </div>
+    </div>
+
+    <h2>Contact</h2>
+    <p>
+      Email <a href={mailto()}>{studio.email}</a>. To help us reproduce a problem, please include:
+    </p>
+    <ul>
+      <li>Your device model and Android version</li>
+      <li>The app version (Android Settings &rarr; Apps &rarr; Tunedot)</li>
+      <li>What you did, what you expected, and what happened instead</li>
+    </ul>
+    <p><a class="button" href={template}>Start an email with these fields</a></p>
+
+    <h2>Common questions</h2>
+
+    <h3>Some of my music files don&rsquo;t show up in the library.</h3>
+    <p>
+      Check <strong>Settings &rarr; Choose folders</strong> to make sure the folder containing those files is ticked
+      (folders with ringtones, voice notes and recordings start unticked). Also check
+      <strong>Skip clips shorter than</strong> in Settings &mdash; audio files shorter than 30 seconds are skipped by
+      default, and you can lower or turn off that limit.
+    </p>
+
+    <h3>How do I move my playlists and saved places to a new phone?</h3>
+    <p>
+      Tunedot turns off Android cloud backup so your listening data stays under your control. Open
+      <strong>Settings &rarr; Back up</strong> to save a backup file wherever you choose, copy that file and your audio
+      files to the new phone, and restore it from Settings.
+    </p>
+
+    <h3>Playback stops when the screen turns off.</h3>
+    <p>
+      Allow notifications for Tunedot if asked, then open <strong>Android Settings &rarr; Apps &rarr; Tunedot &rarr; Battery</strong>
+      (or <strong>App battery usage</strong>) and choose <strong>Unrestricted</strong> so Android does not suspend
+      background playback.
+    </p>
+
+    <h3>How do I restore Tunedot Pro on a new phone?</h3>
+    <p>
+      Sign in to Google Play with the same Google account you used to buy or subscribe to Pro, open Tunedot while
+      online, and tap <strong>Restore purchases</strong> on the Tunedot Pro page.
+    </p>
+
+    <h3>What happens if Pro ends?</h3>
+    <p>
+      Nothing in your library, playlists, Favorites, Queue or saved places is deleted or changed. Playback is never
+      interrupted; only Pro extras pause until Pro is active again.
+    </p>
+
+    <h3>How do I change my ad privacy choices?</h3>
+    <p>
+      Where regional consent or opt-out choices apply, open <strong>Settings &rarr; Ad privacy choices</strong>. See
+      the <a href="/tunedot/privacy">privacy policy</a> for details.
+    </p>
+  </div>
+</Layout>

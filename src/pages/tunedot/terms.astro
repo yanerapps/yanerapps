@@ -1,0 +1,144 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Terms of Service — Tunedot';
+const description = 'Terms of Service for Tunedot (com.yanerapps.tunedot), an offline music player for Android by Yaner Apps.';
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="Tunedot navigation" class="product-nav">
+      <a href="/tunedot">Tunedot</a> <span aria-hidden="true">/</span> Terms
+      <span aria-hidden="true"> · </span><a href="/tunedot/privacy">Privacy</a><span aria-hidden="true"> · </span><a href="/tunedot/support">Support</a>
+    </nav>
+    <div class="prose-header">
+      <h1>Terms of Service</h1>
+      <p class="lede">Tunedot for Android (<code>com.yanerapps.tunedot</code>)</p>
+      <div class="meta">
+        <span>Effective: from Tunedot&rsquo;s release on Google Play</span>
+      </div>
+    </div>
+
+    <p>
+      These terms govern your use of the Tunedot Android application (&ldquo;the app&rdquo;), made by Yaner Yang,
+      publishing as Yaner Apps (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By installing or using the app you agree to them.
+      If you do not agree, do not use the app. How the app handles data is described separately in the
+      <a href="/tunedot/privacy">privacy policy</a>.
+    </p>
+
+    <div class="card">
+      <p><strong>In short:</strong> Tunedot plays the audio files already on your phone and remembers where you
+      stopped. It never modifies, moves or deletes your audio files, and it keeps your library, playlists, places and
+      settings on your device only. Pro is optional and sold by Google Play as a monthly or yearly subscription or a
+      one-time lifetime purchase; lifetime is never turned into a subscription. The app is provided as is, and our
+      liability is limited as far as the law allows.</p>
+    </div>
+
+    <h2>1. What Tunedot does</h2>
+    <p>
+      Tunedot is an offline music player for audio files stored on your Android device. It scans the folders you
+      choose, plays formats your device can decode, remembers where you stopped in albums, playlists, folders and long
+      tracks, and manages your queue, playlists, playback speed, sleep timer and widgets. It requires Android 8.0 or
+      later and works without an account.
+    </p>
+
+    <h2>2. Your music and backups</h2>
+    <p>
+      Tunedot reads your audio files only and never changes, moves or deletes them. You are responsible for ensuring
+      you have the right to store and play the audio files on your device. Because Tunedot has no accounts, no servers
+      of ours, and turns off Android cloud backup, your library metadata, playlists, Favorites, Queue, Places and
+      settings exist only on your phone. Use <strong>Back up</strong> in Settings to save a copy; backup files hold no
+      audio and are not encrypted, so keep them somewhere safe.
+    </p>
+
+    <h2>3. Licence</h2>
+    <p>
+      We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use the app on
+      Android devices you own or control, for your own purposes, in line with these terms and the Google Play Terms of
+      Service. Tunedot is intended for adults. You may not copy, resell, sublicense or redistribute the app, remove its
+      notices, tamper with its purchase checks, or reverse engineer it except where the law expressly allows it. The
+      app, its name, icon and design remain ours.
+    </p>
+
+    <h2>4. Free version, ads and Pro</h2>
+    <p>
+      Tunedot is free to download, and every listening feature works in the free version. The free version displays one
+      banner ad from Google AdMob at the bottom of Home, Albums and Library (and pages opened from them), and never in
+      the player, queue, notification, lock screen or widgets. Watching an optional rewarded ad on the Pro page unlocks
+      1 hour of Tunedot Pro with no banner. Tunedot Pro removes the banner and unlocks extra color palettes, equalizer,
+      volume leveling and additional sleep timer choices, available as a monthly or yearly subscription or as a one-time
+      lifetime purchase. Prices and current features are shown in the app before you buy; prices come from Google Play
+      in your local currency.
+    </p>
+    <h3>Billing, renewal and refunds</h3>
+    <ul>
+      <li>Pro is sold and billed by Google Play and charged to the payment method in your Google account. We never see your payment details.</li>
+      <li>Lifetime Pro is paid once, never renews, and will never be converted into a subscription.</li>
+      <li>Subscriptions renew automatically at the end of each billing period unless you cancel before the renewal date.</li>
+      <li>Buying Lifetime Pro does not automatically cancel an active subscription; cancel it in Google Play so you are not billed again.</li>
+      <li>
+        You can cancel a subscription at any time in the Google Play app under
+        <strong>Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</strong>, or at
+        <a href="https://play.google.com/store/account/subscriptions" rel="noopener" target="_blank">play.google.com/store/account/subscriptions</a>.
+        Uninstalling the app does not cancel a subscription.
+      </li>
+      <li>When Pro ends, nothing in your library, playlists, Queue or saved places is deleted or modified, and playback is never interrupted.</li>
+      <li>
+        Refunds are handled by Google Play under its
+        <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener" target="_blank">refund policy</a>.
+        Nothing in these terms limits any statutory right of withdrawal or refund under applicable consumer law.
+      </li>
+    </ul>
+
+    <h2>5. Availability and changes</h2>
+    <p>
+      We may update, change or remove features, and parts of the app may be affected by changes to Android, Google Play
+      or your device that we do not control. Features already included in the free version will not be moved behind Pro.
+    </p>
+
+    <h2>6. Disclaimer</h2>
+    <p>
+      To the extent the law allows, the app is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without
+      warranties of any kind, express or implied, including fitness for a particular purpose, non-infringement, or
+      compatibility with every device, Android version or audio format.
+    </p>
+
+    <h2>7. Limitation of liability</h2>
+    <p>
+      To the extent the law allows, we are not liable for any indirect, incidental, special, consequential or punitive
+      damages, or for any loss of data or playlists arising from your use of or inability to use the app. Our total
+      liability for all claims relating to the app is limited to the amount you paid us for the app in the 12 months
+      before the claim, or zero if you paid nothing.
+    </p>
+    <p>
+      Nothing in these terms excludes or limits liability that cannot be excluded or limited by law, including
+      liability for death or personal injury caused by negligence, fraud, or statutory consumer rights in the EEA, the
+      United Kingdom or your country of residence.
+    </p>
+
+    <h2>8. Ending these terms</h2>
+    <p>
+      You can stop using the app at any time by uninstalling it, after cancelling any subscription in Google Play. If
+      you seriously breach these terms, your licence ends. Sections 2, 6 and 7 to 10 continue to apply after that.
+    </p>
+
+    <h2>9. General</h2>
+    <p>
+      If a provision of these terms is found invalid, the rest remain in effect. These terms, together with the privacy
+      policy, are the whole agreement between you and us about the app. Mandatory consumer protections in your country
+      of residence apply in addition to these terms.
+    </p>
+
+    <h2>10. Changes to these terms</h2>
+    <p>
+      If these terms change, the updated version will be published on this page with a new date. Continuing to use the
+      app after a change means you accept the updated terms.
+    </p>
+
+    <h2>11. Contact</h2>
+    <p>
+      Yaner Apps &mdash; <a href={mailto('Tunedot terms')}>{studio.email}</a>
+    </p>
+  </div>
+</Layout>

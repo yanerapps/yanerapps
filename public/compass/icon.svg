@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 108 108">
+  <defs>
+    <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="54" cy="46" r="44">
+      <stop offset="0" stop-color="#272D34"/>
+      <stop offset="0.55" stop-color="#1F242A"/>
+      <stop offset="1" stop-color="#1B1F23"/>
+    </radialGradient>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="54" y1="25.7" x2="54" y2="82.3">
+      <stop offset="0" stop-color="#12161A"/>
+      <stop offset="0.4" stop-color="#1A1F24"/>
+      <stop offset="1" stop-color="#232830"/>
+    </linearGradient>
+    <linearGradient id="bezel" gradientUnits="userSpaceOnUse" x1="54" y1="23.9" x2="54" y2="84.1">
+      <stop offset="0" stop-color="#F0F3F6"/>
+      <stop offset="0.45" stop-color="#C9D0D8"/>
+      <stop offset="1" stop-color="#7F8894"/>
+    </linearGradient>
+    <linearGradient id="pivot" gradientUnits="userSpaceOnUse" x1="54" y1="49.9" x2="54" y2="58.1">
+      <stop offset="0" stop-color="#F0F3F6"/>
+      <stop offset="1" stop-color="#9CA5B0"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <circle cx="54" cy="55.2" r="29.6" fill="#0D1013" fill-opacity="0.45"/>
+  <circle cx="54" cy="54" r="28.3" fill="url(#face)"/>
+  <circle cx="54" cy="54" r="25" fill="none" stroke="#E8EAED" stroke-opacity="0.12" stroke-width="0.6"/>
+  <circle cx="54" cy="54" r="29.2" fill="none" stroke="url(#bezel)" stroke-width="1.8"/>
+  <path d="M67.40,30.79 L66.20,32.87 M77.21,40.60 L75.13,41.80 M77.21,67.40 L75.13,66.20 M67.40,77.21 L66.20,75.13 M40.60,77.21 L41.80,75.13 M30.79,67.40 L32.87,66.20 M30.79,40.60 L32.87,41.80 M40.60,30.79 L41.80,32.87" stroke="#E8EAED" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M80.8,54 L76.8,54 M54,80.8 L54,76.8 M27.2,54 L31.2,54" stroke="#E8EAED" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M51.4,26.7 L56.6,26.7 L54,31.6 Z" fill="#E5484D"/>
+  <g transform="translate(1.4 2.6) rotate(30 54 54)">
+    <path d="M54,32.2 L60.3,54 L54,75.8 L47.7,54 Z" fill="#080A0D" fill-opacity="0.16"/>
+  </g>
+  <g transform="translate(0.7 1.5) rotate(30 54 54)">
+    <path d="M54,32.6 L59.8,54 L54,75.4 L48.2,54 Z" fill="#080A0D" fill-opacity="0.32"/>
+  </g>
+  <g transform="rotate(30 54 54)">
+    <path d="M54,32.6 L54,54 L48.2,54 Z" fill="#F25257"/>
+    <path d="M54,32.6 L59.8,54 L54,54 Z" fill="#C9363B"/>
+    <path d="M54,75.4 L48.2,54 L54,54 Z" fill="#F2F4F7"/>
+    <path d="M54,75.4 L54,54 L59.8,54 Z" fill="#BFC6CE"/>
+  </g>
+  <circle cx="54" cy="54.5" r="4.5" fill="#0B0D10" fill-opacity="0.45"/>
+  <circle cx="54" cy="54" r="4.1" fill="url(#pivot)"/>
+  <circle cx="54" cy="54" r="2.0" fill="#1B1F23"/>
+</svg>

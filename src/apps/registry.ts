@@ -60,6 +60,38 @@ export const apps = {
       ],
     },
   },
+  compass: {
+    name: 'Compass',
+    blurb: 'an honest compass that shows its accuracy, for Android',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.compass',
+    showcase: {
+      icon: '/compass/icon.svg',
+      tagline: 'Know how much to trust your heading',
+      summary:
+        'Shows your heading the moment it opens, tells you how accurate the reading is right now, and warns when nearby metal or electronics pull the needle.',
+      highlights: [
+        'Live accuracy badge in degrees, magnetic interference warnings and sun or moon checks',
+        'True north or magnetic north offline with the built-in World Magnetic Model (WMM2025)',
+        'Works flat with a spirit level or held upright, with offline coordinates, elevation and waypoints',
+      ],
+    },
+  },
+  tunedot: {
+    name: 'Tunedot',
+    blurb: 'an offline music player that remembers your place, for Android',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.tunedot',
+    showcase: {
+      icon: '/tunedot/icon.svg',
+      tagline: 'Plays your files and remembers where you stopped',
+      summary:
+        'An offline music player for the audio files on your phone. Leave an album, playlist or long mix halfway and pick up from the same song and second.',
+      highlights: [
+        'Every album, playlist, folder and long track keeps its own place, marked by a dot on the cover',
+        'Pick only the folders you want; your queue waits while you play an album and resumes after',
+        'No account, no analytics — your music, playlists and listening history stay on your phone',
+      ],
+    },
+  },
 } as const;
 
 export type AppId = keyof typeof apps;
@@ -73,10 +105,22 @@ export const appPaths = (id: AppId) => ({
 });
 
 /** Apps with a product site at /<id>; the rest have only privacy, support and terms pages. */
-export const appsWithSite: readonly AppId[] = ['gps-go', 'pingdeck', 'paperdot'];
+export const appsWithSite: readonly AppId[] = [
+  'gps-go',
+  'pingdeck',
+  'paperdot',
+  'compass',
+  'tunedot',
+];
 
 /** Apps that publish a terms page at /<id>/terms. */
-export const appsWithTerms: readonly AppId[] = ['gps-go', 'paperdot', 'pingdeck'];
+export const appsWithTerms: readonly AppId[] = [
+  'gps-go',
+  'paperdot',
+  'pingdeck',
+  'compass',
+  'tunedot',
+];
 
 export const mailto = (subject?: string) =>
   `mailto:${studio.email}` + (subject ? `?subject=${encodeURIComponent(subject)}` : '');

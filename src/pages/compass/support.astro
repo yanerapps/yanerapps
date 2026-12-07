@@ -1,0 +1,96 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Support — Compass';
+const description = 'Support and contact for Compass by Yaner Apps.';
+
+// One tap opens a mail draft with the report fields already laid out.
+const template =
+  `mailto:${studio.email}?` +
+  new URLSearchParams({
+    subject: 'Compass: ',
+    body: [
+      'Device model: ',
+      'Android version: ',
+      'Compass version (Android Settings → Apps → Compass): ',
+      '',
+      'What I did:',
+      '',
+      'What I expected:',
+      '',
+      'What happened instead:',
+      '',
+    ].join('\n'),
+  })
+    .toString()
+    .replace(/\+/g, '%20');
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="Compass navigation" class="product-nav">
+      <a href="/support">Support by app</a> <span aria-hidden="true">/</span> <a href="/compass">Compass</a>
+      <span aria-hidden="true"> · </span><a href="/compass/privacy">Privacy</a><span aria-hidden="true"> · </span><a href="/compass/terms">Terms</a>
+    </nav>
+    <div class="prose-header">
+      <h1>Support</h1>
+      <p class="lede">Questions, bug reports, and privacy requests for Compass.</p>
+      <div class="meta">
+        <span>Updated: 6 Dec 2026</span>
+      </div>
+    </div>
+
+    <h2>Contact</h2>
+    <p>
+      Email <a href={mailto()}>{studio.email}</a>. To help us reproduce a problem, please include:
+    </p>
+    <ul>
+      <li>Your device model and Android version</li>
+      <li>The app version (Android Settings &rarr; Apps &rarr; Compass)</li>
+      <li>What you did, what you expected, and what happened instead</li>
+    </ul>
+    <p><a class="button" href={template}>Start an email with these fields</a></p>
+
+    <h2>Common questions</h2>
+
+    <h3>Why does Compass show a magnetic interference warning?</h3>
+    <p>
+      Cars, laptops, speakers, metal desks and magnetic phone cases distort Earth&rsquo;s magnetic field around the
+      phone. Calibration cannot fix interference from outside the phone; step away from the metal or electronics (or
+      remove a magnetic case) until the field returns to normal, then calibrate if prompted.
+    </p>
+
+    <h3>Why is True north unavailable?</h3>
+    <p>
+      Computing magnetic declination requires an approximate location. Without location permission or a cached position,
+      Compass shows Magnetic north only. Once Compass has a position, declination is calculated offline from the
+      built-in World Magnetic Model (WMM2025).
+    </p>
+
+    <h3>Does Compass work offline?</h3>
+    <p>
+      Yes. The compass dial, accuracy checks, WMM2025 true north, coordinates, elevation, built-in place names and
+      waypoints all work without an internet connection. Lifetime Pro stays active offline indefinitely; a Pro
+      subscription stays active offline for 7 days after Google Play last confirmed it.
+    </p>
+
+    <h3>How do I restore Compass Pro on a new phone?</h3>
+    <p>
+      Sign in to the same Google account you bought Pro with on Google Play, open Compass while online, and use
+      <strong>Restore purchases</strong> on the Pro page.
+    </p>
+
+    <h3>What happens to my waypoints if Pro ends?</h3>
+    <p>
+      Nothing is deleted. Any waypoints beyond the free allowance of one stay visible and can still be exported or
+      deleted; they simply cannot be used as navigation targets until Pro is active again.
+    </p>
+
+    <h3>How do I change my ad privacy choices?</h3>
+    <p>
+      Where regional consent or opt-out choices apply, open <strong>Settings &rarr; Ad privacy choices</strong> in the
+      app. See the <a href="/compass/privacy">privacy policy</a> for details.
+    </p>
+  </div>
+</Layout>

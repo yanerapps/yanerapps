@@ -1,0 +1,150 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Terms of Service — Compass';
+const description = 'Terms of Service for Compass (com.yanerapps.compass), a compass for Android by Yaner Apps.';
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="Compass navigation" class="product-nav">
+      <a href="/compass">Compass</a> <span aria-hidden="true">/</span> Terms
+      <span aria-hidden="true"> · </span><a href="/compass/privacy">Privacy</a><span aria-hidden="true"> · </span><a href="/compass/support">Support</a>
+    </nav>
+    <div class="prose-header">
+      <h1>Terms of Service</h1>
+      <p class="lede">Compass for Android (<code>com.yanerapps.compass</code>)</p>
+      <div class="meta">
+        <span>Effective: from Compass&rsquo;s release on Google Play</span>
+      </div>
+    </div>
+
+    <p>
+      These terms govern your use of the Compass Android application (&ldquo;the app&rdquo;), made by Yaner Yang,
+      publishing as Yaner Apps (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By installing or using the app you agree to them.
+      If you do not agree, do not use the app. How the app handles data is described separately in the
+      <a href="/compass/privacy">privacy policy</a>.
+    </p>
+
+    <div class="card">
+      <p><strong>In short:</strong> Compass reads your phone&rsquo;s sensors to show heading, accuracy, coordinates,
+      elevation and waypoints. Phone sensors can be affected by magnets, metal or hardware limits, so do not rely on a
+      phone compass alone for safety-critical navigation. Pro is optional and sold by Google Play as a monthly or yearly
+      subscription or a one-time lifetime purchase; lifetime is never turned into a subscription. The app is provided as
+      is, and our liability is limited as far as the law allows.</p>
+    </div>
+
+    <h2>1. What Compass does</h2>
+    <p>
+      Compass shows your magnetic or true north heading using your phone&rsquo;s magnetometer, accelerometer and
+      gyroscope, displays an accuracy estimate and magnetic interference warnings, calculates declination offline with
+      the bundled World Magnetic Model (WMM2025), and can display coordinates, elevation, offline place names and
+      straight-line waypoint bearings. It requires Android 8.0 or later and works without an account.
+    </p>
+
+    <h2>2. Navigation and sensor limits</h2>
+    <p>
+      Compass reports what your phone&rsquo;s hardware sensors and location services provide. Magnetic interference,
+      sensor drift, magnetic cases, battery savers or poor GPS reception can make readings inaccurate or unavailable.
+      Waypoint navigation shows straight-line distance and bearing, not trails, roads or hazards. Do not rely on
+      Compass alone for backcountry safety, aviation, marine or any other safety-critical navigation; carry a dedicated
+      compass and map where safety depends on it.
+    </p>
+
+    <h2>3. Your data</h2>
+    <p>
+      Compass has no accounts and no servers of ours. Your waypoints and settings live on your device, so we cannot
+      recover them if they are lost. You can export waypoints yourself (GPX export is included in Pro); exported files
+      are not encrypted.
+    </p>
+
+    <h2>4. Licence</h2>
+    <p>
+      We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use the app on
+      Android devices you own or control, for your own purposes, in line with these terms and the Google Play Terms of
+      Service. Compass is meant for people aged 13 and over. You may not copy, resell, sublicense or redistribute the
+      app, remove its notices, tamper with its purchase checks, or reverse engineer it except where the law expressly
+      allows it. The app, its name, icon and design remain ours.
+    </p>
+
+    <h2>5. Free version, ads and Pro</h2>
+    <p>
+      Compass is free to download. The free version shows ads from Google AdMob (a banner, and a full-screen ad at most
+      after a navigation of a minute or more ends) and includes one saved waypoint. Watching an optional rewarded ad on
+      the Pro page unlocks 30 minutes of Compass Pro with no ads. Compass Pro removes all ads and unlocks all Pro
+      features, available as a monthly or yearly subscription or as a one-time lifetime purchase. Prices and current
+      features are shown in the app before you buy; prices come from Google Play in your local currency.
+    </p>
+    <h3>Billing, renewal and refunds</h3>
+    <ul>
+      <li>Pro is sold and billed by Google Play and charged to the payment method in your Google account. We never see your payment details.</li>
+      <li>Lifetime Pro is paid once, never renews, and will never be converted into a subscription.</li>
+      <li>Subscriptions renew automatically at the end of each billing period unless you cancel before the renewal date. Any future subscription price increase applies only to new subscriptions.</li>
+      <li>Buying Lifetime Pro does not automatically cancel an active subscription; cancel it in Google Play so you are not billed again.</li>
+      <li>Offline access: Lifetime Pro stays active offline indefinitely; a subscription stays active offline for 7 days after Google Play last confirmed it.</li>
+      <li>
+        You can cancel a subscription at any time in <strong>Settings &rarr; Manage subscription</strong>, in the Google
+        Play app, or at
+        <a href="https://play.google.com/store/account/subscriptions" rel="noopener" target="_blank">play.google.com/store/account/subscriptions</a>.
+        Uninstalling the app does not cancel a subscription.
+      </li>
+      <li>When Pro ends, nothing in your waypoints or settings is deleted; extra waypoints remain viewable and exportable, and Pro features return if you subscribe or buy again.</li>
+      <li>
+        Refunds are handled by Google Play under its
+        <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener" target="_blank">refund policy</a>.
+        Nothing in these terms limits any statutory right of withdrawal or refund under applicable consumer law.
+      </li>
+    </ul>
+
+    <h2>6. Availability and changes</h2>
+    <p>
+      We may update, change or remove features, and parts of the app may be affected by changes to Android, Google Play
+      or your device that we do not control. Features already included in the free version will not be moved behind Pro.
+    </p>
+
+    <h2>7. Disclaimer</h2>
+    <p>
+      To the extent the law allows, the app is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without
+      warranties of any kind, express or implied, including fitness for a particular purpose, accuracy of readings,
+      non-infringement, or uninterrupted or error-free operation.
+    </p>
+
+    <h2>8. Limitation of liability</h2>
+    <p>
+      To the extent the law allows, we are not liable for any indirect, incidental, special, consequential or punitive
+      damages, or for any loss of data, profits or injury arising from your use of or reliance on the app. Our total
+      liability for all claims relating to the app is limited to the amount you paid us for the app in the 12 months
+      before the claim, or zero if you paid nothing.
+    </p>
+    <p>
+      Nothing in these terms excludes or limits liability that cannot be excluded or limited by law, including
+      liability for death or personal injury caused by negligence, fraud, or statutory consumer rights in the EEA, the
+      United Kingdom or your country of residence.
+    </p>
+
+    <h2>9. Ending these terms</h2>
+    <p>
+      You can stop using the app at any time by uninstalling it, after cancelling any subscription in Google Play. If
+      you seriously breach these terms, your licence ends. Sections 2, 3, 7 and 8 to 11 continue to apply after that.
+    </p>
+
+    <h2>10. General</h2>
+    <p>
+      If a provision of these terms is found invalid, the rest remain in effect. These terms, together with the privacy
+      policy, are the whole agreement between you and us about the app. Mandatory consumer protections in your country
+      of residence apply in addition to these terms.
+    </p>
+
+    <h2>11. Changes to these terms</h2>
+    <p>
+      If these terms change, the updated version will be published on this page with a new date. Continuing to use the
+      app after a change means you accept the updated terms.
+    </p>
+
+    <h2>12. Contact</h2>
+    <p>
+      Yaner Apps &mdash; <a href={mailto('Compass terms')}>{studio.email}</a>
+    </p>
+  </div>
+</Layout>

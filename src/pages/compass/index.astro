@@ -1,0 +1,517 @@
+---
+import { apps, appPaths, mailto, studio } from '../../apps/registry';
+import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
+import Screenshot from '../../apps/gps-go/components/Screenshot.astro';
+import mainShot from '../../apps/compass/assets/main.webp';
+import interferenceShot from '../../apps/compass/assets/interference.webp';
+import tabletShot from '../../apps/compass/assets/tablet.webp';
+import Shell from '../../lib/ui/Shell.astro';
+import SiteHeader from '../../lib/ui/SiteHeader.astro';
+import SiteFooter from '../../lib/ui/SiteFooter.astro';
+
+const app = apps.compass;
+const paths = appPaths('compass');
+const title = 'Compass — Honest accuracy, even offline';
+const description =
+  'An honest compass for Android that shows how accurate your heading is right now, warns about magnetic interference, and works offline.';
+
+const cards = [
+  {
+    title: 'Know when to trust the needle',
+    body: 'Every phone compass can be pulled off by a car, laptop or magnetic case. Compass compares the measured magnetic field and dip angle with Earth’s expected field where you are, warns when something nearby is pulling the reading, and shows what to do.',
+    image: interferenceShot,
+    alt: 'Compass warning of magnetic interference with measured and expected dip angle and field strength.',
+    crop: '4 / 5',
+    position: '50% 96%',
+  },
+  {
+    title: 'Waypoints and live readout side by side',
+    body: 'Save the spot you’re standing on or enter coordinates, then navigate with straight-line distance, bearing and an arrow. On tablets and unfolded foldables, your waypoints sit beside the live dial.',
+    image: tabletShot,
+    alt: 'Compass on a tablet showing the live dial alongside elevation, coordinates and saved waypoints.',
+    wide: true,
+    position: 'top',
+  },
+];
+
+const more = [
+  'True north or magnetic north offline with the built-in World Magnetic Model (WMM2025)',
+  'Works flat with a spirit level, or held upright on a heading tape with a horizon line and tilt angle',
+  'Sun and moon positions on the dial so you can check your heading against the sky',
+  'Lock a bearing and follow “Turn left / Turn right” until you’re on bearing',
+  'Offline coordinates (DD, DMS, DDM), elevation and air pressure with margin of error',
+  'Built-in offline “Near …” place names',
+];
+
+const plans = [
+  { feature: 'Live heading, accuracy badge & interference warnings', free: 'Included', pro: 'Included' },
+  { feature: 'True north (WMM2025), spirit level & upright sighting', free: 'Included', pro: 'Included' },
+  { feature: 'Coordinates (DD, DMS, DDM), offline elevation & place names', free: 'Included', pro: 'Included' },
+  { feature: 'Saved waypoints', free: '1 waypoint', pro: 'Unlimited' },
+  { feature: 'Ads', free: 'Banner & post-nav', pro: 'No ads' },
+  { feature: 'GPX import and export', free: '—', pro: 'Included' },
+  { feature: 'MGRS, UTM coordinates & mils', free: '—', pro: 'Included' },
+  { feature: 'Red night mode', free: '—', pro: 'Included' },
+  { feature: 'Quick Settings live heading tile & floating compass', free: '—', pro: 'Included' },
+  { feature: 'Downloadable place-name region packs', free: '—', pro: 'Included' },
+];
+
+const commitments = [
+  ['No account or analytics', 'Compass has no account, no analytics and no crash reporting.'],
+  ['Location stays on device', 'Used on your phone for true north, coordinates and waypoints — never sent to us or to ads.'],
+  ['Restrained free ads', 'Never on a timer, on launch, during calibration or navigation, or while live heading runs.'],
+  ['Honest Pro terms', 'Lifetime is never turned into a subscription, and subscription price rises apply only to new subscriptions.'],
+];
+
+const links = [
+  { href: paths.support, label: 'Support' },
+  { href: paths.privacy, label: 'Privacy policy' },
+];
+---
+
+<Shell
+  {title}
+  {description}
+  siteName={app.name}
+  favicon={app.showcase.icon}
+  image="/compass/og.png"
+  imageAlt="Compass — Shows how accurate it is right now, even offline."
+>
+  <SiteHeader
+    home={paths.home}
+    name={app.name}
+    links={[
+      { href: '#features', label: 'Features' },
+      { href: '#pro', label: 'Pro' },
+      { href: '#privacy', label: 'Your data' },
+      { href: paths.privacy, label: 'Privacy' },
+      { href: paths.support, label: 'Support' },
+    ]}
+  >
+    <img slot="mark" class="app-icon" src={app.showcase.icon} alt="" width="24" height="24" />
+  </SiteHeader>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="page hero-layout">
+        <div>
+          <h1 id="hero-title">An honest compass <em>that shows its accuracy.</em></h1>
+          <p class="lede">
+            Compass shows your heading the moment it opens &mdash; no sign-in, no permission pop-ups. It tells you how
+            accurate the reading is right now and warns when nearby metal or electronics pull the needle.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href={app.playStoreUrl} rel="noopener">Get it on Google Play</a>
+            <a class="btn btn-quiet" href="#features">See what it does</a>
+          </div>
+          <p class="meta">Android 8.0 or later · Works offline · No account required</p>
+        </div>
+        <div class="stage">
+          <PhoneFrame
+            image={mainShot}
+            alt="Compass showing a 238° WSW true north heading with a Good ±2° accuracy badge, spirit level, sun and moon markers, elevation and coordinates."
+            sizes="(min-width: 375px) 256px, 74vw"
+            eager
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="page">
+        <header class="section-head">
+          <p class="kicker reveal">01 · Accuracy &amp; field tools</p>
+          <h2 class="reveal" id="features-title">Built to tell you the truth.</h2>
+          <p class="lede reveal">
+            An accuracy badge stays on screen at all times: Good, Fair, Poor or Unreliable, with the error in degrees.
+            Direction, coordinates, elevation and waypoints all work offline.
+          </p>
+        </header>
+        <div class="grid">
+          {
+            cards.map((card) => (
+              <article class:list={['card', 'panel', 'reveal', { wide: card.wide }]}>
+                <div>
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                </div>
+                <div class="art">
+                  <div
+                    class="capture"
+                    style={{
+                      '--capture-ratio': card.crop ?? `${card.image.width} / ${card.image.height}`,
+                      '--capture-pos': card.position,
+                    }}
+                  >
+                    <Screenshot
+                      src={card.image}
+                      alt={card.alt}
+                      sizes={card.wide ? '(min-width: 64rem) 460px, calc(100vw - 80px)' : '(min-width: 375px) 260px, calc(100vw - 80px)'}
+                    />
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <div class="rest reveal">
+          <h3>Also built in</h3>
+          <ul>{more.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pro" aria-labelledby="pro-title">
+      <div class="page">
+        <header class="section-head">
+          <p class="kicker reveal">02 · Free &amp; Pro</p>
+          <h2 class="reveal" id="pro-title">Free to navigate. Pro for more.</h2>
+          <p class="lede reveal">
+            The free version carries Google AdMob ads: a banner, and a full-screen ad at most after a navigation of a
+            minute or more ends. Compass Pro removes ads and unlocks every field tool as a monthly or yearly
+            subscription, or a one-time lifetime purchase. You can also watch a short ad on the Pro page for 30 minutes
+            of Pro.
+          </p>
+        </header>
+        <div class="compare panel reveal">
+          <table aria-label="Compass Free compared with Compass Pro">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+            </thead>
+            <tbody>
+              {
+                plans.map((plan) => (
+                  <tr><th scope="row">{plan.feature}</th><td>{plan.free}</td><td>{plan.pro}</td></tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="page">
+        <header class="section-head">
+          <p class="kicker reveal">03 · Your data</p>
+          <h2 class="reveal" id="privacy-title">Your bearings stay on your phone.</h2>
+          <p class="lede reveal">
+            Compass never asks for background location and has no servers of our own. Only Google AdMob (in the free
+            version) and Google Play Billing use the network.
+          </p>
+        </header>
+        <div class="privacy-layout">
+          <ul class="points reveal">
+            <li>Sensor readings are used on the spot; only the last heading is kept locally for the Quick Settings tile.</li>
+            <li>If you allow location, it is used on-device for true north, coordinates, elevation and waypoints, and is never given to ads.</li>
+            <li>With Compass Pro, no ad is loaded or shown, and if you already own Pro when Compass opens, it does not start the ad SDK.</li>
+            <li>See the <a href={paths.privacy}>privacy policy</a> for full details on ads, consent and purchases.</li>
+          </ul>
+          <dl class="commitments panel reveal">
+            {commitments.map(([label, detail]) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="get" aria-labelledby="get-title">
+      <div class="page">
+        <div class="band panel reveal">
+          <img class="closing-icon" src={app.showcase.icon} alt="" width="52" height="52" />
+          <div>
+            <h2 id="get-title">Compass is on Google Play.</h2>
+            <p>Android 8.0 or later. Questions? See <a href={paths.support}>support</a> or <a href={mailto(app.name)}>email us</a>.</p>
+          </div>
+          <a class="btn btn-primary" href={app.playStoreUrl} rel="noopener">Get it on Google Play</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter links={[...links, { href: `${paths.home}/terms`, label: 'Terms' }, { href: mailto(app.name), label: studio.email }]}>
+    <Fragment slot="studio">
+      <img src="/favicon.svg" alt="" width="20" height="20" />
+      <span>Designed by <a href="/">{studio.name}</a>.</span>
+      <a href="/#apps">More apps →</a>
+    </Fragment>
+  </SiteFooter>
+</Shell>
+
+<style>
+  :global(:root) {
+    --accent: light-dark(#b5282e, #f26b6f);
+    --on-accent: light-dark(#fff, #140808);
+    --glow: light-dark(rgb(181 40 46 / 0.16), rgb(242 107 111 / 0.16));
+  }
+
+  section[id] {
+    scroll-margin-block-start: var(--header-h);
+  }
+
+  .hero {
+    padding-block: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  h1 {
+    padding-block-end: 0.1em;
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    text-wrap: initial;
+    background: linear-gradient(var(--heading-from) 45%, var(--heading-to));
+    background-clip: text;
+    color: transparent;
+  }
+
+  h1 em {
+    display: block;
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .hero .lede,
+  .meta {
+    margin-block-start: 1rem;
+  }
+
+  .meta {
+    color: var(--dim);
+    font-size: var(--step--1);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .stage {
+    inline-size: min(74%, 16rem);
+    margin-inline: auto;
+  }
+
+  .grid,
+  .rest ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(20px, 3vw, 28px);
+  }
+
+  .card p,
+  .band p {
+    margin-block-start: 0.5rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .art {
+    display: grid;
+    place-items: center;
+    flex-grow: 1;
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: var(--panel-2);
+  }
+
+  .capture {
+    position: relative;
+    inline-size: min(100%, 16rem);
+    aspect-ratio: var(--capture-ratio);
+    overflow: clip;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+  }
+
+  .wide .capture {
+    inline-size: min(100%, 30rem);
+  }
+
+  .capture :global(picture) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .capture :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--capture-pos, top);
+  }
+
+  .rest {
+    margin-block-start: 1.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line-2);
+  }
+
+  .rest ul {
+    gap: 0.5rem 2rem;
+    margin-block: 0.75rem 0;
+    padding-inline-start: 1.125rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+
+  .compare {
+    max-inline-size: 54rem;
+    padding: clamp(8px, 2vw, 16px) clamp(12px, 3vw, 24px);
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+
+  th,
+  td {
+    padding: 0.75rem 0.25rem;
+    text-align: center;
+  }
+
+  thead th {
+    color: var(--dim);
+    font: 0.8125rem/1.5 var(--mono);
+  }
+
+  thead th:last-child {
+    color: var(--accent);
+  }
+
+  tbody tr {
+    border-block-start: 1px solid var(--line);
+  }
+
+  th:first-child {
+    padding-inline-start: 0;
+    text-align: start;
+  }
+
+  td {
+    inline-size: 22%;
+    color: var(--muted);
+  }
+
+  td:last-child {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .privacy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(28px, 5vw, 64px);
+  }
+
+  .points {
+    display: grid;
+    gap: 0.875rem;
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    color: var(--muted);
+  }
+
+  .commitments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    overflow: clip;
+    background: var(--line-2);
+  }
+
+  .commitments > div {
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    background: var(--panel);
+  }
+
+  dt {
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .closing {
+    padding-block: calc(var(--section-space) / 2) var(--section-space);
+  }
+
+  .band {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px 24px;
+    padding: clamp(20px, 4vw, 32px);
+  }
+
+  .closing-icon {
+    border-radius: 12px;
+  }
+
+  .band h2 {
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    .rest ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero-layout,
+    .privacy-layout,
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .rest ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .band {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .band > .btn {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 26.25rem) {
+    .commitments {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
