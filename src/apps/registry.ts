@@ -92,6 +92,12 @@ export const apps = {
       ],
     },
   },
+  admobdash: {
+    name: 'AdmobDash',
+    blurb: 'a read-only AdMob earnings dashboard for Android',
+    // Not released yet: no showcase on the studio home page until it is on Google Play with its final icon.
+    playStoreUrl: null as string | null,
+  },
 } as const;
 
 export type AppId = keyof typeof apps;
@@ -111,6 +117,7 @@ export const appsWithSite: readonly AppId[] = [
   'paperdot',
   'compass',
   'tunedot',
+  'admobdash',
 ];
 
 /** Apps that publish a terms page at /<id>/terms. */

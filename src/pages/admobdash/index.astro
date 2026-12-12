@@ -1,0 +1,414 @@
+---
+import { apps, appPaths, mailto, studio } from '../../apps/registry';
+import Shell from '../../lib/ui/Shell.astro';
+import SiteHeader from '../../lib/ui/SiteHeader.astro';
+import SiteFooter from '../../lib/ui/SiteFooter.astro';
+
+const app = apps.admobdash;
+const paths = appPaths('admobdash');
+const title = 'AdmobDash — Your AdMob earnings, read-only';
+const description =
+  'A read-only AdMob earnings dashboard for Android. See earnings, trends, apps and your payout balance, with data that stays on your phone.';
+
+const cards = [
+  {
+    title: 'Numbers that match the console',
+    body: 'Earnings come from the AdMob mediation report, so third-party ad sources are included. Rates such as eCPM, match rate and CTR are worked out from summed counts, and days follow your account’s reporting time zone, like the AdMob console. Today and yesterday are marked as settling while mediation figures can still change.',
+  },
+  {
+    title: 'Overview at a glance',
+    body: 'Pick a range from Today to All time, or your own dates. See earnings with the change from the previous period, nine summary metrics, and a breakdown by app, ad unit or country. Today is compared with the same day last week, so a morning never looks like a drop.',
+  },
+  {
+    title: 'Trends and apps',
+    body: 'Chart any metric over time, in total or by app, and drag along the line to read each day. The Apps tab lists every app with its earnings and approval state, puts apps that need action on top, and opens each app’s metrics, chart and ad units.',
+  },
+  {
+    title: 'Payout balance and monthly goal',
+    body: 'Open the balance to see your unpaid earnings, your progress to the payment threshold and your past payments, read from AdSense, where AdMob pays out. Set a monthly goal and see month-to-date progress and a projection.',
+  },
+];
+
+const more = [
+  'A home screen widget with today, yesterday and this month',
+  'An optional daily summary notification at the time you choose',
+  'Amount masking that hides money in the app, widgets and notifications',
+  'CSV export by date, app, ad unit or country',
+  'Amounts in another currency, or your account’s own',
+  'Cached data that opens instantly and stays readable offline',
+  'Two panes on tablets and unfolded foldables',
+  'Sample data to explore the app before you sign in',
+];
+
+const plans = [
+  { feature: 'Overview, Trends, Apps and every date range', free: 'Included', pro: 'Included' },
+  { feature: 'Payout balance and monthly goal', free: 'Included', pro: 'Included' },
+  { feature: 'Daily summary, CSV export and the Earnings widget', free: 'Included', pro: 'Included' },
+  { feature: 'Ads', free: 'One banner', pro: 'No ads' },
+  { feature: 'Widgets: Earnings by app, One app and Metrics', free: '—', pro: 'Included' },
+  { feature: 'Anomaly alerts when yesterday is unusually high or low', free: '—', pro: 'Included' },
+];
+
+const commitments = [
+  ['Read-only', 'AdmobDash can see your AdMob data, and AdSense payments if you allow it. It can never change anything.'],
+  ['No AdmobDash server', 'Your phone talks to Google directly. Your earnings are never sent to us.'],
+  ['No analytics', 'No analytics or crash-reporting SDK, and no account with us.'],
+  ['Your data stays out of ads', 'Ad requests carry nothing from your AdMob or AdSense account.'],
+];
+
+const links = [
+  { href: paths.support, label: 'Support' },
+  { href: paths.privacy, label: 'Privacy policy' },
+];
+---
+
+<Shell
+  {title}
+  {description}
+  siteName={app.name}
+  favicon="/favicon.svg"
+  image="/og.png"
+  imageAlt="Yaner Apps"
+>
+  <SiteHeader
+    home={paths.home}
+    name={app.name}
+    links={[
+      { href: '#features', label: 'Features' },
+      { href: '#pro', label: 'Pro' },
+      { href: '#privacy', label: 'Your data' },
+      { href: paths.privacy, label: 'Privacy' },
+      { href: paths.support, label: 'Support' },
+    ]}
+  />
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="page"><div class="hero-copy">
+        <h1 id="hero-title">Your AdMob earnings, <em>read-only.</em></h1>
+        <p class="lede">
+          AdmobDash shows the earnings of your AdMob account on your Android phone: today, any range you choose, by app,
+          ad unit and country, and when your next payment is due. Sign in with Google to grant read-only access; your
+          reports are saved on your phone and nowhere else.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#features">See what it does</a>
+          <a class="btn btn-quiet" href={paths.privacy}>Privacy policy</a>
+        </div>
+        <p class="status">Coming soon to Google Play</p>
+        <p class="meta">Android 12 or later · English · Not affiliated with Google or AdMob</p>
+      </div></div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="page">
+        <header class="section-head">
+          <p class="kicker reveal">01 · What it shows</p>
+          <h2 class="reveal" id="features-title">The numbers you open the console for.</h2>
+          <p class="lede reveal">
+            AdmobDash reads your reports through Google’s AdMob API and keeps a copy on your phone, so it opens on your
+            latest numbers and refreshes behind them.
+          </p>
+        </header>
+        <div class="grid">
+          {
+            cards.map((card) => (
+              <article class="card panel reveal">
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </article>
+            ))
+          }
+        </div>
+        <div class="rest reveal">
+          <h3>Also built in</h3>
+          <ul>{more.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pro" aria-labelledby="pro-title">
+      <div class="page">
+        <header class="section-head">
+          <p class="kicker reveal">02 · Free &amp; Pro</p>
+          <h2 class="reveal" id="pro-title">Free to use. Pro for more.</h2>
+          <p class="lede reveal">
+            The free version shows one Google AdMob banner below the content, never in Settings and never over your
+            numbers. AdmobDash Pro removes it and adds Pro widgets and anomaly alerts, as a monthly or yearly
+            subscription or a one-time lifetime purchase. You can also watch an ad for one hour of Pro.
+          </p>
+        </header>
+        <div class="compare panel reveal">
+          <table aria-label="AdmobDash Free compared with AdmobDash Pro">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+            </thead>
+            <tbody>
+              {
+                plans.map((plan) => (
+                  <tr><th scope="row">{plan.feature}</th><td>{plan.free}</td><td>{plan.pro}</td></tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="page">
+        <header class="section-head">
+          <p class="kicker reveal">03 · Your data</p>
+          <h2 class="reveal" id="privacy-title">Your earnings stay on your phone.</h2>
+          <p class="lede reveal">
+            AdmobDash asks Google only for read-only access and has no server of its own. Everything it reads is kept on
+            your phone.
+          </p>
+        </header>
+        <div class="privacy-layout">
+          <ul class="points reveal">
+            <li>Sign-in asks only to see your AdMob data. Read-only AdSense access is asked for only when you open your payout balance.</li>
+            <li>Access tokens are never saved, and sign-out deletes everything AdmobDash stored about your account and revokes its access.</li>
+            <li>With Pro, AdmobDash shows no ads and does not start the ad SDK.</li>
+            <li>See the <a href={paths.privacy}>privacy policy</a> for full details on Google data, ads, consent and purchases.</li>
+          </ul>
+          <dl class="commitments panel reveal">
+            {commitments.map(([label, detail]) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="get" aria-labelledby="get-title">
+      <div class="page">
+        <div class="band panel reveal">
+          <div>
+            <h2 id="get-title">AdmobDash is coming soon to Google Play.</h2>
+            <p>
+              Android 12 or later. Questions? See <a href={paths.support}>support</a> or
+              <a href={mailto(app.name)}>email us</a>. AdmobDash is an independent app and is not affiliated with Google
+              or AdMob.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter links={[...links, { href: mailto(app.name), label: studio.email }]}>
+    <Fragment slot="studio">
+      <img src="/favicon.svg" alt="" width="20" height="20" />
+      <span>Designed by <a href="/">{studio.name}</a>.</span>
+      <a href="/#apps">More apps →</a>
+    </Fragment>
+  </SiteFooter>
+</Shell>
+
+<style>
+  :global(:root) {
+    --accent: light-dark(#3d4fa8, #a9b6ff);
+    --on-accent: light-dark(#fff, #0d1230);
+    --glow: light-dark(rgb(61 79 168 / 0.16), rgb(169 182 255 / 0.16));
+  }
+
+  section[id] {
+    scroll-margin-block-start: var(--header-h);
+  }
+
+  .hero {
+    padding-block: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .hero-copy {
+    max-inline-size: 52rem;
+  }
+
+  h1 {
+    padding-block-end: 0.1em;
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    text-wrap: initial;
+    color: var(--text);
+  }
+
+  h1 em {
+    display: block;
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .hero .lede,
+  .meta,
+  .status {
+    margin-block-start: 1rem;
+  }
+
+  .meta {
+    color: var(--dim);
+    font-size: var(--step--1);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .grid,
+  .rest ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    padding: clamp(20px, 3vw, 28px);
+  }
+
+  .card p,
+  .band p {
+    margin-block-start: 0.5rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .rest {
+    margin-block-start: 1.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line-2);
+  }
+
+  .rest ul {
+    gap: 0.5rem 2rem;
+    margin-block: 0.75rem 0;
+    padding-inline-start: 1.125rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+
+  .compare {
+    max-inline-size: 54rem;
+    padding: clamp(8px, 2vw, 16px) clamp(12px, 3vw, 24px);
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+
+  th,
+  td {
+    padding: 0.75rem 0.25rem;
+    text-align: center;
+  }
+
+  thead th {
+    color: var(--dim);
+    font: 0.8125rem/1.5 var(--mono);
+  }
+
+  thead th:last-child {
+    color: var(--accent);
+  }
+
+  tbody tr {
+    border-block-start: 1px solid var(--line);
+  }
+
+  th:first-child {
+    padding-inline-start: 0;
+    text-align: start;
+  }
+
+  td {
+    inline-size: 22%;
+    color: var(--muted);
+  }
+
+  td:last-child {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .privacy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(28px, 5vw, 64px);
+  }
+
+  .points {
+    display: grid;
+    gap: 0.875rem;
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    color: var(--muted);
+  }
+
+  .commitments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    overflow: clip;
+    background: var(--line-2);
+  }
+
+  .commitments > div {
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    background: var(--panel);
+  }
+
+  dt {
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .closing {
+    padding-block: calc(var(--section-space) / 2) var(--section-space);
+  }
+
+  .band {
+    padding: clamp(20px, 4vw, 32px);
+  }
+
+  .band h2 {
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 64rem) {
+    .rest ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .privacy-layout,
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .rest ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 26.25rem) {
+    .commitments {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
