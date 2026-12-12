@@ -1,0 +1,319 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Privacy Policy — AdmobDash';
+const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read-only AdMob earnings dashboard for Android by Yaner Apps.';
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="AdmobDash navigation" class="product-nav">
+      <a href="/privacy">Privacy by app</a> <span aria-hidden="true">/</span> AdmobDash
+    </nav>
+    <div class="prose-header">
+      <h1>Privacy Policy</h1>
+      <p class="lede">AdmobDash for Android (<code>com.yanerapps.addash</code>)</p>
+      <div class="meta">
+        <span>Effective: from AdmobDash&rsquo;s release on Google Play</span>
+        <span>&middot;</span>
+        <span>Updated: 12 Dec 2026</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p><strong>In short:</strong> AdmobDash reads your AdMob reports, and your AdSense payments if you allow it, with read-only access you grant through Google sign-in. It talks only to Google: there is no AdmobDash server, and your earnings, apps and account details are stored only on your phone. Sign-out deletes them and revokes the app's access. AdmobDash has no analytics and no crash reporting. The free version shows ads from Google AdMob; if you buy AdmobDash Pro, Google Play processes the purchase, and we never see your payment details. We never sell your personal information.</p>
+    </div>
+
+    <p>
+      AdmobDash is made by Yaner Apps, an independent developer studio ("we", "us"). This policy covers the AdmobDash app for
+      Android. AdmobDash is an independent app and is not affiliated with Google or AdMob.
+    </p>
+
+    <h2>Google sign-in and the access you grant</h2>
+    <p>
+      AdmobDash uses Google Play services to ask for access to your Google account. It requests only these two read-only
+      scopes, and never any permission to change anything in your accounts:
+    </p>
+    <ul>
+      <li>
+        <strong>See your AdMob data</strong> (<code>https://www.googleapis.com/auth/admob.readonly</code>), requested at
+        sign-in. AdmobDash reads your AdMob publisher account (publisher ID, account currency and reporting time zone), your
+        apps and ad units, and report figures: earnings, impressions, requests, matched requests, clicks and the rates derived
+        from them, by date, app, ad unit and country.
+      </li>
+      <li>
+        <strong>View your AdSense data</strong> (<code>https://www.googleapis.com/auth/adsense.readonly</code>), requested
+        only if you tap the unpaid balance, or already granted if you allowed it to AdmobDash before. AdmobDash reads your
+        unpaid balance and past payments (date and amount). The app works fully without this scope.
+      </li>
+    </ul>
+    <p>
+      AdmobDash does not ask for your name, email address or profile, and it never sees your Google password. Access tokens are
+      kept in memory only for the requests they are fetched for; AdmobDash never stores a token or a refresh token, and it has
+      no server that could hold one.
+    </p>
+
+    <h3>How your Google data is used</h3>
+    <p>
+      The data AdmobDash receives from Google APIs is used only to show you your own earnings and payments in the app: the
+      Overview, Trends and Apps screens, home screen widgets, the daily summary and anomaly notifications, and the CSV files you
+      choose to export. In particular:
+    </p>
+    <ul>
+      <li>It is sent nowhere except back to Google's APIs to request the next report. We do not receive it, and we cannot see it.</li>
+      <li>It is never transferred or sold to anyone, and never used for advertising, including the ads AdmobDash itself shows. No AdMob or AdSense data is passed to the ad SDK or used to choose ads.</li>
+      <li>It is never used to build profiles, to train models, or for any purpose other than the features you see.</li>
+      <li>No person reads it. We have no access to it, and the app has no feature that sends it to us.</li>
+    </ul>
+    <p>
+      AdmobDash's use and transfer of information received from Google APIs to any other app will adhere to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+    </p>
+
+    <h2>What is stored on your phone, and for how long</h2>
+    <p>Everything below lives in the app's private storage, which other apps cannot read:</p>
+    <ul>
+      <li><strong>Report cache</strong>: daily earnings and counts in total and by app, for as far back as AdMob keeps them (up to 2,555 days, about seven years); daily figures by ad unit and by country for ranges up to 92 days, and one total per ad unit and country for longer ranges you open.</li>
+      <li><strong>Your apps and ad units</strong>: names, platform, store ID and approval state.</li>
+      <li><strong>Account details</strong>: publisher ID, account currency, reporting time zone, which scopes you granted, your monthly goal and payment threshold, the last unpaid balance and payment history, and when data was last updated.</li>
+      <li><strong>Settings</strong>: theme, amount masking, the selected range, display currency, and notification choices.</li>
+      <li><strong>Your Pro status</strong>, signed with a key that never leaves the phone, and, if you watched an ad for an hour of Pro, when that hour ends.</li>
+    </ul>
+    <p>
+      Cached report data is kept until you sign out, change the display currency (which replaces the cache with newly fetched
+      figures), or uninstall AdmobDash. Refreshed dates replace the old figures for those dates. While you are signed in,
+      AdmobDash refreshes the cache about every two hours in the background, over the network, and only from Google's APIs.
+    </p>
+    <p>
+      Sample data mode uses a fixed set of made-up apps and numbers bundled with the app; it does not sign in or go online for
+      reports.
+    </p>
+
+    <h2>Signing out and deleting your data</h2>
+    <p>
+      <strong>Settings &rarr; Sign out</strong> deletes, on your phone, the report cache, your apps and ad units, and all account
+      details (publisher ID, granted scopes, goal, payment threshold, balance and payment history); cancels the background
+      refresh and notifications; and then revokes AdmobDash's access at Google. If revoking fails, for example while offline,
+      your data is still deleted and the app tells you; you can remove AdmobDash's access yourself at any time at
+      <a href="https://myaccount.google.com/connections" rel="noopener" target="_blank">Google Account &rarr; Third-party connections</a>.
+      Display settings and your Pro purchase are kept, because they belong to the phone and your Google Play account, not to
+      your AdMob account.
+    </p>
+    <p>
+      Uninstalling AdmobDash removes everything it stored on your phone. Revoking AdmobDash's access in your Google Account stops
+      any further reading of your data; the app keeps showing what it already cached until you sign out or uninstall it.
+    </p>
+
+    <h2>Who AdmobDash talks to</h2>
+    <p>AdmobDash goes online only to reach Google. It has no servers of its own and uses no other services.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Recipient</th>
+            <th>What is sent</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google sign-in (Google Play services) and Google's OAuth token endpoint</td>
+            <td>Your authorization request and, at sign-out, the access token to revoke</td>
+            <td>To grant and revoke read-only access</td>
+          </tr>
+          <tr>
+            <td>AdMob API (<code>admob.googleapis.com</code>) and AdSense Management API (<code>adsense.googleapis.com</code>)</td>
+            <td>The access token and report requests (date ranges, dimensions, display currency)</td>
+            <td>To read your AdMob reports, apps and ad units, and your AdSense payments</td>
+          </tr>
+          <tr>
+            <td>Google AdMob and the Google User Messaging Platform (free version and Pro trial only)</td>
+            <td>Your advertising ID (AAID) and app set ID, your IP address (from which Google may estimate a general location), device and app information, ad interactions, SDK diagnostics, and your consent choices</td>
+            <td>To request and display banner and rewarded ads, and to record your consent</td>
+          </tr>
+          <tr>
+            <td>Google Play Billing</td>
+            <td>Your purchase of AdmobDash Pro or your subscription to it, and a one-way hash derived from your device's Android ID</td>
+            <td>To sell Pro, confirm that you own it or that your subscription is active, and help Google detect fraud</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Links in the app (the AdMob console, your apps' store pages, Google Play subscriptions, this policy) open in your browser
+      or the Play Store app, not inside AdmobDash.
+    </p>
+
+    <h2>Advertising</h2>
+    <p>The free version of AdmobDash shows ads supplied by Google AdMob:</p>
+    <ul>
+      <li><strong>One banner</strong> below the content on Overview, Trends and Apps. Never in Settings, Help, the upgrade sheet or sample data, and never over your numbers.</li>
+      <li><strong>Rewarded ads:</strong> never forced on you. One plays only after you choose to watch an ad for one hour of Pro in the upgrade sheet.</li>
+    </ul>
+    <p>
+      AdmobDash shows no interstitial, app-open or timed ads. Ad requests carry no information from your AdMob or AdSense
+      account. During an hour of Pro from an ad no banner is shown. Once you buy or subscribe to Pro, AdmobDash shows no ads and
+      does not start the ad SDK.
+    </p>
+    <p>
+      We use Google AdMob only, with no other ad network or mediation layer, and we have not added any analytics or
+      crash-reporting SDK. The Google SDKs collect their own diagnostics, which we do not receive.
+    </p>
+
+    <h3>Consent (EEA, UK, and Switzerland)</h3>
+    <p>
+      If you are in the European Economic Area, the United Kingdom, or Switzerland, AdmobDash asks for your consent after you
+      sign in and before any ad is requested, using Google's certified User Messaging Platform. You can review or change your
+      choice at any time under <strong>Settings &rarr; Privacy options</strong>. If you decline, the app remains fully usable;
+      Google may still show limited, non-personalized ads, and the hour of Pro from an ad is not offered while ads cannot be
+      requested.
+    </p>
+
+    <h3>US state privacy laws</h3>
+    <p>
+      We do not sell your personal information, and we do not share it for cross-context behavioral advertising in exchange for
+      money. Residents of US states with applicable privacy laws are shown a notice with an opt-out choice, delivered through
+      the same Privacy options screen.
+    </p>
+
+    <h3>Controlling the advertising ID</h3>
+    <p>
+      Android lets you reset or delete your advertising ID at any time under <strong>Settings &rarr; Privacy &rarr; Ads</strong>
+      (the exact path varies by device). Deleting it stops personalized advertising system-wide.
+    </p>
+    <p>
+      Google's handling of ad data is governed by the
+      <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>; see also
+      <a href="https://support.google.com/admob/answer/6128543" rel="noopener" target="_blank">how Google uses data in AdMob</a>.
+    </p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Internet access</strong>, to reach Google's APIs and, in the free version, to load ads.</li>
+      <li><strong>Notifications</strong>, asked for only when you turn on the daily summary or anomaly alerts. They are computed on your phone from the cache.</li>
+      <li><strong>The advertising ID</strong>, for ads in the free version.</li>
+      <li><strong>Google Play's billing service</strong>, for AdmobDash Pro.</li>
+    </ul>
+    <p>AdmobDash does not ask for your location, contacts, camera, microphone, photos or files.</p>
+
+    <h2>What you choose to share</h2>
+    <ul>
+      <li><strong>CSV export</strong> writes a file wherever you pick in the system file picker. The file is not encrypted and amounts are not masked; once it leaves AdmobDash, it is yours to protect.</li>
+      <li><strong>Widgets and notifications</strong> show earnings on your home screen and lock screen, where anyone who can see your screen can read them. Amount masking hides amounts in both and shows only percentages.</li>
+      <li><strong>Send feedback</strong> opens an email to us in your email app with the app version, phone model and Android version filled in, and nothing from your account or reports. You decide what to send.</li>
+    </ul>
+
+    <h2>Android backup</h2>
+    <p>
+      AdmobDash turns off Android's cloud backup and device-to-device transfer for everything it stores. On a new phone you sign
+      in again, and Google Play restores your Pro purchase.
+    </p>
+
+    <h2>Security</h2>
+    <p>
+      All network traffic goes to Google over HTTPS. Data on the phone stays in the app's private storage, protected by Android's
+      app sandbox and device encryption, and no token is ever written to storage.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      AdmobDash is intended for adults who run AdMob accounts. It is not directed to children, and we do not knowingly collect
+      data from children. Its ads are not set as child-directed and are limited to content rated PG.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy changes, the new version will be posted at this address with a new date. If AdmobDash ever starts using
+      your Google data in a new way, it will ask for your consent again first.
+    </p>
+
+    <h2>Additional information for the EEA, UK and Switzerland</h2>
+    <p>
+      This section gives the information required by the EU and UK General Data Protection Regulation and the Swiss Federal Act
+      on Data Protection.
+    </p>
+
+    <h3>Controller</h3>
+    <p>
+      The controller for the processing described in this policy is Yaner Yang, publishing as Yaner Apps, reachable at
+      <a href={mailto()}>{studio.email}</a>.
+    </p>
+
+    <h3>Purposes and legal bases</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Purpose</th>
+            <th>Data</th>
+            <th>Legal basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Showing your AdMob earnings and AdSense payments</td>
+            <td>Your AdMob and AdSense data, read from Google and kept on your phone</td>
+            <td>Necessary to provide the app you asked to use (Art. 6(1)(b) GDPR). We do not receive this data</td>
+          </tr>
+          <tr>
+            <td>Providing Pro you bought or subscribed to</td>
+            <td>Your Google Play purchase or subscription status and purchase token, and the order records Google Play provides</td>
+            <td>Necessary to perform the contract you entered into when buying (Art. 6(1)(b) GDPR)</td>
+          </tr>
+          <tr>
+            <td>Personalized ads, and storing or reading ad identifiers on your device</td>
+            <td>Advertising ID, app set ID, IP address, ad interactions</td>
+            <td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Privacy options</td>
+          </tr>
+          <tr>
+            <td>Non-personalized ads, ad measurement and fraud prevention</td>
+            <td>IP address, device and app information, ad interactions</td>
+            <td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td>
+          </tr>
+          <tr>
+            <td>Answering your emails</td>
+            <td>Your email address, your message and the app and device details it carries</td>
+            <td>Legitimate interests in responding to you (Art. 6(1)(f)); we delete the correspondence once the matter is closed, and within 12 months at the latest</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Data that stays on your device is not processed by us at all. You are not required to provide any personal data: sample
+      data mode works without signing in. If you decline consent you see only limited ads. We make no decisions based solely on
+      automated processing that have legal or similarly significant effects on you; with your consent, Google may use ad data to
+      personalize the ads you see.
+    </p>
+
+    <h3>International transfers</h3>
+    <p>
+      Google may process data in the United States and other countries, relying on the EU-U.S. Data Privacy Framework, its UK
+      Extension and the Swiss-U.S. Data Privacy Framework, and on Standard Contractual Clauses where needed (see
+      <a href="https://policies.google.com/privacy/frameworks" rel="noopener" target="_blank">Google's data transfer frameworks</a>).
+      We are based outside the EEA, but we receive none of the data sent to Google.
+    </p>
+
+    <h3>Your rights under the GDPR</h3>
+    <p>
+      You have the right to access, rectify and erase your personal data, to restrict or object to its processing, and to data
+      portability. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in
+      the country where you live or work; in the UK this is the Information Commissioner's Office, and in Switzerland the Federal
+      Data Protection and Information Commissioner. The section below explains how to exercise these rights.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Depending on where you live, you may have rights to access, correct, delete, or port your personal data. Since AdmobDash
+      keeps your data on your device, you can exercise these rights directly: export your figures as CSV, sign out to delete
+      them, and revoke access in your Google Account. If you need help, write to <a href={mailto()}>{studio.email}</a> and we
+      will respond within 30 days.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Yaner Apps &mdash; <a href={mailto()}>{studio.email}</a>
+    </p>
+  </div>
+</Layout>
