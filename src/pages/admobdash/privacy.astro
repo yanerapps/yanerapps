@@ -23,7 +23,7 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> AdmobDash reads your AdMob reports, and your AdSense payments if you allow it, with read-only access you grant through Google sign-in. It talks only to Google: there is no AdmobDash server, and your earnings, apps and account details are stored only on your phone. Sign-out deletes them and revokes the app's access. AdmobDash has no analytics and no crash reporting. The free version shows ads from Google AdMob; if you buy AdmobDash Pro, Google Play processes the purchase, and we never see your payment details. We never sell your personal information.</p>
+      <p><strong>In short:</strong> AdmobDash reads your AdMob reports, and your AdSense payments if you allow it, with read-only access you grant through Google sign-in. It talks only to Google: there is no AdmobDash server, and your earnings, apps and account details are stored only on your phone; with Pro, today's earnings total is also kept up to date on the AdmobDash app on your paired Wear OS watch, through Google Play services (see Your Wear OS watch). Sign-out deletes them and revokes the app's access. AdmobDash has no analytics and no crash reporting. The free version shows ads from Google AdMob; if you buy AdmobDash Pro, Google Play processes the purchase, and we never see your payment details. We never sell your personal information.</p>
     </div>
 
     <p>
@@ -58,11 +58,11 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
     <h3>How your Google data is used</h3>
     <p>
       The data AdmobDash receives from Google APIs is used only to show you your own earnings and payments in the app: the
-      Overview, Trends and Apps screens, home screen widgets, the daily summary and anomaly notifications, and the CSV files you
+      Overview, Trends and Apps screens, home screen widgets, the Wear OS tile and complication (Pro), the daily summary and anomaly notifications, and the CSV files you
       choose to export. In particular:
     </p>
     <ul>
-      <li>It is sent nowhere except back to Google's APIs to request the next report. We do not receive it, and we cannot see it.</li>
+      <li>It is sent nowhere except back to Google's APIs to request the next report and, with Pro, to the AdmobDash app on your own paired Wear OS watch, as described under Your Wear OS watch. We do not receive it, and we cannot see it.</li>
       <li>It is never transferred or sold to anyone, and never used for advertising, including the ads AdmobDash itself shows. No AdMob or AdSense data is passed to the ad SDK or used to choose ads.</li>
       <li>It is never used to build profiles, to train models, or for any purpose other than the features you see.</li>
       <li>No person reads it. We have no access to it, and the app has no feature that sends it to us.</li>
@@ -96,7 +96,7 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
     <p>
       <strong>Settings &rarr; Sign out</strong> deletes, on your phone, the report cache, your apps and ad units, and all account
       details (publisher ID, granted scopes, goal, payment threshold, balance and payment history); cancels the background
-      refresh and notifications; and then revokes AdmobDash's access at Google. If revoking fails, for example while offline,
+      refresh and notifications; replaces the item your watch reads with a signed-out one that carries no numbers (see Your Wear OS watch for when the watch shows it); and then revokes AdmobDash's access at Google. If revoking fails, for example while offline,
       your data is still deleted and the app tells you; you can remove AdmobDash's access yourself at any time at
       <a href="https://myaccount.google.com/connections" rel="noopener" target="_blank">Google Account &rarr; Third-party connections</a>.
       Display settings and your Pro purchase are kept, because they belong to the phone and your Google Play account, not to
@@ -105,6 +105,30 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
     <p>
       Uninstalling AdmobDash removes everything it stored on your phone. Revoking AdmobDash's access in your Google Account stops
       any further reading of your data; the app keeps showing what it already cached until you sign out or uninstall it.
+    </p>
+
+    <h2>Your Wear OS watch (Pro)</h2>
+    <p>
+      While AdmobDash runs on your phone, it keeps one small item in Google Play services' Wear OS Data Layer, which syncs it to
+      the AdmobDash app on your paired watch. It updates the item automatically whenever something it holds changes (after a
+      refresh, sign-in or sign-out, a currency or masking change, or Pro starting or ending) and skips updates that would not
+      change it. With Pro the item holds today's estimated earnings in your display currency, today's progress against the same
+      day last week, when the numbers were updated, and whether the phone needs you to sign in again; with amount masking on,
+      the amount is left out. Without Pro, signed out or in sample data, it holds only that state, with no numbers. The watch
+      never receives app names, app or ad unit IDs, your publisher ID or any token.
+    </p>
+    <p>
+      The Data Layer syncs directly when your phone and watch are connected; otherwise Google Play services can relay the item
+      through Google's servers, under Google's own privacy policy. We do not receive it.
+    </p>
+    <p>
+      The watch app keeps only the latest item, in its private storage. When you sign out or Pro ends, the phone replaces the
+      item with one that has no numbers and asks for it to be delivered urgently, but the watch shows the change only once it
+      receives it: if the watch is out of reach, or the phone's write fails, the old numbers stay on the watch until then. A
+      failed write is retried a few times, and again at the next change or the next time AdmobDash starts. Separately,
+      the watch stops showing numbers about 12 hours after their last update even if it hears nothing more; that check uses an
+      inexact alarm, so on a watch in battery-saving idle it can happen somewhat later. Uninstalling the watch app deletes its
+      copy. The watch app has no sign-in, no internet permission, no ads, no analytics and no purchases of its own.
     </p>
 
     <h2>Who AdmobDash talks to</h2>
@@ -139,15 +163,14 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
             <td>Your purchase of AdmobDash Pro or your subscription to it, and a one-way hash derived from your device's Android ID</td>
             <td>To sell Pro, confirm that you own it or that your subscription is active, and help Google detect fraud</td>
           </tr>
+          <tr>
+            <td>Google Play services' Wear OS Data Layer, on your phone and your paired watch</td>
+            <td>With Pro: today's estimated earnings (left out when amounts are masked), currency, progress against last week, when it was updated, and whether you need to sign in again. Without Pro, signed out or in sample data: only that state, with no numbers</td>
+            <td>To show today's earnings on the AdmobDash watch tile, complication and watch app</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p>
-      If you use the AdmobDash watch tile or complication (Pro), the phone app sends today's earnings total, currency and
-      progress to your paired Wear OS watch through Google Play services, which may relay it through Google's servers when the
-      watch is not connected over Bluetooth; it never includes app names, IDs or sign-in tokens, leaves out the amount when
-      amount masking is on, and the watch stops showing it 12 hours after the last update.
-    </p>
     <p>
       Links in the app (the AdMob console, your apps' store pages, Google Play subscriptions, this policy) open in your browser
       or the Play Store app, not inside AdmobDash.
