@@ -39,5 +39,6 @@ const jsonLd = {
   appleTouchIcon={`${base}/apple-touch-icon.png`}
 >
   {home && <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <slot name="head" slot="head" />
   <slot />
 </Shell>

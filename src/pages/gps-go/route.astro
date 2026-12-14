@@ -1,0 +1,64 @@
+---
+import Base from '../../apps/gps-go/layouts/Base.astro';
+import Header from '../../apps/gps-go/components/Header.astro';
+import Footer from '../../apps/gps-go/components/Footer.astro';
+import '../../lib/ui/prose.css';
+import { base, site } from '../../apps/gps-go/data/site';
+
+const playStoreUrl = site.playStoreUrl ?? 'https://play.google.com/store/apps/details?id=com.yanerapps.gpsgo';
+---
+
+<Base title="Open this route in GPS-Go" description="A route shared from GPS-Go, the mock location and route simulator for Android.">
+  <meta slot="head" name="robots" content="noindex" />
+  <Header />
+  <main id="main">
+    <div class="prose">
+      <nav aria-label="GPS-Go navigation" class="product-nav">
+        <a href={base}>GPS-Go</a> <span aria-hidden="true">/</span> Shared route
+      </nav>
+      <div class="prose-header">
+        <h1>Open this route in GPS-Go</h1>
+        <p class="lede" id="route-name" hidden></p>
+      </div>
+      <p>
+        This is a GPS-Go route link. The whole route is in the link itself: it is read on your
+        phone and never sent to our site. With GPS-Go installed on your Android phone, the link opens
+        the route as a preview on the map, and nothing is saved until you tap Save.
+      </p>
+      <p class="actions">
+        <a class="btn btn-primary" id="open-app" href={`${base}/route`}>Open in GPS-Go</a>
+        <a class="btn btn-quiet" href={playStoreUrl} rel="noopener">Get it on Google Play</a>
+      </p>
+      <p>
+        On a computer? Open this link on your Android phone instead. Android {site.minAndroid} or later.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<!-- The route lives in the fragment, which never reaches the server; this script only reads it locally and sends it nowhere. -->
+<script>
+  const open = document.getElementById('open-app') as HTMLAnchorElement;
+  // A query makes this a real navigation rather than a same-page jump, so Android can hand it to the app; the app ignores the query.
+  if (location.hash) open.href = `${location.pathname}?open${location.hash}`;
+
+  const raw = new URLSearchParams(location.hash.slice(1)).get('n');
+  const name = raw
+    ?.replace(/[\p{C}]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (name) {
+    const el = document.getElementById('route-name') as HTMLElement;
+    el.textContent = `Route: ${Array.from(name).slice(0, 80).join('')}`;
+    el.hidden = false;
+  }
+</script>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

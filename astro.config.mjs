@@ -9,7 +9,8 @@ export default defineConfig({
   build: { format: 'file' },
   // Astro's compressor drops the space where a line break comes before an inline element.
   compressHTML: false,
-  integrations: [sitemap(), svelte()],
+  // Every route link is a different route, so the landing page stays out of the sitemap (it is also noindex).
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/gps-go/route') }), svelte()],
   vite: {
     // three is only reached through a dynamic import, so pre-bundle it up front for the dev server.
     optimizeDeps: { include: ['three'] },
