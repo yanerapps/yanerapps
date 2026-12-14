@@ -63,7 +63,7 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
     </p>
     <ul>
       <li>It is sent nowhere except back to Google's APIs to request the next report and, with Pro, to the AdmobDash app on your own paired Wear OS watch, as described under Your Wear OS watch. We do not receive it, and we cannot see it.</li>
-      <li>It is never transferred or sold to anyone, and never used for advertising, including the ads AdmobDash itself shows. No AdMob or AdSense data is passed to the ad SDK or used to choose ads.</li>
+      <li>Apart from that watch sync, which runs through Google Play services and may be relayed or backed up on Google's servers, it is never transferred or sold to anyone, and never used for advertising, including the ads AdmobDash itself shows. No AdMob or AdSense data is passed to the ad SDK or used to choose ads.</li>
       <li>It is never used to build profiles, to train models, or for any purpose other than the features you see.</li>
       <li>No person reads it. We have no access to it, and the app has no feature that sends it to us.</li>
     </ul>
@@ -115,14 +115,14 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
       the AdmobDash app on your paired watch. It updates the item automatically whenever something it holds changes (after a
       refresh, sign-in or sign-out, a currency or masking change, or Pro starting or ending) and skips updates that would not
       change it. With Pro the item holds today's estimated earnings in your display currency, today's progress against the same
-      day last week, when the numbers were updated, whether amount masking is on, and whether the phone needs you to sign in
-      again; with amount masking on, the amount is left out but the progress percentage is still sent. Without Pro, signed out or in sample data, it holds only that state, with no numbers. The watch
+      day last week (when there is one), when the numbers were updated, whether amount masking is on, and whether the phone needs you to sign in
+      again; with amount masking on, the amount is left out but progress is still sent. Without Pro, signed out or in sample data, it holds only that state, with no numbers. The watch
       never receives app names, app or ad unit IDs, your publisher ID or any token.
     </p>
     <p>
-      The Data Layer syncs the item directly over Bluetooth when your phone and watch are connected, and over Wi-Fi or Google's
-      servers when they are not. Google Play services can also back up and relay the item through Google's servers even while
-      the devices are connected over Bluetooth, under Google's own privacy policy. We do not receive it.
+      The Data Layer sends the item directly over Bluetooth when your phone and watch are connected that way; otherwise, over
+      Wi-Fi or mobile data, it is relayed through Google's servers. Separately, Google Play services may keep a backup copy of
+      the item on Google's servers. Both happen under Google's own privacy policy, and we do not receive the item.
     </p>
     <p>
       The watch app keeps only the latest item, in its private storage. When you sign out or Pro ends, the phone starts, in the
@@ -169,7 +169,7 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
           </tr>
           <tr>
             <td>Google Play services' Wear OS Data Layer, on your phone and your paired watch</td>
-            <td>With Pro: today's estimated earnings (left out when amounts are masked), currency, progress against last week (sent even when amounts are masked), whether amount masking is on, when it was updated, and whether you need to sign in again. Without Pro, signed out or in sample data: only that state, with no numbers</td>
+            <td>With Pro: today's estimated earnings (left out when amounts are masked), currency, progress against last week when available (sent even when amounts are masked), whether amount masking is on, when it was updated, and whether you need to sign in again. Without Pro, signed out or in sample data: only that state, with no numbers</td>
             <td>To show today's earnings on the AdmobDash watch tile, complication and watch app</td>
           </tr>
         </tbody>
@@ -241,7 +241,7 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
 
     <h2>Android backup</h2>
     <p>
-      AdmobDash turns off Android's cloud backup and device-to-device transfer for everything it stores. On a new phone you sign
+      On your phone, AdmobDash turns off Android's cloud backup and device-to-device transfer for everything it stores. This does not cover the watch item, which Google Play services may back up as described under Your Wear OS watch. On a new phone you sign
       in again, and Google Play restores your Pro purchase.
     </p>
 
@@ -341,7 +341,8 @@ const description = 'Privacy policy for AdmobDash (com.yanerapps.addash), a read
     <p>
       Depending on where you live, you may have rights to access, correct, delete, or port your personal data. Since AdmobDash
       keeps your data on your device, you can exercise these rights directly: export your figures as CSV, sign out to delete
-      them, and revoke access in your Google Account. If you need help, write to <a href={mailto()}>{studio.email}</a> and we
+      them, and revoke access in your Google Account. The copy on your watch goes away with a delay, as described under Your
+      Wear OS watch. If you need help, write to <a href={mailto()}>{studio.email}</a> and we
       will respond within 30 days.
     </p>
 
