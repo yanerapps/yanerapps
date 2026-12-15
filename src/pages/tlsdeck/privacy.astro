@@ -1,0 +1,121 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Privacy Policy — TLSDeck';
+const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a TLS certificate checker for Android by Yaner Apps.';
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="TLSDeck navigation" class="product-nav">
+      <a href="/privacy">Privacy by app</a> <span aria-hidden="true">/</span> TLSDeck
+    </nav>
+    <div class="prose-header">
+      <h1>Privacy Policy</h1>
+      <p class="lede">TLSDeck for Android (<code>com.yanerapps.certmonitor</code>)</p>
+      <div class="meta">
+        <span>Effective: 14 Dec 2026</span>
+        <span>&middot;</span>
+        <span>Updated: 14 Dec 2026</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p><strong>In short:</strong> TLSDeck has no accounts, no servers of our own, no ads, no analytics and no crash reporting. The services you add, what the app sees when it checks them and your settings stay on your phone. The app connects only to the servers you add, to read their certificates.</p>
+    </div>
+
+    <p>
+      TLSDeck checks the TLS certificates of servers you add and reminds you before they expire. It is made by Yaner Apps, an independent developer studio ("we", "us"). This page says what the app does with your data.
+    </p>
+
+    <h2>What stays on your phone</h2>
+    <p>
+      TLSDeck keeps the following in its private storage on your phone. It is never sent to us, and we have no way to read it:
+    </p>
+    <ul>
+      <li><strong>Your targets</strong>: host name or IP address, port, and the optional name and group you give them.</li>
+      <li><strong>Check history</strong>: what your phone saw when it checked each target, namely the server's certificate details (issuer, subject, alternative names, validity dates, SHA-256 fingerprint) and whether your phone trusted it. History is kept for 90 days.</li>
+      <li><strong>Reminders and settings</strong>, such as which reminders are on and when the last background check ran.</li>
+      <li><strong>Diagnostic timing logs</strong> about checks, which stay on your phone and are never sent anywhere.</li>
+    </ul>
+    <p>
+      This data is excluded from Android cloud backup and from device-to-device transfer. Deleting a target removes its history and pending reminders; uninstalling the app removes everything.
+    </p>
+
+    <h2>What the app connects to</h2>
+    <p>
+      TLSDeck connects only to the servers you add, when you add or recheck a target and in a background check about once a day:
+    </p>
+    <ul>
+      <li><strong>DNS lookups.</strong> To reach a target given by name, your phone looks the name up through Android's normal DNS resolver, so your DNS provider (or Private DNS server) sees the name, as with any website you visit.</li>
+      <li><strong>Your servers.</strong> Your phone then connects directly to that server and reads the certificate it presents in a standard TLS handshake. The server sees your IP address. As with any HTTPS connection, the host name is sent in the handshake (SNI), so networks along the way can see it too.</li>
+      <li><strong>Your local network.</strong> Targets on your home or office network are reached over the local network. On Android 17 and later this needs Android's local network permission, which TLSDeck uses only to reach targets you add.</li>
+    </ul>
+    <p>
+      TLSDeck does not send your target list, history or anything else to those servers, to us, or to anyone else. It never asks for or stores private keys, passwords or other credentials. Only add servers you run or are allowed to check.
+    </p>
+
+    <h2>Notifications</h2>
+    <p>
+      If you turn reminders on, TLSDeck notifies you before a certificate expires and when a check finds a certificate problem. Notifications are created on your phone from the stored dates. They mark the host name as private, so a locked phone set to hide sensitive content shows them without it.
+    </p>
+
+    <h2>Permissions</h2>
+    <p>TLSDeck itself asks for these:</p>
+    <ul>
+      <li><strong>Internet access</strong>, to connect to the servers you add.</li>
+      <li><strong>Network state</strong>, to run background checks only when your phone is online.</li>
+      <li><strong>Notifications</strong>, for the reminders you turn on.</li>
+      <li><strong>Local network access</strong> (Android 17 and later), to reach targets on your local network.</li>
+    </ul>
+    <p>The Android libraries the app uses add these when the app is built:</p>
+    <ul>
+      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>) and <strong>foreground service</strong> (<code>FOREGROUND_SERVICE</code>), so the daily background check can finish once it has started.</li>
+      <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), so the daily check and reminders are scheduled again after the phone restarts.</li>
+      <li><strong>The app's own internal permission</strong> (<code>com.yanerapps.certmonitor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), which only lets parts of TLSDeck send messages to each other and keeps other apps out.</li>
+    </ul>
+    <p>TLSDeck does not ask for your location, contacts, camera, microphone, photos or files.</p>
+
+    <h2>Send feedback</h2>
+    <p>
+      <strong>Settings &rarr; Send feedback</strong> opens an email to us in your email app containing only the app version, the Android version and your phone model. Nothing is sent unless you send that email yourself, and it never includes your targets or history.
+    </p>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>No accounts, sign-in or profiles.</li>
+      <li>No servers of our own, so we hold no copy of your data.</li>
+      <li>No ads, no analytics and no crash reporting.</li>
+      <li>No sale or sharing of personal information.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>
+      TLSDeck is a tool for people who run or manage web services. It is not directed at children, and we do not knowingly collect data from children.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy changes, the new version will be posted on this page with a new date.
+    </p>
+
+    <h2>Additional information for the EEA, UK and Switzerland</h2>
+    <p>
+      The controller is Yaner Yang, publishing as Yaner Apps, reachable at <a href={mailto()}>{studio.email}</a>. The only personal data we process is email you send us: your address, your message and the app and device details it carries. We use it only to answer you, based on our legitimate interest in responding (Art. 6(1)(f) GDPR), and delete it once the matter is closed, within 12 months at the latest. Data that stays on your phone is not processed by us at all.
+    </p>
+    <p>
+      You have the right to access, rectify and erase your personal data, to restrict or object to its processing, and to data portability, and to lodge a complaint with a data protection supervisory authority where you live or work.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Since TLSDeck keeps your data on your phone, you can see, change and delete it directly in the app. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Yaner Apps &mdash; <a href={mailto()}>{studio.email}</a>
+    </p>
+  </div>
+</Layout>
