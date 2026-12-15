@@ -31,7 +31,7 @@ try {
   let target;
   for (let i = 0; i < 50 && !target; i++) {
     await new Promise((r) => setTimeout(r, 200));
-    target = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })
+    target = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })  // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- local Chrome DevTools endpoint on 127.0.0.1
       .then((r) => r.json())
       .catch(() => undefined);
   }

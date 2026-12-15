@@ -1,6 +1,3 @@
-# Semgrep ERROR findings on main when this was added (job fails until triaged):
-#   scripts/sky-poster.mjs:34 react-insecure-request (http:// to local 127.0.0.1)
-
 name: Security scan
 
 on:
