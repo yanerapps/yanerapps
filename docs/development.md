@@ -4,7 +4,7 @@ The **Yaner Apps** site: the studio home page, each app's privacy policy and sup
 
 ## Develop
 
-Node 22.23.4 or later (`.node-version` pins the major version for Cloudflare builds).
+Node 26 or later (`.node-version` pins the major version for Cloudflare builds).
 
 ```sh
 npm install
