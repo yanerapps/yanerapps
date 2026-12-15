@@ -35,7 +35,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
     </p>
     <ul>
       <li><strong>Your targets</strong>: host name or IP address, port, and the optional name and group you give them.</li>
-      <li><strong>Check history</strong>: what your phone saw when it checked each target, namely the server's certificate details (issuer, subject, alternative names, validity dates, SHA-256 fingerprint) and whether your phone trusted it. Each time a target is checked, entries for it older than 90 days are removed, except its latest result and its latest successful one. A target that is not being checked keeps its older history until it is checked again or deleted.</li>
+      <li><strong>Check history</strong>: what your phone saw when it checked each target, namely the server's certificate details (issuer, subject, alternative names, validity dates, SHA-256 fingerprint) and whether your phone trusted it. Each time a target is checked, entries for it older than 90 days are removed, except its latest result and the most recent check that obtained a certificate (even one your phone did not trust or that did not match the name). A target that is not being checked keeps its older history until it is checked again or deleted.</li>
       <li><strong>Reminders and settings</strong>, such as which reminders are on and when the last background check ran.</li>
     </ul>
     <p>
@@ -65,7 +65,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
 
     <h2>Permissions</h2>
     <p>
-      Android asks you to allow only <strong>notifications</strong> (for the reminders you turn on) and, on Android 17 and later, <strong>local network access</strong> (to reach targets you add on your local network). The others are normal permissions that Android grants at install, with no prompt.
+      Android asks you to allow only <strong>notifications</strong> (for the reminders you turn on) and, on Android 17 and later, <strong>local network access</strong> (to reach targets you add on your local network). The others are granted at install with no prompt: normal permissions, which Android gives any app that declares them, and one signature permission, which only apps signed by us can hold.
     </p>
     <p>TLSDeck itself declares these:</p>
     <ul>
@@ -73,7 +73,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       <li><strong>Network state</strong>, to tell whether your phone is connected to a network, including a local-only one, before a background check.</li>
       <li><strong>Notifications</strong> and <strong>local network access</strong>, as above.</li>
     </ul>
-    <p>The Android libraries the app uses add these when the app is built, all normal permissions. The first three come from WorkManager, which runs the background checks:</p>
+    <p>The Android libraries the app uses add these when the app is built. The first three are normal permissions from WorkManager, which runs the background checks; the last is a signature permission from AndroidX:</p>
     <ul>
       <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>), so a background check can finish once it has started.</li>
       <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>), which WorkManager declares for work that needs it. TLSDeck's daily check does not run as a foreground service.</li>
