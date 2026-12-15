@@ -35,25 +35,27 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
     </p>
     <ul>
       <li><strong>Your targets</strong>: host name or IP address, port, and the optional name and group you give them.</li>
-      <li><strong>Check history</strong>: what your phone saw when it checked each target, namely the server's certificate details (issuer, subject, alternative names, validity dates, SHA-256 fingerprint) and whether your phone trusted it. History is kept for 90 days.</li>
+      <li><strong>Check history</strong>: what your phone saw when it checked each target, namely the server's certificate details (issuer, subject, alternative names, validity dates, SHA-256 fingerprint) and whether your phone trusted it. Each time a target is checked, entries for it older than 90 days are removed, except its latest result and its latest successful one. A target that is not being checked keeps its older history until it is checked again or deleted.</li>
       <li><strong>Reminders and settings</strong>, such as which reminders are on and when the last background check ran.</li>
-      <li><strong>Diagnostic timing logs</strong> about checks, which stay on your phone and are never sent anywhere.</li>
     </ul>
     <p>
-      This data is excluded from Android cloud backup and from device-to-device transfer. Deleting a target removes its history and pending reminders; uninstalling the app removes everything.
+      This stored data is excluded from Android cloud backup and from device-to-device transfer. Deleting a target removes its history and pending reminders; uninstalling the app removes everything it stored.
+    </p>
+    <p>
+      Background checks also write short timing messages, with no host names, to Android's system log (logcat) on your phone. The app does not save or upload them.
     </p>
 
     <h2>What the app connects to</h2>
     <p>
-      TLSDeck connects only to the servers you add, when you add or recheck a target and in a background check about once a day:
+      TLSDeck connects only to the servers you add, when you add or recheck a target and in a background check about once a day. If a check fails because of a temporary network problem, it tries again automatically about 15 minutes and then 60 minutes later:
     </p>
     <ul>
       <li><strong>DNS lookups.</strong> To reach a target given by name, your phone looks the name up through Android's normal DNS resolver, so your DNS provider (or Private DNS server) sees the name, as with any website you visit.</li>
-      <li><strong>Your servers.</strong> Your phone then connects directly to that server and reads the certificate it presents in a standard TLS handshake. The server sees your IP address. As with any HTTPS connection, the host name is sent in the handshake (SNI), so networks along the way can see it too.</li>
+      <li><strong>Your servers.</strong> Your phone then connects directly to that server and reads the certificate it presents in a standard TLS handshake. The server sees your IP address. For a target given by name, the name is also sent in the handshake (SNI), as with any HTTPS connection, so networks along the way can see it too.</li>
       <li><strong>Your local network.</strong> Targets on your home or office network are reached over the local network. On Android 17 and later this needs Android's local network permission, which TLSDeck uses only to reach targets you add.</li>
     </ul>
     <p>
-      TLSDeck does not send your target list, history or anything else to those servers, to us, or to anyone else. It never asks for or stores private keys, passwords or other credentials. Only add servers you run or are allowed to check.
+      Apart from a target's own name going to DNS and to that target's server as described above, TLSDeck does not send your saved target list, your history or anything else to any server, to us, or to anyone else. It never asks for or stores private keys, passwords or other credentials. Only add servers you run or are allowed to check.
     </p>
 
     <h2>Notifications</h2>
@@ -62,16 +64,19 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
     </p>
 
     <h2>Permissions</h2>
-    <p>TLSDeck itself asks for these:</p>
+    <p>
+      Android asks you to allow only <strong>notifications</strong> (for the reminders you turn on) and, on Android 17 and later, <strong>local network access</strong> (to reach targets you add on your local network). The others are normal permissions that Android grants at install, with no prompt.
+    </p>
+    <p>TLSDeck itself declares these:</p>
     <ul>
       <li><strong>Internet access</strong>, to connect to the servers you add.</li>
-      <li><strong>Network state</strong>, to run background checks only when your phone is online.</li>
-      <li><strong>Notifications</strong>, for the reminders you turn on.</li>
-      <li><strong>Local network access</strong> (Android 17 and later), to reach targets on your local network.</li>
+      <li><strong>Network state</strong>, to tell whether your phone is connected to a network, including a local-only one, before a background check.</li>
+      <li><strong>Notifications</strong> and <strong>local network access</strong>, as above.</li>
     </ul>
-    <p>The Android libraries the app uses add these when the app is built:</p>
+    <p>The Android libraries the app uses add these when the app is built, all normal permissions. The first three come from WorkManager, which runs the background checks:</p>
     <ul>
-      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>) and <strong>foreground service</strong> (<code>FOREGROUND_SERVICE</code>), so the daily background check can finish once it has started.</li>
+      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>), so a background check can finish once it has started.</li>
+      <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>), which WorkManager declares for work that needs it. TLSDeck's daily check does not run as a foreground service.</li>
       <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), so the daily check and reminders are scheduled again after the phone restarts.</li>
       <li><strong>The app's own internal permission</strong> (<code>com.yanerapps.certmonitor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), which only lets parts of TLSDeck send messages to each other and keeps other apps out.</li>
     </ul>
@@ -79,13 +84,13 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
 
     <h2>Send feedback</h2>
     <p>
-      <strong>Settings &rarr; Send feedback</strong> opens an email to us in your email app containing only the app version, the Android version and your phone model. Nothing is sent unless you send that email yourself, and it never includes your targets or history.
+      <strong>Settings &rarr; Send feedback</strong> opens an email to us in your email app with a subject and a pre-filled note of the app version, the Android version and API level, and your phone's maker and model. If no email app is installed, TLSDeck copies our address and that text to the clipboard instead. Nothing is sent unless you send an email yourself, and it never includes your targets or history. We keep feedback emails we receive as described below.
     </p>
 
     <h2>What we do not do</h2>
     <ul>
       <li>No accounts, sign-in or profiles.</li>
-      <li>No servers of our own, so we hold no copy of your data.</li>
+      <li>No servers of our own, so we hold no copy of your targets or history.</li>
       <li>No ads, no analytics and no crash reporting.</li>
       <li>No sale or sharing of personal information.</li>
     </ul>
@@ -110,7 +115,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
 
     <h2>Your rights</h2>
     <p>
-      Since TLSDeck keeps your data on your phone, you can see, change and delete it directly in the app. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
+      Since TLSDeck keeps your data on your phone, you can edit your targets, view their history, and delete a target together with its history directly in the app. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
     </p>
 
     <h2>Contact</h2>
