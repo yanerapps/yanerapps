@@ -93,7 +93,7 @@ export const apps = {
     },
   },
   admobdash: {
-    name: 'AdmobDash',
+    name: 'AdDash by YanerApps',
     blurb: 'a read-only AdMob earnings dashboard for Android',
     // Not released yet: no showcase on the studio home page until it is on Google Play with its final icon.
     playStoreUrl: null as string | null,

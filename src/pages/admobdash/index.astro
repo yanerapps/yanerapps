@@ -6,9 +6,9 @@ import SiteFooter from '../../lib/ui/SiteFooter.astro';
 
 const app = apps.admobdash;
 const paths = appPaths('admobdash');
-const title = 'AdmobDash — Your AdMob earnings, read-only';
+const title = 'AdDash by YanerApps — A dashboard for your AdMob earnings';
 const description =
-  'A read-only AdMob earnings dashboard for Android. See earnings, trends, apps and your payout balance, with data that stays on your phone.';
+  'AdDash by YanerApps is a read-only dashboard for your AdMob earnings on Android. See earnings, trends, apps and your payout balance, with data that stays on your phone.';
 
 const cards = [
   {
@@ -50,8 +50,8 @@ const plans = [
 ];
 
 const commitments = [
-  ['Read-only', 'AdmobDash can see your AdMob data, and AdSense payments if you allow it. It can never change anything.'],
-  ['No AdmobDash server', 'Your phone talks to Google directly. Your earnings are never sent to us.'],
+  ['Read-only', 'AdDash can see your AdMob data, and AdSense payments if you allow it. It can never change anything.'],
+  ['No AdDash server', 'Your phone talks to Google directly. Your earnings are never sent to us.'],
   ['No analytics', 'No analytics or crash-reporting SDK, and no account with us.'],
   ['Your data stays out of ads', 'Ad requests carry nothing from your AdMob or AdSense account.'],
 ];
@@ -85,9 +85,9 @@ const links = [
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="page"><div class="hero-copy">
-        <h1 id="hero-title">Your AdMob earnings, <em>read-only.</em></h1>
+        <h1 id="hero-title">AdDash by YanerApps. <em>Your AdMob earnings, read-only.</em></h1>
         <p class="lede">
-          AdmobDash shows the earnings of your AdMob account on your Android phone: today, any range you choose, by app,
+          AdDash by YanerApps shows the earnings of your AdMob account on your Android phone: today, any range you choose, by app,
           ad unit and country, and when your next payment is due. Sign in with Google to grant read-only access; your
           reports are saved on your phone and nowhere else.
         </p>
@@ -106,7 +106,7 @@ const links = [
           <p class="kicker reveal">01 · What it shows</p>
           <h2 class="reveal" id="features-title">The numbers you open the console for.</h2>
           <p class="lede reveal">
-            AdmobDash reads your reports through Google’s AdMob API and keeps a copy on your phone, so it opens on your
+            AdDash reads your reports through Google’s AdMob API and keeps a copy on your phone, so it opens on your
             latest numbers and refreshes behind them.
           </p>
         </header>
@@ -134,12 +134,12 @@ const links = [
           <h2 class="reveal" id="pro-title">Free to use. Pro for more.</h2>
           <p class="lede reveal">
             The free version shows one Google AdMob banner below the content, never in Settings and never over your
-            numbers. AdmobDash Pro removes it and adds Pro widgets and anomaly alerts, as a monthly or yearly
+            numbers. AdDash Pro removes it and adds Pro widgets and anomaly alerts, as a monthly or yearly
             subscription or a one-time lifetime purchase. You can also watch an ad for one hour of Pro.
           </p>
         </header>
         <div class="compare panel reveal">
-          <table aria-label="AdmobDash Free compared with AdmobDash Pro">
+          <table aria-label="AdDash Free compared with AdDash Pro">
             <thead>
               <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
             </thead>
@@ -161,15 +161,15 @@ const links = [
           <p class="kicker reveal">03 · Your data</p>
           <h2 class="reveal" id="privacy-title">Your earnings stay on your phone.</h2>
           <p class="lede reveal">
-            AdmobDash asks Google only for read-only access and has no server of its own. Everything it reads is kept on
+            AdDash asks Google only for read-only access and has no server of its own. Everything it reads is kept on
             your phone.
           </p>
         </header>
         <div class="privacy-layout">
           <ul class="points reveal">
             <li>Sign-in asks only to see your AdMob data. Read-only AdSense access is asked for only when you open your payout balance.</li>
-            <li>Access tokens are never saved, and sign-out deletes everything AdmobDash stored about your account and revokes its access.</li>
-            <li>With Pro, AdmobDash shows no ads and does not start the ad SDK.</li>
+            <li>Access tokens are never saved, and sign-out deletes everything AdDash stored about your account and revokes its access.</li>
+            <li>With Pro, AdDash shows no ads and does not start the ad SDK.</li>
             <li>See the <a href={paths.privacy}>privacy policy</a> for full details on Google data, ads, consent and purchases.</li>
           </ul>
           <dl class="commitments panel reveal">
@@ -183,10 +183,10 @@ const links = [
       <div class="page">
         <div class="band panel reveal">
           <div>
-            <h2 id="get-title">AdmobDash is coming soon to Google Play.</h2>
+            <h2 id="get-title">AdDash by YanerApps is coming soon to Google Play.</h2>
             <p>
               Android 12 or later. Questions? See <a href={paths.support}>support</a> or
-              <a href={mailto(app.name)}>email us</a>. AdmobDash is an independent app and is not affiliated with Google
+              <a href={mailto(app.name)}>email us</a>. AdDash is an independent app and is not affiliated with Google
               or AdMob.
             </p>
           </div>
