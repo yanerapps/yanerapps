@@ -2,18 +2,18 @@
 import Layout from '../../studio/layouts/Layout.astro';
 import { mailto, studio } from '../../apps/registry';
 
-const title = 'Support — AdmobDash';
-const description = 'Support and contact for AdmobDash by Yaner Apps.';
+const title = 'Support — AdDash by YanerApps';
+const description = 'Support and contact for AdDash by YanerApps, a read-only dashboard for your AdMob earnings on Android.';
 
 // One tap opens a mail draft with the report fields already laid out.
 const template =
   `mailto:${studio.email}?` +
   new URLSearchParams({
-    subject: 'AdmobDash: ',
+    subject: 'AdDash: ',
     body: [
       'Device model: ',
       'Android version: ',
-      'AdmobDash version (Settings → Version): ',
+      'AdDash version (Settings → Version): ',
       '',
       'What I did:',
       '',
@@ -29,15 +29,15 @@ const template =
 
 <Layout title={title} description={description}>
   <div class="prose">
-    <nav aria-label="AdmobDash navigation" class="product-nav">
-      <a href="/support">Support by app</a> <span aria-hidden="true">/</span> <a href="/admobdash">AdmobDash</a>
+    <nav aria-label="AdDash navigation" class="product-nav">
+      <a href="/support">Support by app</a> <span aria-hidden="true">/</span> <a href="/admobdash">AdDash by YanerApps</a>
       <span aria-hidden="true"> · </span><a href="/admobdash/privacy">Privacy</a>
     </nav>
     <div class="prose-header">
       <h1>Support</h1>
-      <p class="lede">Questions, bug reports, and privacy requests for AdmobDash.</p>
+      <p class="lede">Questions, bug reports, and privacy requests for AdDash by YanerApps.</p>
       <div class="meta">
-        <span>Updated: 12 Dec 2026</span>
+        <span>Updated: 18 Dec 2026</span>
       </div>
     </div>
 
@@ -75,7 +75,7 @@ const template =
 
     <h3>Why a second permission for the unpaid balance?</h3>
     <p>
-      Sign-in asks only for read-only AdMob access. Your balance lives in AdSense, where AdMob pays out, so AdmobDash asks
+      Sign-in asks only for read-only AdMob access. Your balance lives in AdSense, where AdMob pays out, so AdDash asks
       for read-only AdSense access only when you open the balance. Everything else works without it.
     </p>
 
@@ -84,34 +84,34 @@ const template =
       The daily summary is off until you turn it on in <strong>Settings &rarr; Notifications</strong>. Anomaly alerts are
       part of Pro, must be turned on there too, and are sent only when yesterday differs from the average of the 7
       complete days before it by at least your alert threshold; they need 7 complete days of history and an average of at
-      least 1.00. Android must also allow notifications for AdmobDash. If AdmobDash needs you to sign in again, it sends
+      least 1.00. Android must also allow notifications for AdDash. If AdDash needs you to sign in again, it sends
       nothing until you do.
     </p>
 
     <h3>Why did a refresh wait or show Stale?</h3>
     <p>
-      Refresh is accepted once a minute. When Google&rsquo;s API is busy or over quota, AdmobDash waits from 30 seconds up
+      Refresh is accepted once a minute. When Google&rsquo;s API is busy or over quota, AdDash waits from 30 seconds up
       to 30 minutes, keeps showing saved data, then tries again on its own at the time shown; you can still refresh
       yourself. Data older than 6 hours is marked so you know to refresh.
     </p>
 
     <h3>How do I add home screen widgets?</h3>
     <p>
-      Touch and hold an empty spot on your home screen, tap <strong>Widgets</strong> and find AdmobDash. The Earnings
+      Touch and hold an empty spot on your home screen, tap <strong>Widgets</strong> and find AdDash. The Earnings
       widget is free; Earnings by app, One app and Metrics are part of Pro. Widgets show your account after you sign in,
       not sample data.
     </p>
 
-    <h3>How do I remove AdmobDash&rsquo;s access to my account?</h3>
+    <h3>How do I remove AdDash&rsquo;s access to my account?</h3>
     <p>
       <strong>Settings &rarr; Sign out</strong> deletes your cached reports and account details from the phone and revokes
-      AdmobDash&rsquo;s access at Google. You can also remove it at any time at
+      AdDash&rsquo;s access at Google. You can also remove it at any time at
       <a href="https://myaccount.google.com/connections" rel="noopener" target="_blank">Google Account &rarr; Third-party connections</a>.
     </p>
 
-    <h3>How do I restore AdmobDash Pro on a new phone?</h3>
+    <h3>How do I restore AdDash Pro on a new phone?</h3>
     <p>
-      Sign in to Google Play with the same Google account you used to buy or subscribe to Pro, open AdmobDash while
+      Sign in to Google Play with the same Google account you used to buy or subscribe to Pro, open AdDash while
       online, and tap <strong>Settings &rarr; Restore purchases</strong>. To cancel a subscription, use
       <strong>Settings &rarr; Manage subscription</strong>, which opens Google Play.
     </p>
@@ -122,6 +122,6 @@ const template =
       <a href="/admobdash/privacy">privacy policy</a> for details.
     </p>
 
-    <p>AdmobDash is an independent app and is not affiliated with Google or AdMob.</p>
+    <p>AdDash by YanerApps is an independent app and is not affiliated with Google or AdMob.</p>
   </div>
 </Layout>
