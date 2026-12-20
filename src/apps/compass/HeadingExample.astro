@@ -1,0 +1,60 @@
+---
+const center = 238;
+---
+
+<section id="readout" class="example block" aria-labelledby="accuracy-title">
+  <div class="wrap">
+    <div class="example-text">
+      <h2 id="accuracy-title">Heading accuracy</h2>
+      <p>Compass rates readings Good, Fair, Poor or Unreliable. A smaller margin of error means a more precise heading.</p>
+    </div>
+    <div class="demonstration" data-compass>
+      <svg viewBox="-200 -188 400 215" fill="none" role="img" aria-label="A sample heading of 238 degrees. The shaded arc shows the margin of error.">
+        <path d="M-159 0A159 159 0 0 1 159 0" stroke="currentColor" stroke-opacity=".16" />
+        <path class="range" d="M-159 0A159 159 0 0 1 159 0" pathLength="60" stroke="var(--accent)" stroke-opacity=".26" stroke-width="32" stroke-dasharray="4 60" stroke-dashoffset="-28" />
+        {Array.from({length:61},(_,i) => (
+          <g transform={'rotate(' + (i*3 - 90) + ')'}>
+            <path d={i % 5 === 0 ? 'M0 -178v24' : 'M0 -174v11'} stroke="currentColor" stroke-width={i%5 === 0?1.8:1} />
+            {i%10===0 && <text fill="currentColor" text-anchor="middle" y="-133">{center+i-30}°</text>}
+          </g>
+        ))}
+        <path fill="var(--accent)" d="M0 -150L-6 -118H6Z" />
+        <text class="degrees" y="-38" text-anchor="middle" fill="currentColor">238°</text>
+        <text class="margin" y="2" text-anchor="middle" fill="var(--accent)">±2°</text>
+      </svg>
+      <label>
+        <span>Sample margin of error</span>
+        <input type="range" min="1" max="30" value="2" aria-valuetext="Plus or minus 2 degrees" />
+      </label>
+    </div>
+  </div>
+</section>
+
+<script>
+  const instrument = document.querySelector('[data-compass]');
+  const slider = instrument?.querySelector('input');
+  const margin = instrument?.querySelector('.margin');
+  const range = instrument?.querySelector('.range');
+  if (slider && margin && range) {
+    const draw = () => {
+      const degrees = slider.valueAsNumber;
+      slider.setAttribute('aria-valuetext', 'Plus or minus ' + degrees + ' degrees');
+      margin.textContent = '±' + degrees + '°';
+      range.setAttribute('stroke-dasharray', degrees * 2 + ' 60');
+      range.setAttribute('stroke-dashoffset', String(degrees - 30));
+    };
+    slider.addEventListener('input', draw);
+    draw();
+  }
+</script>
+
+<style>
+  .example-text { align-self: start; }
+  .demonstration { width: min(100%, 490px); text-align: center; font-family: var(--mono); }
+  svg { width: 100%; font-size: 13px; }
+  .degrees { font: 570 68px var(--display); letter-spacing: -.04em; }
+  .margin { font-size: 25px; }
+  label { display: grid; justify-items: center; gap: 6px; font: 500 16px var(--sans); }
+  input { cursor: pointer; width: 78%; accent-color: var(--accent); margin: 0; height: 44px; }
+  :global(html:not(.js)) input { display: none; }
+</style>

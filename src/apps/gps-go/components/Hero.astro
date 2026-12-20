@@ -1,228 +1,113 @@
 ---
-import { Image } from 'astro:assets';
-import { base, site } from '../data/site';
-import placesLight from '../assets/showcase/places-light.webp';
-import placesDark from '../assets/showcase/places-dark.webp';
-import mapLight from '../assets/showcase/map-light.webp';
-import mapDark from '../assets/showcase/map-dark.webp';
-import joystickLight from '../assets/showcase/joystick-light.webp';
-import joystickDark from '../assets/showcase/joystick-dark.webp';
+import PhoneFrame from './PhoneFrame.astro';
+import map from '../assets/screens/route-running-light.webp';
+import mapDark from '../assets/screens/route-running-dark.webp';
+import teleport from '../assets/screens/teleport-light.webp';
+import teleportDark from '../assets/screens/teleport-dark.webp';
+import steering from '../assets/screens/detour-light.webp';
+import steeringDark from '../assets/screens/detour-dark.webp';
 
-// The store feature graphic's three crops of real captures (app-assets gps-go/captures/phone/feature-*, cut by scripts/store-crops.sh),
-// laid out as they are there: cards in a 473 × 335 box, light or dark to match the site theme.
-const cards = [
-  {
-    kind: 'places',
-    light: placesLight,
-    dark: placesDark,
-    alt: 'The Places list: Golden Gate Bridge, Ferry Building, Union Square, Times Square, Shibuya Crossing, Eiffel Tower and Big Ben, each tagged by city.',
-    width: 200,
-  },
-  {
-    kind: 'map',
-    light: mapLight,
-    dark: mapDark,
-    alt: 'A route running around the Central Park Reservoir, with the search bar and the map controls.',
-    width: 310,
-  },
-  {
-    kind: 'joystick',
-    light: joystickLight,
-    dark: joystickDark,
-    alt: 'The floating joystick during the run: 6.3 mph, timer off, route 1 of 1 at 7%, steps, Details, Run and Pause.',
-    width: 236,
-  },
+const modes = [
+  { name: 'Route', image: map, dark: mapDark, alt: 'Following the highlighted path on the GPS-Go map.' },
+  { name: 'Teleport', image: teleport, dark: teleportDark, alt: 'GPS-Go simulating a single location on the map.' },
+  { name: 'Detour', image: steering, dark: steeringDark, alt: 'Steering away from a planned route with the joystick.' },
 ];
 ---
 
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="page layout">
-    <div class="copy">
-      <h1 id="hero-title">Put your phone <em>anywhere.</em></h1>
-      <p class="lede">
-        GPS-Go sets the location your Android phone reports to apps. Teleport to places, simulate routes, or steer with a
-        joystick that floats over any app.
-      </p>
-      <div class="ctas">
-        {
-          site.playStoreUrl ? (
-            <a class="btn btn-primary" href={site.playStoreUrl} rel="noopener">Get it on Google Play</a>
-          ) : (
-            <span class="status">Coming soon to Google Play</span>
-          )
-        }
-        <a class="btn btn-quiet" href={`${base}/guide`}>Read the guide</a>
-      </div>
-      <p class="meta">Android {site.minAndroid} or later · No root · No account</p>
-    </div>
-
-    <div class="collage">
-      {
-        cards.map((c) => (
-          <div class:list={['card', c.kind]}>
-            <Image
-              src={c.light}
-              alt={c.alt}
-              widths={[c.width, c.width * 2]}
-              sizes={`${c.width}px`}
-              class="shot shot-light"
-              loading="eager"
-              fetchpriority={c.kind === 'map' ? 'high' : undefined}
-            />
-            <Image
-              src={c.dark}
-              alt={c.alt}
-              widths={[c.width, c.width * 2]}
-              sizes={`${c.width}px`}
-              class="shot shot-dark"
-              loading="eager"
-              fetchpriority={c.kind === 'map' ? 'high' : undefined}
-            />
-          </div>
-        ))
-      }
-    </div>
+<div class="route-stage">
+  <svg class="course" viewBox="0 0 1200 540" fill="none" aria-hidden="true">
+    <defs>
+      <pattern id="terrain" width="420" height="420" patternUnits="userSpaceOnUse" patternTransform="rotate(21)">
+        {Array.from({length: 14}, (_,i) => (
+          <path transform={'translate(0 '+(i * 30)+')'} d="M0 0C92 -8 175 68 250 12S350 5 420 0" stroke="currentColor" opacity=".14" />
+        ))}
+      </pattern>
+    </defs>
+    <path fill="url(#terrain)" d="M0 0H1200V540H0Z" />
+    <path class="trail" d="M0 456 Q100 460 122 382 T213 278 H270 Q330 278 330 221 V153 Q330 98 385 98 H580 L763 390 Q808 437 842 390 L897 300 Q917 258 968 258 H1030 Q1090 258 1090 190 T1200 94" stroke="currentColor" stroke-width="3.5" stroke-dasharray="9 10" />
+    {[[213,278],[1030,258]].map(([x,y]) => (
+      <g transform={'translate('+x+' '+y+')'}>
+        <circle r="35" fill="currentColor" opacity=".12" />
+        <circle r="18" fill="currentColor" opacity=".27" />
+        <circle r="8" fill="currentColor" stroke="#18332a" stroke-width="2" />
+      </g>
+    ))}
+  </svg>
+  <div class="switches" role="group" aria-label="GPS-Go screen">
+    {modes.map(({ name }, i) => (
+      <button type="button" aria-pressed={i === 0} aria-controls={'demo-'+i}>{name}</button>
+    ))}
   </div>
-</section>
+  {modes.map(({ image, dark, alt },i) => (
+    <div id={'demo-'+i} class="device" hidden={i > 0}>
+      <PhoneFrame {image} {dark} {alt} sizes="(min-width: 480px) 320px, 68vw" eager={i === 0} />
+    </div>
+  ))}
+</div>
+
+<script>
+  const controls = document.querySelectorAll<HTMLButtonElement>('.switches button');
+  controls.forEach((control) => {
+    control.addEventListener('click', () => {
+      controls.forEach((button) => {
+        const active = control === button;
+        button.setAttribute('aria-pressed', String(active));
+        const screen = document.getElementById(button.getAttribute('aria-controls') ?? '');
+        if (screen) screen.hidden = !active;
+      });
+    });
+  });
+</script>
 
 <style>
-  .hero {
+  .route-stage { position: relative; }
+  .course {
+    position: absolute;
+    width: 110%;
+    max-width: none;
+    left: -5%;
+    top: 6%;
+    color: var(--cta);
+    mask-image: radial-gradient(ellipse closest-side, #000 42%, transparent);
+  }
+  .device { width: min(68vw, 320px); margin: auto; position: relative; }
+  .switches {
     position: relative;
-    isolation: isolate;
-    overflow-x: clip;
-    padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5rem));
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    display: inline-flex;
+    padding: 4px;
+    background: #07151075;
+    border: 1px solid #ffffff26;
+    border-radius: 12px;
+    margin: 0 auto 32px;
+    gap: 3px;
   }
-
-  /* Faint grid that fades out toward the edges, plus a soft glow behind the cards. */
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 70% at 60% 30%, #000 30%, transparent 75%);
-  }
-
-  .glow {
-    position: absolute;
-    z-index: -1;
-    right: 0;
-    top: 10%;
-    width: min(900px, 100vw);
-    height: 560px;
-    background: radial-gradient(closest-side, var(--glow), transparent);
-    filter: blur(20px);
-    pointer-events: none;
-  }
-
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-
-  /* background-clip: text paints only inside the box; the padding keeps descenders in it. */
-  h1 {
-    padding-bottom: 0.1em;
-    font-size: clamp(2.75rem, 6vw, 4.5rem);
-    background: linear-gradient(var(--heading-from) 45%, var(--heading-to));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  h1 em {
-    display: block;
-    font-style: normal;
+  :global(html:not(.js)) .switches { display: none; }
+  button {
     background: none;
-    -webkit-text-fill-color: var(--accent);
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    min-height: 44px;
+    cursor: pointer;
+    padding: 6px 18px;
+    transition: color .2s, background-color .2s;
   }
-
-  .lede {
-    margin-top: 18px;
+  button:hover { background: #fff2; }
+  button[aria-pressed='true'] { background: #f4ffeb; color: #0c2115; }
+  .switches button:focus-visible { outline: 2px solid #b9ea8e; }
+  @media (max-width: 760px) {
+    .course { width: 182%; left: -41%; top: 17%; }
+    button { font-size: 15px; padding-inline: 12px; }
   }
-
-  .ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
+  @media (prefers-reduced-motion: no-preference) {
+    .device { animation: slide .32s var(--ease); }
+    .trail { animation: follow 3.5s ease-out; }
   }
-
-  .meta {
-    margin-top: 20px;
-    font-size: 13px;
-    color: var(--dim);
+  @keyframes slide {
+    from { opacity: .35; transform: translateY(12px); }
   }
-
-  .collage {
-    --c: calc(100cqw / 473);
-    position: relative;
-    container-type: inline-size;
-    width: 100%;
-    max-width: 520px;
-    margin-inline: auto;
-    aspect-ratio: 473 / 335;
-  }
-
-  .card {
-    position: absolute;
-    overflow: hidden;
-    border: 1px solid var(--line-2);
-    background: var(--panel);
-    box-shadow: var(--shadow);
-  }
-
-  .card :global(.shot) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .shot-dark,
-  :global([data-theme='dark']) .card .shot-light {
-    display: none !important;
-  }
-
-  :global([data-theme='dark']) .card .shot-dark {
-    display: block !important;
-  }
-
-  /* Card boxes in graphic pixels, relative to the collage's top-left. */
-  .places {
-    left: 0;
-    top: 0;
-    width: calc(200 * var(--c));
-    height: calc(329 * var(--c));
-    border-radius: calc(20 * var(--c));
-  }
-
-  .map {
-    left: calc(163 * var(--c));
-    top: calc(21 * var(--c));
-    width: calc(310 * var(--c));
-    height: calc(271.25 * var(--c));
-    border-radius: calc(21 * var(--c));
-  }
-
-  .joystick {
-    left: calc(90 * var(--c));
-    top: calc(133 * var(--c));
-    width: calc(236 * var(--c));
-    height: calc(201.9 * var(--c));
-    border-radius: calc(18.18 * var(--c));
-  }
-
-  @media (max-width: 900px) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  @keyframes follow {
+    from { stroke-dashoffset: 230; }
   }
 </style>

@@ -13,16 +13,16 @@ const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const out = path.resolve(import.meta.dirname, '..', 'public', 'sky');
 const port = 9333;
 
-// The sky is 4:3 beside the hero copy and 16:10 once the hero stacks; sizes are CSS pixels, rendered at 2x.
-// The narrow one stays under 480px wide so swallow.ts takes its phone path, as it does on a phone.
+// 2x stills match the canvas's wide and portrait framing.
 const shapes = [
-  { name: 'wide', width: 600, height: 450 },
-  { name: 'narrow', width: 400, height: 250 },
+  { name: 'wide', width: 960, height: 720 },
+  { name: 'narrow', width: 440, height: 440 },
 ];
 
 const profile = await mkdtemp(path.join(tmpdir(), 'sky-poster-'));
 const browser = spawn(chrome, [
   '--headless=new',
+  '--enable-unsafe-swiftshader',
   `--remote-debugging-port=${port}`,
   `--user-data-dir=${profile}`,
   'about:blank',
@@ -31,7 +31,7 @@ try {
   let target;
   for (let i = 0; i < 50 && !target; i++) {
     await new Promise((r) => setTimeout(r, 200));
-    target = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })  // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- local Chrome DevTools endpoint on 127.0.0.1
+    target = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' }) // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- local Chrome DevTools endpoint on 127.0.0.1
       .then((r) => r.json())
       .catch(() => undefined);
   }
@@ -58,6 +58,7 @@ try {
       .value;
 
   await mkdir(out, { recursive: true });
+  await send('Page.enable');
   await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
   for (const theme of ['light', 'dark']) {
     for (const { name, width, height } of shapes) {
@@ -73,14 +74,23 @@ try {
           { name: 'prefers-color-scheme', value: theme },
         ],
       });
+      const loaded = new Promise((resolve) => {
+        const onLoad = ({ data }) => {
+          if (JSON.parse(data).method !== 'Page.loadEventFired') return;
+          ws.removeEventListener('message', onLoad);
+          resolve();
+        };
+        ws.addEventListener('message', onLoad);
+      });
       await send('Page.navigate', { url: `${site}/` });
+      await loaded;
       // Only the bird is drawn: the sky fills the viewport with no gradient, mask or poster behind it.
       const drawn = await evaluate(`new Promise((resolve) => {
         const style = document.createElement('style');
-        style.textContent = 'html, body { background: transparent !important } body * { visibility: hidden }' +
-          ' .sky, .sky * { visibility: visible } .sky { position: fixed !important; inset: 0; z-index: 9;' +
+        style.textContent = 'html, body { background: transparent !important; overflow: hidden !important } body * { visibility: hidden }' +
+          ' .sky, .sky canvas { visibility: visible } .sky { position: fixed !important; inset: 0 !important; z-index: 9; margin: 0 !important; min-height: 0 !important;' +
           ' aspect-ratio: auto !important; background: none !important; mask-image: none !important }' +
-          ' .sky::before { display: none } .sky canvas { opacity: 1 !important; transition: none !important }';
+          ' .sky picture { display: none } .sky canvas { opacity: 1 !important; transition: none !important }';
         const go = () => {
           document.documentElement.dataset.theme = '${theme}';
           document.head.append(style);

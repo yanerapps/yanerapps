@@ -1,5 +1,6 @@
 ---
-import Screenshot from './Screenshot.astro';
+import FeatureStory from '../../shared/FeatureStory.astro';
+import IndexList from '../../shared/IndexList.astro';
 import pickLight from '../assets/screens/pick-light.webp';
 import pickDark from '../assets/screens/pick-dark.webp';
 import routeLight from '../assets/screens/route-sheet-light.webp';
@@ -8,31 +9,32 @@ import joystickLight from '../assets/screens/joystick-light.webp';
 import joystickDark from '../assets/screens/joystick-dark.webp';
 import placesLight from '../assets/screens/list-places-light.webp';
 import placesDark from '../assets/screens/list-places-dark.webp';
-import { base } from '../data/site';
 
-const cards = [
+
+const chapters = [
   {
-    art: 'pick',
+    id: 'pick',
+    alt: 'A point selected on the map.',
     image: pickLight,
     dark: pickDark,
     link: 'View the pick guide',
     title: 'Pick any spot',
     body: 'Tap the map, search for a place, type coordinates or paste a map link. Then teleport there, or travel there at a set speed.',
-    formats: ['48.8584, 2.2945', '48°51′30″N 2°17′40″E', 'geo: links', 'map links', 'place search'],
     guide: 'tour-pick',
-    wide: true,
   },
   {
-    art: 'route',
+    id: 'route',
+    alt: 'The route sheet with movement settings.',
     image: routeLight,
     dark: routeDark,
     link: 'View the route guide',
-    title: 'Routes, played back exactly',
-    body: 'Draw a loop, import a GPX track or take a place shared from another map app. Pick Walk, Run, Bike or your own speed, then steer off with the joystick and rejoin where you left.',
+    title: 'Replay a route',
+    body: 'Draw a loop, import a GPX track or take a place shared from another map app. Pick Walk, Run, Bike or your own speed, then steer off and rejoin the route.',
     guide: 'tour-run',
   },
   {
-    art: 'joystick',
+    id: 'joystick',
+    alt: 'Floating controls over a street map.',
     image: joystickLight,
     dark: joystickDark,
     link: 'View the joystick guide',
@@ -41,14 +43,14 @@ const cards = [
     guide: 'joystick',
   },
   {
-    art: 'library',
+    id: 'library',
+    alt: 'Saved places and their city tags.',
     image: placesLight,
     dark: placesDark,
     link: 'View the library guide',
-    title: 'Places, routes and history',
+    title: 'Save a trip for later',
     body: 'Every visit and route run lands in History. Keep the ones you reuse as Places and Routes, tag them, and reach them from the app, the joystick or a home-screen widget.',
     guide: 'library',
-    wide: true,
   },
 ];
 
@@ -66,181 +68,5 @@ const more = [
 ];
 ---
 
-<section class="section" id="features" aria-labelledby="features-title">
-  <div class="page">
-    <header class="section-head">
-      <p class="kicker reveal">02 · Features</p>
-      <h2 class="reveal" id="features-title">Every way to move, in one app.</h2>
-      <p class="lede reveal">
-        Jump to a point, play back a route or steer by hand, and keep what you reuse. Everything else stays out of your
-        way.
-      </p>
-    </header>
-
-    <div class="grid">
-      {
-        cards.map((c) => (
-          <article class:list={['card', 'reveal', { wide: c.wide }]}>
-            <div class="art" aria-hidden="true">
-              <div class:list={['capture', c.art]}>
-                <Screenshot src={c.image} dark={c.dark} alt="" sizes="(min-width: 900px) 448px, 90vw" />
-              </div>
-            </div>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
-            {c.formats && (
-              <ul class="formats" aria-label="Accepted input">
-                {c.formats.map((f) => (
-                  <li>{f}</li>
-                ))}
-              </ul>
-            )}
-            <a class="more-link" href={`${base}/guide#${c.guide}`}>
-              {c.link}
-            </a>
-          </article>
-        ))
-      }
-      <article class="card rest reveal">
-        <h3>And the rest</h3>
-        <ul>
-          {more.map((m) => <li>{m}</li>)}
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(20px, 3vw, 28px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-    box-shadow: var(--shadow);
-  }
-
-  .wide {
-    grid-column: span 2;
-  }
-
-  .card h3 {
-    margin: 22px 0 8px;
-  }
-
-  .card > p {
-    color: var(--muted);
-    font-size: var(--step--1);
-  }
-
-  .more-link {
-    margin-top: auto;
-    padding-top: 14px;
-    font-size: var(--step--1);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .art {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: 18rem;
-    padding: 8px;
-    overflow: hidden;
-    border-radius: 12px;
-    background:
-      radial-gradient(90% 80% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent),
-      var(--panel-2);
-  }
-
-  .capture {
-    position: relative;
-    width: min(100%, 28rem);
-    height: 100%;
-    overflow: hidden;
-    border: 1px solid var(--line-2);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-  }
-
-  .capture :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .pick :global(img) { object-position: center 65%; }
-  .route :global(img) { object-position: center 65%; }
-  .joystick :global(img) { object-position: center 33%; }
-  .library :global(img) { object-position: center 27%; }
-
-  .formats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .formats li {
-    padding: 3px 9px;
-    border: 1px solid var(--line-2);
-    border-radius: 6px;
-    background: var(--panel);
-    font: 12px var(--mono);
-  }
-
-  .rest {
-    grid-column: 1 / -1;
-  }
-
-  .rest h3 {
-    margin-top: 0;
-  }
-
-  .rest ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 6px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .rest li {
-    padding: 6px 12px;
-    border: 1px solid var(--line-2);
-    border-radius: var(--radius-pill);
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  @media (max-width: 900px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 640px) {
-    .grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .wide {
-      grid-column: auto;
-    }
-  }
-
-</style>
+<FeatureStory {chapters} />
+<IndexList title="Fine-tune a session" items={more} />

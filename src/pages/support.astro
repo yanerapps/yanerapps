@@ -1,6 +1,7 @@
 ---
 import Layout from '../studio/layouts/Layout.astro';
-import { appIds, appPaths, apps, mailto, studio } from '../apps/registry';
+import AppDirectory from '../studio/components/AppDirectory.astro';
+import { mailto, studio } from '../apps/registry';
 
 const title = 'Support — Yaner Apps';
 const description = 'Support and contact for apps by Yaner Apps.';
@@ -10,23 +11,12 @@ const description = 'Support and contact for apps by Yaner Apps.';
   <div class="prose">
     <div class="prose-header">
       <h1>Support</h1>
-      <p class="lede">Help with Yaner Apps apps, and how to reach us.</p>
+      <p class="lede">Find answers, report a problem or contact the studio.</p>
     </div>
 
     <h2>Support by app</h2>
     <p>Each app has its own support page, with its common questions and an email template for bug reports.</p>
-    <ul class="app-links">
-      {
-        appIds.map((id) => (
-          <li>
-            <a class="app-link" href={appPaths(id).support}>
-              <strong>{apps[id].name}</strong>
-              <span>{apps[id].blurb}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <AppDirectory destination="support" />
 
     <h2>Contact</h2>
     <p>

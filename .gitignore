@@ -10,3 +10,6 @@ scripts/fonts/
 *.local
 .npm
 scripts/gps-go/captures/
+
+# Local responsive checks and visual review
+.taste-skill/

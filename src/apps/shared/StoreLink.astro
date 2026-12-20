@@ -1,0 +1,15 @@
+---
+import { apps, type AppId } from '../registry';
+
+const { id } = Astro.props as { id: AppId };
+const { playStoreUrl } = apps[id];
+---
+
+{playStoreUrl && (
+  <a class="ts-button store" href={playStoreUrl} rel="noopener">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+      <path d="M3.8 2.1a2 2 0 0 1 1.7.1l11 6.3-3.1 3.1L3.8 2.1ZM3 3l9.4 9.5L3 21.9a2.3 2.3 0 0 1-.5-1.4V4.4A2.4 2.4 0 0 1 3 3Zm.9 19.6 9.5-9.3 3 3-10.9 6.2a2 2 0 0 1-1.6.1Zm10.4-10.1 3.3-3.3 3.5 2a1.5 1.5 0 0 1 0 2.6l-3.5 1.9-3.3-3.2Z" />
+    </svg>
+    Get on Google Play
+  </a>
+)}

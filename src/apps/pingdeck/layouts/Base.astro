@@ -30,6 +30,7 @@ const jsonLd = {
   favicon={`${base}/icon.png`}
   appleTouchIcon={`${base}/apple-touch-icon.png`}
 >
+  <link slot="head" rel="stylesheet" href="/fonts/public-sans/font.css" />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <slot />
 </Shell>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../studio/layouts/Layout.astro';
-import { appIds, appPaths, apps, mailto, studio } from '../apps/registry';
+import AppDirectory from '../studio/components/AppDirectory.astro';
+import { mailto, studio } from '../apps/registry';
 
 const title = 'Privacy — Yaner Apps';
 const description = 'Privacy policies for apps by Yaner Apps.';
@@ -10,21 +11,13 @@ const description = 'Privacy policies for apps by Yaner Apps.';
   <div class="prose">
     <div class="prose-header">
       <h1>Privacy</h1>
-      <p class="lede">Each Yaner Apps app has its own privacy policy.</p>
+      <p class="lede">Choose an app to read its privacy policy.</p>
     </div>
 
-    <ul class="app-links">
-      {
-        appIds.map((id) => (
-          <li>
-            <a class="app-link" href={appPaths(id).privacy}><strong>{apps[id].name}</strong><span>{apps[id].blurb}</span></a>
-          </li>
-        ))
-      }
-    </ul>
+    <AppDirectory destination="privacy" />
 
     <p>
-      Questions about privacy: <a href={mailto()}>{studio.email}</a>
+      Send privacy questions to <a href={mailto()}>{studio.email}</a>.
     </p>
   </div>
 </Layout>

@@ -5,3 +5,5 @@ package-lock.json
 *.astro
 # Written by the impeccable design tooling.
 .impeccable/
+
+.taste-skill/

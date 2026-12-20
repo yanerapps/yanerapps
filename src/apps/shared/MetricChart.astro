@@ -1,0 +1,174 @@
+---
+interface Props {
+  metric: 'latency' | 'earnings';
+}
+const { metric } = Astro.props;
+const earnings = metric === 'earnings';
+// Deliberately local examples. No traffic is sent or account information requested.
+const values = earnings
+  ? [32, 44, 38, 62, 56, 52, 70, 47, 58, 72, 66, 87, 73, 91]
+  : [18,20,19,24,18,21,22,18,20,16,23,21,29,44,31,25,18,20,17,21,20,19,22,40,33,21,18,23,24,20,19,23,21,20,18,42,82,34,28,22,17,18,25,18,20,21,19,30,21,19,23,25,20,21,19,18,22,20,20,18];
+const points = values.map((value, i) => ({
+  x: 1000 * i / (values.length - 1),
+  y: 100 - value,
+  value: earnings ? '$' + value.toFixed(2) : value + ' ms',
+  time: earnings ? 'May ' + (i + 1) : '09:41:' + String(i).padStart(2, '0'),
+}));
+const line = points.map(({ x, y }, i) => (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y).join(' ');
+const initial = earnings ? 9 : 36;
+const current = points[initial];
+if (!current) throw new Error('A chart needs a selected sample');
+const total = values.reduce((a,b) => a+b, 0);
+const average = total / values.length;
+const summary = earnings ? '$' + total.toFixed(2) : average.toFixed(1) + ' ms';
+---
+
+<div class:list={['meter', metric]} data-chart data-ui role="group" aria-label={earnings ? 'Sample AdMob earnings' : 'Sample ping latency'}>
+  <div class="numbers">
+    <p>
+      <span>{earnings ? 'Sample total (USD)' : 'Sample average'}</span>
+      <strong>{summary}</strong>
+    </p>
+    <p>
+      <span data-time>{current.time}</span>
+      <strong data-value>{current.value}</strong>
+    </p>
+  </div>
+  <div class="chart" style={{'--x':current.x / 10 + '%','--y': current.y + '%'}}>
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" role="img"
+      aria-label={earnings ? 'Daily earnings for the first fourteen days of May, from 32 to 91 dollars.' : 'Sixty latency readings over one minute, from 16 to 82 milliseconds.'}>
+      <defs>
+        <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="currentColor" stop-opacity=".32" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={line+' V100 H0 Z'} fill="url(#area)" />
+      <path d={line} stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+    </svg>
+    <span class="indicator" aria-hidden="true"></span>
+    <input
+      type="range"
+      min="0"
+      max={values.length - 1}
+      value={initial}
+      aria-label={earnings ? 'Inspect daily earnings' : 'Inspect ping latency'}
+      aria-valuetext={current.time + ', ' + current.value}
+      data-series={JSON.stringify(points)}
+    />
+  </div>
+  <div class="axis">
+    {points.map(({time, x}, i) => (earnings ? [0,4,9,13] : [0,20,40,59]).includes(i) && (
+      <time datetime={earnings ? '05-' + String(i + 1).padStart(2, '0') : time} style={{'--position': x / 10 + '%'}}>
+        {time}
+      </time>
+    ))}
+  </div>
+</div>
+
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>('[data-chart]')) {
+    const scrubber = chart.querySelector<HTMLInputElement>('input[data-series]');
+    const time = chart.querySelector('[data-time]');
+    const value = chart.querySelector('[data-value]');
+    const plot = scrubber?.parentElement;
+    if (!scrubber?.dataset.series || !time || !value || !plot) continue;
+    const points: {x: number; y: number; value: string; time: string}[] = JSON.parse(scrubber.dataset.series);
+    const update = () => {
+      const point = points[scrubber.valueAsNumber];
+      if (!point) return;
+      plot.style.setProperty('--x', point.x / 10 + '%');
+      plot.style.setProperty('--y', point.y + '%');
+      time.textContent = point.time;
+      value.textContent = point.value;
+      scrubber.setAttribute('aria-valuetext', point.time + ', ' + point.value);
+    };
+    scrubber.addEventListener('input', update);
+    scrubber.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || event.buttons) return;
+      const rect = scrubber.getBoundingClientRect();
+      scrubber.valueAsNumber = Math.round((event.clientX - rect.left) / rect.width * (points.length - 1));
+      update();
+    });
+    update();
+  }
+</script>
+
+<style>
+  .meter {
+    --stroke: #53e6cf;
+    --surface: #0f1e35;
+    --caption: #b4bfd4;
+    margin: auto;
+    padding: clamp(18px, 3vw, 40px);
+    background: var(--surface);
+    border: 1px solid #ffffff29;
+    box-shadow: inset 0 1px 0 #ffffff0c, 0 30px 64px -28px #0006;
+    border-radius: 21px;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    color: #f7fafc;
+    max-width: 920px;
+    text-align: left;
+  }
+  .earnings {
+    --stroke: #2856c2;
+    --surface: #fff;
+    --caption: #566782;
+    color: #151f37;
+  }
+  .numbers { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .numbers span, .axis { color: var(--caption); font-weight: 460; font-size: 16px; }
+  .numbers { margin-bottom: clamp(20px, 3vw, 36px); }
+  .numbers > p { display: grid; gap: 5px; }
+  .numbers > p:last-child { text-align: right; color: var(--stroke); }
+  strong { font-size: clamp(24px, 3vw, 40px); line-height: 1.1; letter-spacing: -.04em; font-weight: 570; }
+  .chart {
+    position: relative;
+    color: var(--stroke);
+    height: clamp(148px, 17vw, 250px);
+    background-image: linear-gradient(to bottom, color-mix(in srgb,var(--caption) 22%,transparent) 1px,transparent 1px);
+    background-size: 100% 25%;
+    border-bottom: 1px solid color-mix(in srgb,var(--caption) 22%,transparent);
+  }
+  .chart svg, .chart input { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .indicator {
+    position: absolute;
+    inset: 0 auto 0 var(--x);
+    border-left: 1px dashed currentColor;
+  }
+  .indicator::before {
+    content: '';
+    position: absolute;
+    top: var(--y);
+    left: -1px;
+    width: 15px;
+    height: 15px;
+    border: 3px solid var(--surface);
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 1px currentColor;
+  }
+  .chart input {
+    appearance: none;
+    color: inherit;
+    background: transparent;
+    margin: 0;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; background: transparent; }
+  input::-moz-range-thumb { border: none; background: transparent; width: 1px; }
+  .chart input:focus-visible { outline: 2px solid var(--stroke); outline-offset: 6px; }
+  :global(html:not(.js)) input { display: none; }
+  .axis { display: block; height: 1.5em; position: relative; margin-top: 12px; font-family: var(--mono); }
+  .axis time { position: absolute; left: var(--position); width: max-content; white-space: nowrap; }
+  .axis time:not(:first-child,:last-child) { translate: -50%; }
+  .axis time:last-child { left: auto; right: 0; }
+  @media (max-width: 600px) {
+    .meter { border-radius: 14px; }
+    .axis, .numbers span { font-size: 14px; }
+    .axis time:nth-child(2), .axis time:nth-child(3) { display: none; }
+  }
+</style>

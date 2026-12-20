@@ -1,306 +1,368 @@
 ---
-import Layout from '../studio/layouts/Layout.astro';
+import Shell from '../lib/ui/Shell.astro';
+import UiIcon from '../lib/ui/UiIcon.astro';
 import SwallowSky from '../studio/components/SwallowSky.astro';
-import { appIds, appPaths, apps, appsWithSite, mailto, studio } from '../apps/registry';
-
-const title = 'Yaner Apps — We make quality apps.';
-const description =
-  'Android apps by Yaner Apps, the independent studio behind GPS-Go, PingDeck, Paperdot, Compass and Tunedot.';
-// Apps already on Google Play lead.
-const showcased = appIds
-  .flatMap((id) => {
-    const app = apps[id];
-    return 'showcase' in app ? [{ id, ...app, ...app.showcase }] : [];
-  })
-  .sort((a, b) => Number(!!b.playStoreUrl) - Number(!!a.playStoreUrl));
+import AppShowcase from '../studio/components/AppShowcase.astro';
+import '../studio/styles/studio.css';
+import { publishedApps, mailto, studio } from '../apps/registry';
 ---
 
-<Layout title={title} description={description}>
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="page layout">
-      <div class="copy">
-        <h1 id="hero-title">We make <em>quality apps.</em></h1>
-        <p class="lede">
-          An independent software studio. We build a few focused apps and look after each one until it earns its place
-          in your day.
-        </p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="#apps">See what we built</a>
-          <a class="btn btn-quiet" href={appPaths('paperdot').home}>Explore Paperdot</a>
+<Shell
+  title="Yaner Apps — Independent Android studio"
+  description="Meet the independent studio behind GPS-Go, PingDeck, Paperdot, Compass and Tunedot. Find our Android apps, support and privacy policies."
+  image="/og.png"
+  favicon="/favicon.svg"
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/fonts/studio/font.css" />
+    <link rel="preload" href="/fonts/studio/anybody.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/sky/clouds.webp" as="image" />
+  </Fragment>
+  <a class="skip-link" href="#apps">Skip to apps</a>
+  <main id="main">
+    <section id="top" class="hero hero--title-page" data-signature data-own aria-labelledby="hero-title">
+      <div class="wrap masthead">
+        <div class="name"><h1 class="ts-title" id="hero-title">{studio.name}</h1></div>
+        <header><nav aria-label="Studio">
+          <a class="seal" href="#manifesto" aria-label="About Yaner Apps"><img src="/favicon.svg" alt="" width="42" height="42" /></a>
+          <a href="#apps">Apps</a>
+          <a href="/support">Support</a>
+          <a href="/privacy">Privacy</a>
+          <button type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+            <span class="moon"><UiIcon name="moon" size={20} /></span>
+            <span class="sun"><UiIcon name="sun" size={20} /></span>
+          </button>
+        </nav></header>
+        <SwallowSky />
+        <div class="intro">
+          <p>We’re an independent studio building native apps for Android.</p>
+          <div class="actions">
+            <a class="ts-button" href="#apps">View apps <UiIcon name="down" size={18} /></a>
+            <a class="ts-button secondary" href={mailto()}><UiIcon name="mail" size={18} /> Email us</a>
+          </div>
         </div>
-        <p class="meta">Independent · No dark patterns</p>
-      </div>
-      <SwallowSky inscription="Ride the Wind" />
-    </div>
-  </section>
-
-  <section class="section" id="manifesto" aria-labelledby="manifesto-title">
-    <div class="page">
-      <header class="section-head">
-        <p class="kicker reveal">01 · Manifesto</p>
-        <h2 class="reveal" id="manifesto-title">Built one beakful at a time.</h2>
-      </header>
-      <div class="manifesto">
-        <p class="origin reveal">
-          <span class="cjk" lang="zh">燕儿</span> (Yaner) means &ldquo;little swallow.&rdquo;
-        </p>
-        <div class="manifesto-body">
-          <p class="reveal">
-            A swallow builds its nest one beakful of earth at a time &mdash; patiently, deliberately, and exactly where
-            it means to live. We build software the same way.
-          </p>
-          <p class="reveal">
-            Zero dark patterns. Zero synthetic urgency. Small and focused is our strength: each tool cared for until it
-            deserves to exist.
-          </p>
+        <div class="skyline">
+          <span class="inscription">Ride the Wind</span>
+          <nav class="dock" aria-label="Android apps">
+            {publishedApps.map(({ id, app }) => (
+              <a href={'/' + id} aria-label={app.name}>
+                <img src={app.showcase.icon} alt="" width="56" height="56" />
+              </a>
+            ))}
+          </nav>
+          <button class="flight" type="button" data-flight aria-label="Pause flight" hidden>
+            <span class="pause"><UiIcon name="pause" size={18} /></span>
+            <span class="play"><UiIcon name="play" size={18} /></span>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="apps" aria-labelledby="apps-title">
-    <div class="page">
-      <header class="section-head">
-        <p class="kicker reveal">02 · Apps</p>
-        <h2 class="reveal" id="apps-title">Small tools, cared for.</h2>
-      </header>
-      <div class="apps">
-        {
-          showcased.map((app) => (
-            <article class="app panel reveal">
-              <div class="app-head">
-                <img class="app-icon" src={app.icon} alt="" width="56" height="56" />
-                <div>
-                  <h3>{app.name}</h3>
-                  <p class="app-tagline">{app.tagline}</p>
-                </div>
-              </div>
-              <p class="app-summary">{app.summary}</p>
-              <ul class="app-highlights">
-                {app.highlights.map((h) => (
-                  <li>{h}</li>
-                ))}
-              </ul>
-              <div class="ctas">
-                {appsWithSite.includes(app.id) && (
-                  <a class="btn btn-primary" href={appPaths(app.id).home}>Explore {app.name}</a>
-                )}
-                {app.playStoreUrl ? (
-                  <a class="btn btn-quiet" href={app.playStoreUrl} rel="noopener">Get it on Google Play</a>
-                ) : (
-                  <span class="status">Coming soon to Google Play</span>
-                )}
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+    <AppShowcase />
 
-  <section class="closing" id="contact" aria-labelledby="contact-title">
-    <div class="page">
-      <div class="band panel reveal">
-        <div class="text">
-          <h2 id="contact-title">Questions, feedback or support?</h2>
-          <p>
-            Write to <a href={mailto()}>{studio.email}</a>. The <a href="/support">support page</a> lists what to include in
-            a bug report.
-          </p>
+    <section class="origin" id="manifesto" aria-labelledby="origin-title" data-own>
+      <div class="wrap">
+        <div class="seal-print">
+          <img src="/favicon.svg" alt="" width="260" height="260" loading="lazy"/>
         </div>
-        <a class="btn btn-primary" href={mailto()}>Email us</a>
+        <div>
+          <h2 id="origin-title">Little swallow</h2>
+          <p>Yaner <span lang="zh">燕儿</span> means “little swallow.” Swallows build their nests one beakful at a time.</p>
+          <p>We take the same approach to software. We build for Android, keep each app focused and leave out dark patterns.</p>
+        </div>
       </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-own>
+      <div class="wrap">
+        <div>
+          <h2 id="contact-title">Write to us</h2>
+          <p>Have a question or an idea for an app? Reach us at <a href={mailto()}>{studio.email}</a>.</p>
+          <div class="actions">
+            <a class="ts-button" href={mailto()}><UiIcon name="mail" size={18} /> Email us</a>
+            <a class="ts-button secondary" href="/support">Get support</a>
+          </div>
+        </div>
+        <div class="postmark" aria-hidden="true">
+          <img src="/sky/swallow-wide-light.webp" width="960" height="720" alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <nav class="foot" aria-label="Footer">
+        <a class="signature" href="#top">
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+          © {new Date().getFullYear()} {studio.name}
+        </a>
+        <a href="#apps">Apps</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/support">Support</a>
+        <a href="#top">Back to top</a>
+      </nav>
     </div>
-  </section>
-</Layout>
+  </footer>
+</Shell>
+
+<script>
+  import '../lib/ui/theme-ui';
+</script>
 
 <style>
+  :global(html:has(.masthead)) {
+    --sans: 'Figtree', system-ui, sans-serif;
+    --display: 'Anybody', var(--sans);
+    --side: clamp(20px, 4.5vw, 84px);
+    --bg: light-dark(#f7f7f6, #121519);
+    --text: light-dark(#101113, #f8f9fa);
+    scroll-padding-top: 0;
+  }
+
+  .wrap {
+    width: min(calc(100% - var(--side) * 2), 1760px);
+    margin-inline: auto;
+  }
+
   .hero {
-    padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5rem));
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
-  }
-
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-
-  /* background-clip: text paints only inside the box; the padding keeps descenders in it. */
-  h1 {
-    padding-bottom: 0.1em;
-    font-size: clamp(2.75rem, 6vw, 4.5rem);
-    background: linear-gradient(var(--heading-from) 45%, var(--heading-to));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  h1 em {
-    display: block;
-    font-style: normal;
-    background: none;
-    -webkit-text-fill-color: var(--accent);
-  }
-
-  .lede {
-    margin-top: 18px;
-  }
-
-
-  .ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  .meta {
-    margin-top: 20px;
-    font-size: 13px;
-    color: var(--dim);
-  }
-
-  .manifesto {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(1.5rem, 5vw, 4rem);
-    align-items: start;
-  }
-
-  .origin {
-    font-size: var(--step-2);
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .cjk {
-    font-family: var(--cjk-sans);
-    color: var(--accent);
-  }
-
-  .manifesto-body {
-    display: grid;
-    gap: 1rem;
-    max-width: var(--measure);
-    color: var(--muted);
-    font-size: var(--step-1);
-  }
-
-  .apps {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .app {
-    display: grid;
-    /* Paired cards keep their actions aligned at the bottom whatever the length of their lists. */
-    grid-template-rows: auto auto 1fr auto;
-    gap: 16px;
-    padding: clamp(20px, 3vw, 28px);
-  }
-
-  @media (min-width: 900px) {
-    .apps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .app-head {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .app-icon {
-    flex-shrink: 0;
-    border-radius: 14px;
-  }
-
-  .app h3 {
-    font-size: var(--step-2);
-  }
-
-  .app-tagline {
-    color: var(--dim);
-    font-size: var(--step--1);
-  }
-
-  .app-summary {
-    color: var(--muted);
-  }
-
-  .app-highlights {
-    display: grid;
-    align-self: start;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--muted);
-    font-size: var(--step--1);
-  }
-
-  .app-highlights li {
     position: relative;
-    padding-left: 1.25rem;
+    isolation: isolate;
+    overflow: clip;
+    --haze: linear-gradient(#fafafa 0%, #f6f8fbc7 19%, #f2f6fa24 56%, transparent 77%, #f6f7f9b8);
+    --sky: #eef2f7 url('/sky/clouds.webp') center bottom / cover no-repeat;
   }
 
-  .app-highlights li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.6em;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
+  :global([data-theme='dark']) .hero {
+    --haze: linear-gradient(#0c111a 0%, #101a2af0 24%, #13233999 70%, #131927ba);
   }
 
-  .app .ctas {
-    margin-top: 4px;
-    align-items: center;
-  }
-
-  .closing {
-    padding-block: calc(var(--section-space) / 2) var(--section-space);
-  }
-
-  .band {
+  .masthead {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 29%);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "name nav" "name intro" ". ." "base base";
+    min-height: max(100svh, min(60vw, 1060px));
+    column-gap: 3vw;
+    padding-block: clamp(20px, 2.25vw, 60px);
+  }
+
+  .name {
+    grid-area: name;
+    container-type: inline-size;
+    align-self: center;
+  }
+  h1 {
+    font-stretch: 97%;
+    font-size: 19.15cqi;
+    letter-spacing: -0.051em;
+    margin: 0 0 0 -0.033em;
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1.12;
+    align-self: center;
+  }
+
+  nav, .actions, .skyline, .signature, .foot {
+    display: flex;
+    gap: clamp(14px, 1.5vw, 32px);
     align-items: center;
-    gap: 20px 24px;
-    padding: clamp(20px, 4vw, 32px);
   }
 
-  .band h2 {
-    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
-    letter-spacing: -0.02em;
+  .masthead > header, .intro, .skyline {
+    position: relative;
   }
 
-  .band p {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: var(--step--1);
+  header { grid-area: nav; }
+  .masthead > header nav {
+    flex-wrap: wrap;
+    gap: clamp(12px, 1.4vw, 30px);
   }
 
-  @media (max-width: 900px) {
-    .layout,
-    .manifesto {
-      grid-template-columns: minmax(0, 1fr);
+  nav a, footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  nav a:hover, footer a:hover { color: var(--accent); }
+  .seal, .signature { margin-right: auto; }
+  .seal { margin-left: -5px; }
+
+  button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background .25s;
+  }
+
+  button:hover { background: var(--line); }
+  [data-theme-toggle] { margin-right: -10px; }
+  :global(html:not(.js)) [data-theme-toggle],
+  .sun, :global([data-theme='dark']) .moon, .play, [data-paused] .pause { display: none; }
+  :global([data-theme='dark']) .sun, [data-paused] .play { display: block; }
+
+  .intro {
+    grid-area: intro;
+    margin-top: clamp(12px, 1.5vw, 40px);
+  }
+  .intro p {
+    max-width: 22ch;
+    font-size: clamp(26px, 2.06vw, 40px);
+    letter-spacing: -.042em;
+    line-height: 1.08;
+    font-weight: 530;
+  }
+
+  .actions { gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .skyline { grid-area: base; justify-content: space-between; }
+  .inscription {
+    letter-spacing: -.03em;
+    font-size: 20px;
+    font-weight: 550;
+  }
+  .flight { margin-left: auto; background: light-dark(#ffffff91, #191e26a1); }
+  .flight:hover { background: var(--panel); }
+  .dock {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50%;
+    padding: 10px;
+    border-radius: 25px;
+    background: light-dark(#ffffff68, #0d152c59);
+    border: 1px solid light-dark(#ffffff95, #ffffff32);
+    box-shadow: 0 10px 36px #152b571a, inset 0 1px 2px #fff2;
+    backdrop-filter: blur(22px) saturate(1.3);
+    gap: 14px;
+  }
+  .dock a { position: relative; transition: transform .35s var(--ease); }
+  .dock img {
+    border-radius: 24%;
+    box-shadow: 0 2px 3px #16243a22, 0 8px 14px -8px #0e224c55;
+    width: clamp(44px, 4vw, 72px);
+  }
+  .dock a::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    padding: 4px 10px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 9px;
+    font-size: 14px;
+    left: 50%;
+    translate: -50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .dock a:is(:hover,:focus-visible) { transform: translateY(-8px) scale(1.08); }
+  .dock a:is(:hover,:focus-visible)::after { opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h1, .intro, .masthead > header, .dock { animation: arrive .7s var(--ease) backwards; }
+    .intro { animation-delay: .09s; }
+    .dock { animation-delay: .18s; }
+  }
+  @keyframes arrive {
+    from { opacity: .18; transform: translateY(20px); }
+  }
+
+  .origin, .contact {
+    position: relative;
+    background: var(--bg);
+    padding-block: clamp(80px, 9vw, 180px);
+  }
+  .contact .actions { margin-top: clamp(32px, 3vw, 54px); }
+  .contact { background: light-dark(#e7eef8, #1c2736); overflow: clip; }
+  .origin .wrap, .contact .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 32px;
+  }
+  h2 {
+    font-size: clamp(46px, 6.6vw, 130px);
+    font-weight: 510;
+    letter-spacing: -.048em;
+    line-height: 1;
+  }
+  .origin p, h2 + p {
+    margin-top: 24px;
+    max-width: 35ch;
+    font-size: clamp(19px, 1.75vw, 32px);
+    line-height: 1.35;
+    letter-spacing: -.026em;
+  }
+  p a { color: inherit; overflow-wrap: anywhere; }
+  .seal-print { justify-self: center; width: min(80%, 290px); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .seal-print, .postmark {
+        animation-name: land; animation-timing-function: linear; animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 38%;
+      }
     }
   }
+  @keyframes land {
+    from { transform: scale(.76); }
+    to { transform: none; }
+  }
+  .seal-print img { width: 100%; }
+  .postmark {
+    background: url('/sky/clouds.webp') center bottom / cover;
+    border: 10px solid #fff;
+    border-radius: 2px;
+    box-shadow: 0 10px 24px -14px #0004;
+    justify-self: center;
+    width: min(85%, 530px);
+    aspect-ratio: 1.55;
+  }
+  .postmark img { width: 100%; height: 100%; object-fit: contain; }
+  .foot { flex-wrap: wrap; padding-block: 32px; }
+  .signature { gap: 8px; }
 
-  @media (max-width: 640px) {
-    .band {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  @media (min-width: 761px) and (max-width: 1160px) {
+    .name { align-self: start; margin-top: 14px; }
+    .masthead { grid-template-columns: minmax(0, 1fr) 340px; min-height: max(100svh, 720px); }
+  }
 
-    .band > .btn {
-      justify-self: start;
+  @media (max-width: 760px) {
+    .masthead {
+      grid-template-columns: 100%;
+      grid-template-rows: auto auto 1fr auto auto;
+      grid-template-areas: "nav" "name" "sky" "intro" "base";
+      padding-block: 12px 20px;
     }
+    .masthead > header nav { gap: clamp(7px, 3vw, 24px); }
+    .seal { min-width: 34px; }
+    .name { margin-top: 12px; }
+    .intro { margin-top: 0; }
+    .intro p { font-size: clamp(25px, 6.8vw, 38px); }
+    .actions { margin-top: 18px; gap: 8px; }
+    .actions a { flex: 1 1 120px; padding-inline: 10px; }
+    .inscription { font-size: 17px; }
+    .dock { display: none; }
+    .skyline { margin-top: 16px; }
+    .hero {
+      background: var(--haze), var(--sky);
+      background-position: center, 74% bottom;
+      --haze: linear-gradient(#fafafa, #fafafa77 25%,transparent 50%,#fff9 72%,#f7f7f6); }
+    :global([data-theme='dark']) .hero { --haze: linear-gradient(#0c111a, #121d2b61 45%,#121519f5 84%, #121519); }
+    .origin .wrap, .contact .wrap { grid-template-columns: 100%; }
+    .seal-print { width: 192px; justify-self: start; }
+    .postmark { grid-row: 1; margin-bottom: 28px; }
+    .foot { gap: 4px 14px; flex-wrap: wrap; }
+    .signature { flex-basis: 100%; }
   }
 </style>

@@ -33,7 +33,7 @@ import {
 
 // Bird space: x is forward (the beak), y is up, z is the right wing. The camera
 // moves between oblique underside and upper-side views with slow, eased arcs.
-// Painted barn-swallow livery uses restrained matte shading on the body and wings; the sky itself is a CSS gradient behind the transparent canvas.
+// Painted barn-swallow livery uses restrained matte shading on the body and wings; the sky sits behind the transparent canvas.
 const FOV = 24; // long lens: the near wing stays close to the far one in size, so the silhouette reads flat
 const BANK = -0.14; // standing roll that tips the belly toward the camera
 const WIND_X = 5; // wind streaks recycle across this half-width
@@ -95,13 +95,13 @@ export const CAMERA = {
   auto: true,
   freeze: false,
   phase: 0, // cycle position: 0 = underside, 0.5 = upper side with equal hold times
-  lowElevation: -32,
+  lowElevation: -37,
   highElevation: 32,
-  lowAzimuth: 26,
-  highAzimuth: 54,
-  lowDistance: 8,
-  highDistance: 7.8,
-  lowHold: 7,
+  lowAzimuth: 30,
+  highAzimuth: 44,
+  lowDistance: 5.65,
+  highDistance: 6.25,
+  lowHold: 6,
   highHold: 7,
   transition: 4, // seconds for each move; each view holds still between moves
 };
@@ -930,14 +930,15 @@ function respawn(s: Streak, x: number) {
   s.y = lerp(-1.4, 1.6, Math.random());
   s.z = lerp(-3, 1.2, Math.random());
   s.len = lerp(0.5, 1.7, Math.random());
-  s.width = lerp(0.008, 0.014, Math.random());
+  s.width = lerp(0.003, 0.007, Math.random());
   s.strength = lerp(0.35, 1, Math.random());
   s.gusty = Math.random() < 0.4; // only shows while a gust blows
   return s;
 }
 
 export function mount(el: HTMLElement) {
-  const canvas = el.querySelector('canvas') as HTMLCanvasElement;
+  const canvas = document.createElement('canvas');
+  el.append(canvas);
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -945,8 +946,21 @@ export function mount(el: HTMLElement) {
     return; // no WebGL: the sky keeps its still poster
   }
   const small = el.clientWidth < 480;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = motion.matches;
+  let paused = false;
+  let failed = false;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-flight]');
+  // A valid context can still reject a material. Never replace the still with a blank frame.
+  renderer.debug.onShaderError = () => {
+    failed = true;
+    delete el.dataset.live;
+    if (toggle) toggle.hidden = true;
+  };
+  canvas.addEventListener('webglcontextlost', () => {
+    delete el.dataset.live;
+    if (toggle) toggle.hidden = true;
+  });
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 16 / 9, 0.1, 60);
@@ -998,8 +1012,8 @@ export function mount(el: HTMLElement) {
     const view = cameraView(playback ? cameraProgress : reduced ? 0 : CAMERA.phase);
     if (playback) cameraProgress = (cameraProgress + dt / view.duration) % 1;
     else cameraProgress = reduced ? 0 : CAMERA.phase;
-    const az = view.azimuth + (playback ? 0.04 * leanX : 0);
-    const elev = view.elevation + (playback ? 0.025 * leanY + 0.015 * scrolled : 0);
+    const az = view.azimuth + (playback ? 0.13 * leanX : 0);
+    const elev = view.elevation + (playback ? 0.08 * leanY + 0.06 * scrolled : 0);
     camera.position
       .set(Math.sin(az) * Math.cos(elev), Math.sin(elev), Math.cos(az) * Math.cos(elev))
       .multiplyScalar(view.distance);
@@ -1147,7 +1161,7 @@ export function mount(el: HTMLElement) {
     transparent: true,
     depthWrite: false,
   });
-  const count = small ? 28 : 44;
+  const count = small ? 24 : 52;
   const streaks = new InstancedMesh(new PlaneGeometry(1, 1), wind, count);
   streaks.frustumCulled = false; // instances move every frame; the default bounds would be stale
   const strength = new InstancedBufferAttribute(new Float32Array(count), 1);
@@ -1274,17 +1288,44 @@ export function mount(el: HTMLElement) {
     if (!visible) return;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (!reduced) {
+    if (failed || renderer.getContext().isContextLost()) return;
+    const playing = !paused && !reduced;
+    if (playing) {
       aimCamera(dt);
       step(dt);
     }
-    if (!reduced || dirty) {
+    if (playing || dirty) {
       renderer.render(scene, camera);
       dirty = false;
-      if (!('live' in el.dataset)) el.dataset.live = ''; // the canvas fades in over the still poster
+      if (failed) return;
+      if (!('live' in el.dataset)) {
+        el.dataset.live = '';
+        if (toggle) toggle.hidden = reduced;
+      }
     }
+    if (playing) raf = requestAnimationFrame(frame);
+  }
+
+  function requestFrame() {
+    if (!visible || raf || failed) return;
+    last = performance.now();
     raf = requestAnimationFrame(frame);
   }
+  toggle?.addEventListener('click', () => {
+    paused = !paused;
+    toggle.setAttribute('aria-label', paused ? 'Resume flight' : 'Pause flight');
+    toggle.toggleAttribute('data-paused', paused);
+    if (!paused) requestFrame();
+  });
+  motion.addEventListener('change', () => {
+    reduced = motion.matches;
+    if (toggle) toggle.hidden = reduced || !('live' in el.dataset);
+    requestFrame();
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    dirty = true;
+    requestFrame();
+  });
 
   let vaneRootX = WING.rootOffsetX,
     vaneRootZ = WING.rootOffsetZ;
@@ -1322,12 +1363,10 @@ export function mount(el: HTMLElement) {
     plumageColors.belly.value.set(p.belly);
     plumageColors.face.value.set(p.face);
     feetSkin.color.set(shade(p.rib, -0.08));
-    const [r = 255, g = 255, b = 255, a = 1] = (
-      cs.getPropertyValue('--sky-wind').match(/[\d.]+/g) ?? []
-    ).map(Number);
-    windUniforms.color.value.setRGB(r / 255, g / 255, b / 255, SRGBColorSpace);
-    windUniforms.opacity.value = a;
+    windUniforms.color.value.set(css('--sky-wind'));
+    windUniforms.opacity.value = Number(css('--wind-opacity'));
     dirty = true;
+    requestFrame();
   }
   applyTheme();
   const themeWatch = new MutationObserver(applyTheme);
@@ -1350,13 +1389,16 @@ export function mount(el: HTMLElement) {
     const w = el.clientWidth;
     const h = el.clientHeight;
     if (!w || !h) return;
+    // Bound the backing buffer on Retina displays even though the sky spans the window.
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(2400000 / (w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.zoom = Math.min(1, camera.aspect / 1.6); // on the taller 4:3 sky, pull back so upstrokes clear the top
-    // Shift the lens so the bird sits a little left of centre, with room to fly into.
-    camera.filmOffset = 0.1 * 35 * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
+    // Fit the wings across a portrait screen, and by height on a wide screen.
+    camera.zoom = Math.min(0.89, camera.aspect / 1.13);
+    camera.filmOffset = -1.9;
     camera.updateProjectionMatrix();
     dirty = true;
+    requestFrame();
   }
   resize();
   const sizer = new ResizeObserver(resize);
@@ -1364,10 +1406,7 @@ export function mount(el: HTMLElement) {
 
   const watcher = new IntersectionObserver((entries) => {
     visible = at(entries, entries.length - 1).isIntersecting;
-    if (visible && !raf) {
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    }
+    requestFrame();
   });
   watcher.observe(el);
 }

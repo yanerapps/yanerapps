@@ -17,14 +17,7 @@ export const apps = {
     /** Shown on the studio home page; an app without one is not listed there yet. */
     showcase: {
       icon: '/gps-go/favicon.svg',
-      tagline: 'Test your app from anywhere',
-      summary:
-        'Explore how your app behaves in different places, without leaving your desk. Pick a location, follow a route or move around freely.',
-      highlights: [
-        'Jump to a place or travel along a route at your chosen pace',
-        'Steer from a floating joystick while using another app',
-        'No account needed — your places, routes and history stay on your device',
-      ],
+      summary: 'Test an app in another city. Pick a spot, follow a route or take the joystick.',
     },
   },
   pingdeck: {
@@ -34,14 +27,8 @@ export const apps = {
       string | null,
     showcase: {
       icon: '/pingdeck/icon.png',
-      tagline: 'Know when your connections need attention',
       summary:
-        'Keep an eye on your network from your phone and spot connection problems as they happen.',
-      highlights: [
-        'See which devices and services are reachable at a glance',
-        'A dashboard with availability, loss, latency and jitter for every host',
-        'Get alerts when a connection goes down or recovers, and check status from your home screen',
-      ],
+        'Monitor your network from your phone. See which hosts are down and get alerts when they recover.',
     },
   },
   paperdot: {
@@ -50,14 +37,8 @@ export const apps = {
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.paperdot',
     showcase: {
       icon: '/paperdot/icon.svg',
-      tagline: 'A daily journal that feels like paper',
       summary:
-        'Log tasks, events and notes with quick signifiers, in a notebook you turn page by page, and decide each month what moves forward.',
-      highlights: [
-        'Quick logging with signifiers in daily, monthly and future logs',
-        'A guided review of every open task: migrate, schedule or strike out, one by one or several at once',
-        'No account needed — your journal stays on your device, with backups you own',
-      ],
+        'A paper journal on Android. Log the day and choose which tasks to carry into next month.',
     },
   },
   compass: {
@@ -66,14 +47,8 @@ export const apps = {
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.compass',
     showcase: {
       icon: '/compass/icon.svg',
-      tagline: 'Know how much to trust your heading',
       summary:
-        'Shows your heading the moment it opens, tells you how accurate the reading is right now, and warns when nearby metal or electronics pull the needle.',
-      highlights: [
-        'Live accuracy badge in degrees, magnetic interference warnings and sun or moon checks',
-        'True north or magnetic north offline with the built-in World Magnetic Model (WMM2025)',
-        'Works flat with a spirit level or held upright, with offline coordinates, elevation and waypoints',
-      ],
+        'Read your heading and accuracy in degrees. Get a warning when nearby metal affects the needle.',
     },
   },
   tunedot: {
@@ -82,14 +57,8 @@ export const apps = {
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.tunedot',
     showcase: {
       icon: '/tunedot/icon.svg',
-      tagline: 'Plays your files and remembers where you stopped',
       summary:
-        'An offline music player for the audio files on your phone. Leave an album, playlist or long mix halfway and pick up from the same song and second.',
-      highlights: [
-        'Every album, playlist, folder and long track keeps its own place, marked by a dot on the cover',
-        'Pick only the folders you want; your queue waits while you play an album and resumes after',
-        'No account, no analytics — your music, playlists and listening history stay on your phone',
-      ],
+        'Play music offline. Return to any album, playlist or long mix at the second you left it.',
     },
   },
   admobdash: {
@@ -102,6 +71,11 @@ export const apps = {
 
 export type AppId = keyof typeof apps;
 export const appIds = Object.keys(apps) as AppId[];
+
+export const publishedApps = appIds.flatMap((id) => {
+  const app = apps[id];
+  return 'showcase' in app && app.playStoreUrl ? [{ id, app }] : [];
+});
 
 /** Each app's pages live under /<id>; its privacy policy and support page are always there. */
 export const appPaths = (id: AppId) => ({

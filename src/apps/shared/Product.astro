@@ -1,0 +1,124 @@
+---
+import SiteHeader from '../../lib/ui/SiteHeader.astro';
+import { appPaths, apps, appsWithTerms, mailto, studio, type AppId } from '../registry';
+import StoreLink from './StoreLink.astro';
+import './product.css';
+
+interface Props {
+  id: AppId;
+  headline: string;
+  summary: string;
+  android: string;
+  plans: { feature: string; free: string; pro: string }[];
+  terms: string;
+  privacyTitle: string;
+  privacy: string[][];
+}
+
+const { id, headline, summary, android, plans, terms, privacyTitle, privacy } = Astro.props;
+const app = apps[id];
+const paths = appPaths(id);
+const technical = ['gps-go', 'pingdeck', 'admobdash'].includes(id);
+const icon = 'showcase' in app ? app.showcase.icon : '/favicon.svg';
+const help = [{ href: paths.privacy, label: 'Privacy' }, { href: paths.support, label: 'Support' }];
+const guide = id === 'gps-go' ? [
+  { href: '/gps-go/guide', label: 'Guide' },
+  { href: '/gps-go/faq', label: 'FAQ' },
+] : [];
+const links = [
+  { href: '#features', label: 'Features' },
+  ...(id === 'gps-go' ? [{ href: '#how', label: 'How it works' }] : []),
+  { href: '#pro', label: 'Plans' },
+  ...guide,
+  ...help,
+];
+---
+
+<div class:list={['product', id, { technical }]} data-product>
+  <SiteHeader home={paths.home} name={id === 'admobdash' ? 'AdDash' : app.name} links={links}>
+    <img slot="mark" class="app-icon" src={icon} alt="" width="30" height="30" />
+  </SiteHeader>
+  <main id="main">
+    <section id="top" class="opening" data-own data-signature aria-labelledby="hero-title">
+      <div class="backdrop" aria-hidden="true"><div class="light"></div></div>
+      <div class="wrap">
+        <div class="headline">
+          <h1 class="ts-title" id="hero-title">{headline}</h1>
+          <p>{summary}</p>
+          <div class="choices">
+            {app.playStoreUrl ? <StoreLink {id} /> : <a class="ts-button store" href="#features">See features</a>}
+            {id === 'gps-go' ? <a class="ts-button secondary" href="/gps-go/guide">Read the guide</a>
+              : id === 'admobdash' ? <a class="ts-button secondary" href={paths.privacy}>Privacy policy</a>
+              : <a class="ts-button secondary" href="#features">See features</a>}
+          </div>
+        </div>
+        <div class="preview"><slot name="preview" /></div>
+      </div>
+    </section>
+
+    <slot />
+
+    <section class="plans block" id="pro" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="plan-intro">
+          <h2 id="plans-title">{id === 'gps-go' ? 'Daily limits and upgrades' : 'Free and Pro'}</h2>
+          <p>{terms}</p>
+        </div>
+        <table aria-label={app.name + ' plan comparison'}>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+          <tbody>
+            {plans.map(({feature, free, pro}) => (
+              <tr>
+                <th scope="row">{feature}</th>
+                <td>{free}</td>
+                <td>{pro}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="policy block" id={id === 'gps-go' || id === 'pingdeck' ? 'honest' : 'privacy'} aria-labelledby="policy-title">
+      <div class="wrap">
+        <div>
+          <h2 id="policy-title">{privacyTitle}</h2>
+          <a href={paths.privacy}>Read the privacy policy</a>
+        </div>
+        <div class="answers">
+          {privacy.map(([title, body]) => (
+            <details>
+              <summary>{title}<span aria-hidden="true"></span></summary>
+              <p>{body}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="get block" id="get" aria-labelledby="get-title" data-own>
+      <div class="wrap">
+        <div class="download">
+          <img class="launcher" src={icon} alt="" width="86" height="86" loading="lazy" />
+          <div>
+            <h2 id="get-title">{app.playStoreUrl ? 'Get ' + app.name : 'Coming soon to Google Play'}</h2>
+            <p>Android {android} or later{!app.playStoreUrl && ' · English'}</p>
+            {!app.playStoreUrl && <p>AdDash by YanerApps is an independent app with no affiliation to Google or AdMob.</p>}
+          </div>
+        </div>
+        {app.playStoreUrl ? <StoreLink {id} /> : <a class="ts-button secondary" href={paths.support}>Get support</a>}
+      </div>
+    </section>
+  </main>
+  <footer class="product-footer">
+    <div class="wrap">
+      <a class="home-link" href="/"><img src="/favicon.svg" alt="" width="32" height="32" />{studio.name}</a>
+      <nav aria-label="Footer">
+        <a href="/#apps">All apps</a>
+        {[...guide, ...help].map(({href,label}) => <a href={href}>{label}</a>)}
+        {appsWithTerms.includes(id) && <a href={paths.home+'/terms'}>Terms</a>}
+        <a href={mailto(app.name)}>{studio.email}</a>
+      </nav>
+    </div>
+  </footer>
+</div>

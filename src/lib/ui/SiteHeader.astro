@@ -33,7 +33,7 @@ const home = here === homePath;
       </ul>
     </nav>
     <button
-      class="theme-toggle"
+      class="theme-switch"
       type="button"
       data-theme-toggle
       aria-label="Dark mode"
@@ -149,18 +149,18 @@ const home = here === homePath;
   }
 
   .desktop-nav a {
-    color: var(--muted);
-    font-size: 14px;
+    color: var(--nav-ink, var(--muted));
+    font-size: var(--nav-size, 15px);
     text-decoration: none;
     transition: color 0.2s;
   }
 
   .desktop-nav a:hover,
   .desktop-nav a[aria-current='page'] {
-    color: var(--text);
+    color: var(--nav-ink, var(--text));
   }
 
-  .theme-toggle {
+  .theme-switch {
     display: grid;
     place-items: center;
     flex: none;
@@ -175,12 +175,12 @@ const home = here === homePath;
     cursor: pointer;
   }
 
-  .theme-toggle:hover { color: var(--text); }
+  .theme-switch:hover { color: var(--text); }
   .theme-sun { display: none; }
   :global([data-theme='dark']) .theme-sun { display: block; }
   :global([data-theme='dark']) .theme-moon { display: none; }
-  :global(html:not(.js)) .theme-toggle { display: none; }
-  :global(html:not(.js)) .mobile-menu-btn { margin-inline-start: auto; }
+  :global(html:not(.js)) .theme-switch { display: none; }
+  :global(html:not(.js)) .mobile-menu-btn { display: none; }
 
 
   .mobile-menu-btn {
@@ -253,5 +253,11 @@ const home = here === homePath;
     }
 
     .mobile-menu-btn { display: inline-flex; }
+    /* Without the close-on-navigation handler, show the links in normal flow. */
+    :global(html:not(.js)) .header { position: relative; height: auto; }
+    :global(html:not(.js)) .header-inner { flex-wrap: wrap; gap: 0; padding-block: 12px; }
+    :global(html:not(.js)) .desktop-nav { flex-basis: 100%; display: block; }
+    :global(html:not(.js)) .desktop-nav ul { flex-wrap: wrap; gap: 0 16px; }
+    :global(html:not(.js)) .desktop-nav a { display: flex; align-items: center; min-height: 44px; }
   }
 </style>

@@ -8,6 +8,8 @@
   padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 6rem));
   padding-bottom: calc(var(--section-space) / 2);
   color: var(--muted);
+  font-size: 1.075rem;
+  line-height: 1.64;
 }
 
 .prose-header {
@@ -19,12 +21,11 @@
 }
 
 .prose h1 {
-  font-size: var(--step-4);
-  padding-bottom: 0.1em;
-  background: linear-gradient(var(--heading-from) 40%, var(--heading-to));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.048em;
+  color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .prose .lede {
@@ -34,9 +35,8 @@
 /* The breadcrumb above an app's privacy or support title, set like a kicker. */
 .product-nav {
   margin-bottom: 14px;
-  font: 12.5px/20px var(--mono);
-  letter-spacing: 0.5px;
-  color: var(--dim);
+  font: 500 0.95rem/1.6 var(--sans);
+  color: var(--muted);
 }
 
 .prose .meta {
@@ -108,6 +108,10 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+
+.prose :is(a, code) {
+  overflow-wrap: anywhere;
 }
 
 .prose code {

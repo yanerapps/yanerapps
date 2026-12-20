@@ -14,8 +14,8 @@ interface Props {
 }
 
 const {
-  title = 'Yaner Apps — We make quality apps.',
-  description = 'Yaner Apps makes quality apps. Maker of GPS-Go, a no-root location simulator.',
+  title = 'Yaner Apps — Independent Android studio',
+  description = 'Support and privacy information for the Android apps from Yaner Apps.',
 } = Astro.props;
 
 const currentPath = cleanPath(Astro.url.pathname);
@@ -39,14 +39,17 @@ const footerLinks = [
 ---
 
 <Shell title={title} description={description} image="/og.png" favicon="/favicon.svg">
-  <SiteHeader home="/" name={studio.name} links={links} />
+  <link slot="head" rel="stylesheet" href="/fonts/studio/font.css" />
+  <SiteHeader home="/" name={studio.name} links={links}>
+    <img slot="mark" src="/favicon.svg" alt="" width="30" height="30" />
+  </SiteHeader>
   <main id="main">
     <slot />
   </main>
   <SiteFooter links={footerLinks}>
     <Fragment slot="owner"
       ><img class="studio-mark" src="/favicon.svg" alt="" width="20" height="20" /><span class="motto">Ride the Wind</span>{` · © ${year} ${studio.name}`}</Fragment>
-    <Fragment slot="fineprint">Static site · No tracking · Swallow drawn in code</Fragment>
+    <a slot="fineprint" href="/#apps">All apps</a>
   </SiteFooter>
   <ProseToc />
 </Shell>

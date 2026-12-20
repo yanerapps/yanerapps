@@ -1,104 +1,91 @@
----
-interface Props {
-  inscription: string; // the studio motto, Ride the Wind
-}
-const { inscription } = Astro.props;
----
-
-<div class="sky-frame">
-  <div class="sky" aria-hidden="true"><canvas></canvas></div>
-  <p class="sky-inscription motto">{inscription}</p>
+<div class="flight-track" aria-hidden="true">
+  <div class="atmosphere">
+    <div class="sky">
+      <picture class="shot-light">
+        <source media="(max-width: 760px)" srcset="/sky/swallow-narrow-light.webp" />
+        <img src="/sky/swallow-wide-light.webp" fetchpriority="high" alt="" width="1920" height="1440" />
+      </picture>
+      <picture class="shot-dark">
+        <source media="(max-width: 760px)" srcset="/sky/swallow-narrow-dark.webp" />
+        <img src="/sky/swallow-wide-dark.webp" alt="" width="1920" height="1440" />
+      </picture>
+    </div>
+  </div>
 </div>
 
 <script>
-  // three.js is only fetched once the sky is about to scroll into view.
-  const el = document.querySelector<HTMLElement>('.sky');
-  if (el) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        import('./swallow').then(
-          (m) => m.mount(el),
-          () => {}, // three.js failed to load: the still poster stays
-        );
-      },
-      { rootMargin: '400px 0px' },
-    );
-    io.observe(el);
+  const sky = document.querySelector<HTMLElement>('.sky');
+  if (sky) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      // The rendered still remains in place if the module or GPU is unavailable.
+      import('./swallow').then((module) => module.mount(sky)).catch(() => {});
+    });
+    observer.observe(sky);
   }
 </script>
 
 <style>
-  .sky-frame {
-    position: relative;
-  }
-
-  /* The sky washes out into the page on every side instead of ending at a frame. */
-  .sky {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    background: linear-gradient(var(--sky-top), var(--sky-mid) 55%, var(--sky-bottom));
-    --fade: transparent, rgb(0 0 0 / 0.4) 6%, rgb(0 0 0 / 0.8) 12%, #000 20%, #000 80%,
-      rgb(0 0 0 / 0.8) 88%, rgb(0 0 0 / 0.4) 94%, transparent;
-    mask-image: linear-gradient(90deg, var(--fade)), linear-gradient(var(--fade));
-    mask-composite: intersect;
-  }
-
-  /* A still of the bird's first frame (npm run sky-poster) holds its place until three.js draws, and
-     stays when JavaScript, the download or WebGL fails. */
-  .sky::before {
-    content: '';
+  .flight-track {
     position: absolute;
     inset: 0;
-    background: url('/sky/swallow-wide-light.webp') center / cover no-repeat;
-    transition: opacity 0.6s var(--ease);
+    pointer-events: none;
+    z-index: -1;
   }
-
-  :global([data-theme='dark']) .sky::before {
-    background-image: url('/sky/swallow-wide-dark.webp');
-  }
-
-  .sky canvas {
+  .atmosphere {
+    height: 100%;
     position: relative;
-    display: block;
+    overflow: clip;
+    background: var(--haze), var(--sky);
+  }
+  /* The sky stays behind the first incoming project. Scroll distance stays native. */
+  @media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .flight-track { bottom: -100svh; }
+      .atmosphere { position: sticky; top: 0; height: calc(100% - 100svh); }
+      .sky {
+        animation-name: soar;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+    }
+  }
+  @keyframes soar { to { transform: translateY(-74svh); } }
+
+  .sky {
+    position: absolute;
+    inset: 16% 0 0;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, black 7% 93%, transparent);
+  }
+
+  picture, img, .sky :global(canvas) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    opacity: 0;
-    transition: opacity 0.6s var(--ease);
+    object-fit: contain;
   }
 
-  .sky[data-live]::before {
+  .sky :global(canvas),
+  .sky[data-live] picture {
     opacity: 0;
   }
 
-  .sky[data-live] canvas {
+  .sky[data-live] :global(canvas) {
     opacity: 1;
   }
 
-  /* Once the hero stacks, a shorter sky keeps the apps closer to the top. */
-  @media (max-width: 900px) {
+  @media (max-width: 760px) {
+    .flight-track, .atmosphere { display: contents; }
     .sky {
-      aspect-ratio: 16 / 10;
+      position: relative;
+      inset: auto;
+      margin-inline: calc(-1 * var(--side));
+      min-height: 78vw;
     }
-
-    .sky::before {
-      background-image: url('/sky/swallow-narrow-light.webp');
-    }
-
-    :global([data-theme='dark']) .sky::before {
-      background-image: url('/sky/swallow-narrow-dark.webp');
-    }
-  }
-
-  .sky-inscription {
-    position: absolute;
-    top: 7%;
-    right: 6%;
-    white-space: nowrap;
-    line-height: 1;
-    font-size: var(--step-1);
-    color: var(--sky-ink);
-    opacity: 0.85;
   }
 </style>

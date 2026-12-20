@@ -20,7 +20,8 @@
   --swallow-rib: #776460;
   --swallow-gloss: #6089a3;
   --swallow-sheen: #3a8c9a;
-  --sky-wind: rgba(252, 251, 247, 0.6);
+  --sky-wind: #fcfbf7;
+  --wind-opacity: 0.6;
   --sky-ink: light-dark(#15140f, #ede8de);
 }
 
@@ -31,7 +32,8 @@
   --swallow-rib: #a28b83;
   --swallow-gloss: #7eabbd;
   --swallow-sheen: #58a8b6;
-  --sky-wind: rgba(237, 232, 222, 0.16);
+  --sky-wind: #ede8de;
+  --wind-opacity: 0.16;
 }
 
 /* The studio's seal, the favicon, signs the footer before the motto. */
@@ -48,53 +50,43 @@
   letter-spacing: 0.01em;
 }
 
-/* .prose sets list padding and margins; this list drops them. */
-.prose .app-links {
-  display: grid;
-  gap: 12px;
-  margin: 1.25rem 0 1.5rem;
-  padding: 0;
-  list-style: none;
+:root:has(.prose) {
+  --sans: 'Figtree', system-ui, sans-serif;
+  --display: var(--sans);
+  --bg: light-dark(#f7f7f6, #121519);
+  --text: light-dark(#101113, #f8f9fa);
+  --muted: light-dark(#43464d, #d3d6da);
 }
 
-.app-links li {
-  margin: 0;
-}
-
-.app-link {
-  display: flex;
+.ts-button {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
-  flex-wrap: wrap;
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: var(--shadow);
-  color: var(--muted);
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 12px 22px;
+  min-height: 48px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 550;
+  line-height: 1.2;
+  border-radius: 100px;
   text-decoration: none;
   transition:
-    transform 0.2s var(--ease),
-    border-color 0.2s;
+    background-color 0.25s,
+    transform 0.35s var(--ease);
 }
 
-.app-link::after {
-  content: '→';
-  color: var(--accent);
-}
-
-.app-link:hover {
-  transform: translateY(-1px);
-  border-color: var(--line-2);
-  color: var(--muted);
-}
-
-.app-link strong {
+.ts-button.secondary {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
   color: var(--text);
 }
 
-.app-link span {
-  flex: 1;
-  font-size: var(--step--1);
+.ts-button:hover {
+  transform: translateY(-2px);
+  background: var(--text);
+  color: var(--bg);
+}
+.ts-button:not(.secondary):hover {
+  background: color-mix(in srgb, var(--text) 80%, var(--bg));
 }

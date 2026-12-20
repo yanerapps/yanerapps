@@ -1,0 +1,47 @@
+---
+import { appIds, appPaths, apps } from '../../apps/registry';
+
+interface Props {
+  destination: 'privacy' | 'support';
+}
+
+const { destination } = Astro.props;
+---
+
+<ul class="app-links">
+  {appIds.map((id) => {
+    const app = apps[id];
+    return (
+      <li>
+        <a class="app-link" href={appPaths(id)[destination]}>
+          <img src={'showcase' in app ? app.showcase.icon : '/favicon.svg'} alt="" width="44" height="44" />
+          <span><strong>{app.name}</strong>{app.blurb}</span>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  :global(.prose) .app-links {
+    padding: 0;
+    margin: 28px 0 40px;
+    list-style: none;
+  }
+  .app-links li { margin: 0; border-bottom: 1px solid var(--line-2); }
+  .app-links .app-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding-block: 19px;
+    color: var(--muted);
+    text-decoration: none;
+    line-height: 1.45;
+    font-size: 16px;
+  }
+  img { border-radius: 23%; }
+  strong { display: block; color: var(--text); font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
+  .app-link::after { content: '›'; font-size: 26px; }
+  .app-link:hover strong, .app-link:hover::after { color: var(--accent); }
+</style>

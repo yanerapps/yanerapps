@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  items: string[];
+}
+const { title, items } = Astro.props;
+---
+
+<section id="tools" class="tools block" aria-labelledby="tools-title">
+  <div class="wrap">
+    <h2 id="tools-title">{title}</h2>
+    <ul data-list>
+      {items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tools { background: var(--bg); position: relative; }
+  .tools .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 24px;
+  }
+  h2 { text-wrap: balance; }
+  ul { padding: 0; margin: 0; list-style: none; }
+  li {
+    line-height: 1.45;
+    padding: 16px 0 16px 32px;
+    position: relative;
+    border-bottom: 1px solid var(--line-2);
+  }
+  li:first-child { padding-top: 0; }
+  li::before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 8px;
+    border: solid var(--accent);
+    border-width: 0 0 2px 2px;
+    transform: translateY(.35em) rotate(-45deg);
+    left: 0;
+  }
+  @media (max-width: 760px) { .tools .wrap { grid-template-columns: 100%; gap: 36px; } }
+</style>

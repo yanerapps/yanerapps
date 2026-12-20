@@ -1,0 +1,100 @@
+---
+import type { ImageMetadata } from 'astro';
+import Screenshot from '../gps-go/components/Screenshot.astro';
+import PhoneFrame from '../gps-go/components/PhoneFrame.astro';
+
+interface Props {
+  chapters: {
+    title: string;
+    body: string;
+    image: ImageMetadata;
+    alt: string;
+    dark?: ImageMetadata;
+    link?: string;
+    guide?: string;
+    id: string;
+  }[];
+}
+const { chapters } = Astro.props;
+---
+
+<div id="features" class="tour" data-ar-track>
+  <slot />
+  {chapters.map(({title, body, image, alt, dark, guide, link, id}) => (
+    <section class="chapter block" id={id} aria-labelledby={id + '-title'} data-own>
+      <div class="wrap">
+        <div class="copy">
+          <h2 id={id + '-title'}>{title}</h2>
+          <p>{body}</p>
+          {guide && <a href={'/gps-go/guide#'+guide}>{link}</a>}
+        </div>
+        <div class="illustration" data-move>
+          {image.height / image.width > 1.95 ? (
+            <div class="handset">
+              <PhoneFrame {image} {alt} {...dark ? { dark } : {}} sizes="(min-width: 700px) 292px, 74vw" />
+            </div>
+          ) : (
+            <div class:list={['detail', {wide: image.width > image.height}]}>
+              <Screenshot src={image} {dark} {alt} sizes="(min-width: 700px) 500px, 88vw" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .tour {
+    --wash: color-mix(in oklab, var(--tint) 35%, var(--bg));
+    isolation: isolate;
+  }
+  .chapter.block {
+    padding-block: clamp(68px, 6vw, 108px);
+    position: relative;
+    overflow: clip;
+    background: var(--wash);
+  }
+  .chapter:nth-child(even) { background: var(--bg); }
+  .chapter:nth-child(3n) { background: var(--tint); }
+  .chapter .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    align-items: center;
+    gap: 24px;
+  }
+  .chapter:nth-child(odd) .illustration { grid-area: 1/1; }
+  .illustration {
+    display: grid;
+    place-items: center;
+    min-height: min(40svh, 384px);
+  }
+  .handset { width: min(92%, 31svh, 310px); }
+  .detail { width: min(88%, 420px); border-radius: 24px; box-shadow: 0 16px 48px -22px var(--phone-shadow); overflow: clip; }
+  .detail.wide { width: 100%; }
+  .detail :global(img) { width: 100%; }
+  .copy p { max-width: 36ch; }
+  .copy { max-width: 95%; }
+  .copy a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; }
+
+  @media (max-width: 760px) {
+    .chapter .wrap { grid-template-columns: 100%; gap: 40px; }
+    .chapter:nth-child(odd) .illustration { grid-area: auto; }
+    .handset { width: min(72%, 285px); }
+    .illustration { min-height: 0; }
+  }
+
+  @media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .illustration, .tour :global(.demonstration) {
+        animation-name: unveil; animation-timing-function: linear; animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 44%;
+      }
+    }
+  }
+  @keyframes unveil {
+    from { transform: translateY(18%) scale(.78); }
+    to { transform: none; }
+  }
+</style>

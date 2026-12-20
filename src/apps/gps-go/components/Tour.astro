@@ -211,7 +211,7 @@ const first = chapters[0]?.image;
       }
 
       .chapters::after {
-        animation: tour-rail-grow auto linear both;
+        animation-name: tour-rail-grow; animation-timing-function: linear; animation-fill-mode: both;
         animation-timeline: --chapters-tl;
         animation-range: entry 50% exit 50%;
       }

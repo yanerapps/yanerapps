@@ -1,24 +1,41 @@
 ---
 import Base from '../../apps/gps-go/layouts/Base.astro';
-import Header from '../../apps/gps-go/components/Header.astro';
 import Hero from '../../apps/gps-go/components/Hero.astro';
 import Why from '../../apps/gps-go/components/Why.astro';
 import Features from '../../apps/gps-go/components/Features.astro';
 import HowItWorks from '../../apps/gps-go/components/HowItWorks.astro';
-import Honest from '../../apps/gps-go/components/Honest.astro';
-import Closing from '../../apps/gps-go/components/Closing.astro';
-import Footer from '../../apps/gps-go/components/Footer.astro';
+import Product from '../../apps/shared/Product.astro';
+import { site } from '../../apps/gps-go/data/site';
+
+const plans = [
+  { feature: 'Session starts', free: '3 a day', pro: 'Unlimited' },
+  { feature: 'Place searches', free: '3 a day', pro: 'Fair use' },
+  { feature: 'Enter coordinates', free: 'Unlimited', pro: 'Unlimited' },
+  { feature: 'Google AdMob ads', free: 'Yes', pro: 'None' },
+];
+const privacy = [
+  ['Does GPS-Go need root?', 'No. Turn on Developer options and choose GPS-Go under Select mock location app. You can start without creating an account.'],
+  ['Can another app detect a simulation?', 'Yes. Android marks simulated positions and some apps refuse them. GPS-Go is for development and testing. Check the terms of any third-party service you use.'],
+  ['Where are my routes stored?', 'Places, routes, history and settings stay on your device. Place searches go to our search providers. GPS-Go only requests foreground location.'],
+  ['Can a limit interrupt a run?', 'Ads and usage limits never stop a session in progress. The free version uses Google AdMob with consent where required.'],
+];
 ---
 
 <Base>
-  <Header />
-  <main id="main">
-    <Hero />
-    <Why />
+  <link slot="head" rel="stylesheet" href="/fonts/public-sans/font.css" />
+  <Product
+    id="gps-go"
+    headline="Test your app anywhere"
+    summary="Simulate a location, follow a route or steer with a floating joystick on Android. No root required."
+    android={site.minAndroid}
+    {plans}
+    terms="Watch an optional ad for more free sessions or searches. The monthly Ad-free subscription removes ads and raises daily limits. Pro removes the remaining limits, with fair use for place searches."
+    privacyTitle="Before you simulate"
+    {privacy}
+  >
+    <Hero slot="preview" />
     <Features />
+    <Why />
     <HowItWorks />
-    <Honest />
-    <Closing />
-  </main>
-  <Footer />
+  </Product>
 </Base>

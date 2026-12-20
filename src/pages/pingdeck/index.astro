@@ -1,22 +1,42 @@
 ---
 import Base from '../../apps/pingdeck/layouts/Base.astro';
-import Header from '../../apps/pingdeck/components/Header.astro';
-import Hero from '../../apps/pingdeck/components/Hero.astro';
 import Features from '../../apps/pingdeck/components/Features.astro';
-import Pro from '../../apps/pingdeck/components/Pro.astro';
-import Honest from '../../apps/pingdeck/components/Honest.astro';
-import Closing from '../../apps/pingdeck/components/Closing.astro';
-import Footer from '../../apps/pingdeck/components/Footer.astro';
+import { FREE_HOST_LIMIT, site } from '../../apps/pingdeck/data/site';
+import Product from '../../apps/shared/Product.astro';
+import MetricChart from '../../apps/shared/MetricChart.astro';
+
+const plans = [
+  { feature: 'Hosts monitored at once', free: String(FREE_HOST_LIMIT), pro: 'Any number' },
+  { feature: 'Fastest ping interval', free: '1 second', pro: '0.1 second' },
+  { feature: 'Dashboard', free: 'Yes', pro: 'Yes' },
+  { feature: 'Ads', free: 'Yes', pro: 'None' },
+  { feature: 'Webhook alerts', free: 'No', pro: 'Yes' },
+  { feature: 'Automatic export and a ping log file', free: 'No', pro: 'Yes' },
+  { feature: 'Custom links for hosts', free: 'No', pro: 'Yes' },
+  { feature: 'Start monitoring when the app opens or the device boots', free: 'No', pro: 'Yes' },
+  { feature: 'Widgets list the hosts that are down', free: 'No', pro: 'Yes' },
+];
+
+const privacy = [
+  ['Does it need an account?', 'No account or root access is required. Your hosts, settings and statistics stay on your device. Uninstalling the app removes them.'],
+  ['Where does PingDeck send requests?', 'Probes go to hosts you add. Other requests go to webhooks and links you set up. Your monitoring data never goes to us. The free version shows Google AdMob ads with consent where required.'],
+  ['Why does it ask for local network access?', 'PingDeck uses this permission to ping and scan devices on your network. Monitor only networks and hosts you own or have permission to test.'],
+  ['Does monitoring use battery?', 'Yes. The foreground service continues while you use other apps. Stop the session when you finish to save battery.'],
+];
 ---
 
 <Base>
-  <Header />
-  <main id="main">
-    <Hero />
+  <Product
+    id="pingdeck"
+    headline="Ping multiple hosts at once"
+    summary="Track latency and packet loss on Android and get alerts when a host goes down."
+    android={site.minAndroid}
+    {plans}
+    terms={`Monitor up to ${FREE_HOST_LIMIT} hosts at once for free. Buy Pro once to monitor more, or watch an ad to try Pro for an hour.`}
+    privacyTitle="Your network data"
+    {privacy}
+  >
+    <MetricChart slot="preview" metric="latency" />
     <Features />
-    <Pro />
-    <Honest />
-    <Closing />
-  </main>
-  <Footer />
+  </Product>
 </Base>

@@ -1,0 +1,44 @@
+<section id="log" class="example block" aria-labelledby="log-title">
+  <div class="wrap">
+    <div class="example-text">
+      <h2 id="log-title">A line for each entry</h2>
+      <p>Press Enter to add a task. Start a line with “o” for an event or “-” for a note.</p>
+      <p>On a tablet, keep your calendar and trackers beside the journal.</p>
+    </div>
+    <div class="demonstration">
+      <fieldset>
+        <legend>Friday, October 16</legend>
+        <label><input type="checkbox" checked /><span>Water the plants</span></label>
+        <label><input type="checkbox" /><span>Book flights to Lisbon</span></label>
+        <p><span class="event" aria-label="Event"></span>10:00 Design review</p>
+        <p><span class="note" aria-label="Note"></span>Oat latte at the café</p>
+        <label><input type="checkbox" /><span>Pick up dry cleaning</span></label>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demonstration {
+    width: min(100%, 468px);
+    background: radial-gradient(#ded8c9 .9px, transparent 1px) 3px 6px / 20px 20px, #fffdf7;
+    border: 1px solid #e4dbc8;
+    color: #262421;
+    box-shadow: 0 5px #efeade, 0 6px #cec3b0, 0 11px #f9f5eb, 0 12px #e5dace, 0 25px 30px -24px #0006;
+    border-radius: 5px 22px 22px 5px;
+    padding: clamp(22px,4vw,54px) clamp(18px,3vw,42px);
+  }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
+  legend { font-weight: 600; font-size: clamp(22px,2.3vw,32px); letter-spacing: -.04em; line-height: 1.15; margin-bottom: 18px; }
+  label, p { min-height: 48px; display: flex; gap: 15px; align-items: center; font-size: clamp(16px,1.42vw,21px); }
+  label { cursor: pointer; }
+  input, .event, .note { width: 16px; height: 16px; flex: none; padding: 0; margin: 0; }
+  input { appearance: none; cursor: inherit; background: radial-gradient(circle,#262421 0 32%,transparent 34%); }
+  input:checked {
+    background: linear-gradient(45deg, transparent 44%,#413a32 45% 55%,transparent 56%),
+      linear-gradient(-45deg, transparent 44%,#413a32 45% 55%,transparent 56%);
+  }
+  input:checked + span { color: #70685b; text-decoration: line-through; }
+  .event { border: 2px solid #694d91; border-radius: 50%; }
+  .note { height: 2px; background: currentColor; }
+</style>
