@@ -14,19 +14,19 @@
   --sky-top: light-dark(#9dbdd0, #1a2439);
   --sky-mid: light-dark(#bfd3dc, #37476a);
   --sky-bottom: light-dark(#e2e9e5, #6e5650);
-  --swallow-back: #283b54;
+  --swallow-back: #1f365b;
   --swallow-belly: #f5f2e9;
-  --swallow-face: #db663b;
+  --swallow-face: #cf5929;
   --swallow-rib: #776460;
-  --swallow-gloss: #6089a3;
-  --swallow-sheen: #3a8c9a;
+  --swallow-gloss: #5488c7;
+  --swallow-sheen: #3488a2;
   --sky-wind: #fcfbf7;
   --wind-opacity: 0.6;
   --sky-ink: light-dark(#15140f, #ede8de);
 }
 
 :root[data-theme='dark'] {
-  --swallow-back: #405872;
+  --swallow-back: #344f7c;
   --swallow-belly: #ece9df;
   --swallow-face: #e18058;
   --swallow-rib: #a28b83;

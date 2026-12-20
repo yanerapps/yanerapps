@@ -1,13 +1,16 @@
 <div class="flight-track" aria-hidden="true">
   <div class="atmosphere">
+    <div class="cloudscape"><div class="clouds"></div></div>
     <div class="sky">
       <picture class="shot-light">
-        <source media="(max-width: 760px)" srcset="/sky/swallow-narrow-light.webp" />
-        <img src="/sky/swallow-wide-light.webp" fetchpriority="high" alt="" width="1920" height="1440" />
+        <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="/sky/swallow-narrow-light.webp" />
+        <source media="(max-aspect-ratio: 7/5)" srcset="/sky/swallow-medium-light.webp" />
+        <img src="/sky/swallow-wide-light.webp" fetchpriority="high" alt="" width="2880" height="1280" />
       </picture>
       <picture class="shot-dark">
-        <source media="(max-width: 760px)" srcset="/sky/swallow-narrow-dark.webp" />
-        <img src="/sky/swallow-wide-dark.webp" alt="" width="1920" height="1440" />
+        <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="/sky/swallow-narrow-dark.webp" />
+        <source media="(max-aspect-ratio: 7/5)" srcset="/sky/swallow-medium-dark.webp" />
+        <img src="/sky/swallow-wide-dark.webp" alt="" width="2880" height="1280" />
       </picture>
     </div>
   </div>
@@ -37,7 +40,16 @@
     height: 100%;
     position: relative;
     overflow: clip;
-    background: var(--haze), var(--sky);
+  }
+  .cloudscape, .clouds, .cloudscape::after {
+    position: absolute;
+    inset: 0;
+  }
+  .cloudscape { z-index: -1; overflow: clip; }
+  .cloudscape::after { content: ''; background: var(--haze); }
+  .clouds {
+    background: var(--sky);
+    transform-origin: left bottom;
   }
   /* The sky stays behind the first incoming project. Scroll distance stays native. */
   @media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
@@ -59,7 +71,7 @@
     position: absolute;
     inset: 16% 0 0;
     pointer-events: none;
-    mask-image: linear-gradient(transparent, black 7% 93%, transparent);
+    mask-image: linear-gradient(transparent, black 2%);
   }
 
   picture, img, .sky :global(canvas) {
@@ -67,7 +79,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
 
   .sky :global(canvas),
@@ -79,13 +91,20 @@
     opacity: 1;
   }
 
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme])) .sky .shot-dark { display: block; }
+    :global(html:not([data-theme])) .sky .shot-light { display: none; }
+  }
+
   @media (max-width: 760px) {
     .flight-track, .atmosphere { display: contents; }
+    .clouds { background-position: 74% bottom; }
     .sky {
       position: relative;
       inset: auto;
       margin-inline: calc(-1 * var(--side));
       min-height: 78vw;
+      mask-image: linear-gradient(transparent,black 3% 79%,transparent 99%);
     }
   }
 </style>

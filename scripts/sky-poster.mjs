@@ -13,10 +13,11 @@ const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const out = path.resolve(import.meta.dirname, '..', 'public', 'sky');
 const port = 9333;
 
-// 2x stills match the canvas's wide and portrait framing.
+// Match the full-bleed framing on desktop, tablet and phone.
 const shapes = [
-  { name: 'wide', width: 960, height: 720 },
-  { name: 'narrow', width: 440, height: 440 },
+  { name: 'wide', width: 1440, height: 640 },
+  { name: 'medium', width: 960, height: 640 },
+  { name: 'narrow', width: 440, height: 760 },
 ];
 
 const profile = await mkdtemp(path.join(tmpdir(), 'sky-poster-'));
@@ -84,7 +85,7 @@ try {
       });
       await send('Page.navigate', { url: `${site}/` });
       await loaded;
-      // Only the bird is drawn: the sky fills the viewport with no gradient, mask or poster behind it.
+      // Only the perched scene is drawn: the sky fills the viewport with no gradient, mask or poster behind it.
       const drawn = await evaluate(`new Promise((resolve) => {
         const style = document.createElement('style');
         style.textContent = 'html, body { background: transparent !important; overflow: hidden !important } body * { visibility: hidden }' +

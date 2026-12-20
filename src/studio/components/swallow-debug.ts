@@ -16,6 +16,7 @@ const GROUPS: [string, Row[]][] = [
   [
     'Camera · 视角运镜（角度为 °，时间为秒）',
     [
+      ['previewTime', '时间 (−1 自动)', -1, 24, 0.01],
       ['cameraAuto', '自动循环'],
       ['cameraFreeze', '冻结相位'],
       ['cameraPhase', '周期相位（默认 .5俯）', 0, 1, 0.005],

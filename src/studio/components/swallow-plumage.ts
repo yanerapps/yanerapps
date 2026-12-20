@@ -1,0 +1,237 @@
+import { Color, DoubleSide, ShaderMaterial, Matrix3, Vector2, Vector3 } from 'three';
+
+// Small brush marks are attached to the plumage, never to the screen. UV
+// derivatives fade the finest barbs before they can alias on a moving wing.
+const paint = /* glsl */ `
+uniform vec3 back, belly, face, gloss, sheen, rib;
+uniform vec3 lightDirection;
+varying vec3 vN, vEye, vP;
+varying vec2 vUV, vPlume;
+float hash(vec2 point) {
+  vec3 p = fract(point.xyx * vec3(.1031,.1030,.0973));
+  p += dot(p, p.yzx + 33.33);
+  return fract((p.x+p.y)*p.z);
+}
+float grain(vec2 p){
+  vec2 a=floor(p), f=fract(p);
+  f=f*f*(3.-2.*f);
+  float n=mix(mix(hash(a),hash(a+vec2(1,0)),f.x),
+    mix(hash(a+vec2(0,1)),hash(a+1.),f.x),f.y);
+  return (n-.5)*(1.-smoothstep(.7,2.8,length(fwidth(p))));
+}
+float edge(float x) {
+  float w=max(.0005,fwidth(x)*.68);
+  return smoothstep(-w,w,x);
+}
+vec3 lit(vec3 c, vec3 n, float blue) {
+  vec3 eye=normalize(vEye);
+  float key=dot(n,lightDirection);
+  float rim=pow(1.-clamp(dot(n,eye),0.,1.),3.);
+  float shine=pow(max(0.,dot(n,normalize(lightDirection+eye))),8.);
+  vec3 sky=mix(vec3(.49,.51,.6),vec3(1.12,1.07,1.),.5+.5*key);
+  return c*sky+blue*(gloss*.46*shine+sheen*.22*rim)+vec3(.046,.055,.075)*rim;
+}
+`;
+const vertexShader = /* glsl */ `
+#include <skinning_pars_vertex>
+#include <morphtarget_pars_vertex>
+uniform mat3 gaze;
+attribute vec2 plume;
+uniform vec2 tailBend;
+varying vec3 vN, vEye, vP;
+varying vec2 vUV, vPlume;
+void main(){
+  vP=position;
+  vUV=uv;
+  vPlume=plume;
+  #include <morphinstance_vertex>
+  #include <skinbase_vertex>
+  #include <beginnormal_vertex>
+  #include <morphnormal_vertex>
+  #include <skinnormal_vertex>
+  vN=normalMatrix*objectNormal;
+  #include <begin_vertex>
+  #include <morphtarget_vertex>
+  #include <skinning_vertex>
+  #ifdef TORSO
+    // Blend through the neck to the same transform as the eyes and bill.
+    vec3 joint=vec3(.265,.047,0.);
+    float turn=smoothstep(.142,.339,position.x);
+    transformed=mix(position,joint+gaze*(position-joint),turn);
+    vN=normalMatrix*mix(normal,gaze*normal,turn);
+  #endif
+  // The long outer rectrices bend progressively beyond the short fan.
+  // Propagate a small wave toward the tips and tilt their normals with it.
+  if (plume.x > 3.5 && plume.x < 4.5 && plume.y > 4.5) {
+    float freeLength = max(0., uv.y-.43);
+    float phase = tailBend.x - 4.*freeLength;
+    float flex = tailBend.y * sin(phase);
+    transformed.y += freeLength*freeLength*flex;
+    float slope = freeLength*(2.*flex - 4.*freeLength*tailBend.y*cos(phase));
+    vN += normalMatrix * vec3(normal.y*slope,0.,0.);
+  }
+  #include <project_vertex>
+  vEye=-mvPosition.xyz;
+}
+`;
+const bodyShader =
+  paint +
+  /* glsl */ `
+void main(){
+  vec3 n=normalize(vN);
+  float x=vP.x;
+  float up=cos(vUV.y*6.283185);
+  float angle=abs(vUV.y-.5)*6.283185;
+  // Staggered arcs break the bib and the flank into small contour feathers.
+  vec2 p=vec2(x*19.,angle*4.3);
+  p.y+=.26*sin(x*6.+up);
+  float stroke=grain(p*vec2(2.,14.));
+  float mottle=grain(p*vec2(1.8,2.9));
+  float fine=grain(p*vec2(5.,28.));
+  float fleck=stroke*.48+mottle*.32+fine*.22;
+  float ruffle=.008*stroke+.006*mottle;
+  float scallop=pow(abs(fract(p.y+.16*sin(p.x*3.))-.5)*2.,2.);
+  float quill=p.x-.19*scallop+mottle*.32;
+  float fringe=grain(vec2(floor(quill),floor(p.y)));
+  float strand=grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85));
+  float tips=(1.-smoothstep(.02,.2,fract(quill)))*(1.-smoothstep(.2,.85,fwidth(quill)));
+  // A deep, curving collar separates rust on the throat from warm down.
+  float breast=1.-edge(x-.218+.061*up+ruffle);
+  float side=edge(.08-up+.26*smoothstep(.16,.49,-x)+fleck*.19);
+  float cream=breast*side;
+  float bib=edge(x-.332-.029*up+ruffle)*edge(-up-.21+fleck*.21);
+  float blaze=edge(x-.448+.016*up+ruffle)*edge(up-.21+fleck*.09);
+  float rust=max(bib,blaze);
+  float mask=1.-edge(length((vP.xy-vec2(.417,.056))/vec2(.059,.031))-.94+.4*fleck);
+  float mantle=smoothstep(.24,.85,up)*(1.-smoothstep(.2,.36,x));
+  vec3 ink=back*mix(.44,1.18,mantle);
+  ink+=gloss*mantle*(.135+.18*mottle);
+  vec3 buff=mix(belly,vec3(.89,.62,.37),.12+.3*(1.-abs(up))+.12*mottle);
+  vec3 c=mix(ink,buff,cream);
+  c=mix(c,face*(.74+.11*up+.24*smoothstep(.33,.48,x)),rust);
+  c=mix(c,vec3(.011,.007,.009),mask*.86);
+  // Staggered scallops, with finer down toward the bill.
+  vec2 tile=vec2(p.x*1.35,p.y*1.76);
+  tile.x+=.5*mod(floor(tile.y),2.);
+  float contour=tile.x-.26*pow(2.*abs(fract(tile.y)-.5),2.)+.11*stroke+.15*mottle;
+  float scaleDetail=1.-smoothstep(.26,.95,fwidth(contour));
+  float seam=(1.-smoothstep(.02,.19,fract(contour)))*scaleDetail;
+  float down=grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)));
+  c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-.18*seam;
+  float shoulder=exp(-16.*(x-.063)*(x-.063))*smoothstep(.06,.15,abs(vP.z));
+  c*=1.-.37*shoulder;
+  gl_FragColor=vec4(lit(c,n,(1.-cream)*(1.-rust)*(.45+.55*mantle)),1.);
+  #include <colorspace_fragment>
+}
+`;
+const featherShader =
+  paint +
+  /* glsl */ `
+uniform float wedgeReach, wedgeRoot, closed;
+void main(){
+  vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.);
+  float layer=vPlume.x, id=vPlume.y;
+  float u=vUV.x,t=vUV.y, a=abs(u);
+  float seed=hash(vec2(id,layer))-.5;
+  float tuft=t-.16*a+.035*u*u;
+  float brush=grain(vec2(tuft*45.,u*1.7+id*2.));
+  float barbs=grain(vec2(tuft*138.,u*3.+id*17.));
+  float shaft=1.-smoothstep(.008,.045+fwidth(u),a);
+  float edgeFade=smoothstep(.57,1.,a);
+  float variation=1.+.23*seed+.29*brush+.31*barbs;
+  float iridescence=0.;
+  vec3 c;
+  if(layer>4.5) {
+    // The rolled front of the arm wraps from indigo to pale underwing.
+    float shoulder=smoothstep(-.055,.032,vP.y-.028*sin(vP.z*2.45));
+    c=mix(belly*.83,back,shoulder);
+    c=mix(c,back*.55,smoothstep(.73,.91,vP.z));
+    c=mix(c,back*(.73+.22*brush),closed);
+    iridescence=max(shoulder,closed);
+    variation=1.+.33*grain(vP.xz*vec2(140.,48.));
+  } else if(layer>3.5) {
+    float spot=1.-edge(abs(t-(.72-.032*id)-.028*u)-.114+.071*a*a);
+    if(id>4.5)spot=1.-edge(abs(t-.321-.015*u)-.041+.038*a*a);
+    c=mix(back*.45,belly*.96,spot);
+    iridescence=.32;
+  } else if(abs(layer)<.5) {
+    float top=gl_FrontFacing?1.:0.;
+    vec3 slate=mix(back*.39,rib*.48,.63);
+    c=mix(slate,mix(back*.405,rib*.39,.47),top);
+    c*=.81+.44*smoothstep(.36,.94,t);
+    c+=gloss*(.019+.022*top)*(1.-a);
+    iridescence=.25+.3*top;
+  } else {
+    float covert=abs(layer);
+    float shadow=.66+.48*smoothstep(.34,.95,t);
+    float white=1.-smoothstep(wedgeReach-.1,wedgeReach+.12,vP.z/1.35+
+      max(0.,-vP.x)*wedgeRoot*2.);
+    white*=1.-smoothstep(.178,.29,-vP.x);
+    c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):mix(back*.76,belly,white);
+    c*=shadow;
+    c=mix(c,back*(.41+.39*covert/3.)*shadow,closed);
+    iridescence=layer>0.?1.:.07;
+  }
+  if(layer<4.5){
+    c*=1.-edgeFade*.31;
+    c+=shaft*(1.-t*.51)*(.037+.13*c);
+    c+=smoothstep(.935+.05*brush,1.,t)*.023;
+    if(abs(layer)>.5 && abs(layer)<3.5) {
+      float shoulder=1.-smoothstep(.18,.76,vP.z);
+      vec3 contour=layer>0.?back:belly;
+      c=mix(c,contour*(.96+.21*brush),shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-closed));
+    }
+  }
+  if (closed > 0. && abs(layer)<3.5) {
+    float fringe=pow(max(0.,1.-a),3.)*.08;
+    c+=closed*(fringe+.095*brush+.17*pow(t,8.))*gloss;
+  }
+  gl_FragColor=vec4(lit(c*variation,n,iridescence),1.);
+  #include <colorspace_fragment>
+}
+`;
+
+export function plumage(lightDirection: { value: Vector3 }) {
+  const colors = {
+    back: { value: new Color() },
+    belly: { value: new Color() },
+    face: { value: new Color() },
+    rib: { value: new Color() },
+    gloss: { value: new Color() },
+    sheen: { value: new Color() },
+  };
+  const tailBend = new Vector2();
+  const gaze = new Matrix3();
+  const closed = { value: 0 };
+  const uniforms = {
+    tailBend: { value: tailBend },
+    ...colors,
+    closed,
+    gaze: { value: gaze },
+    lightDirection,
+    wedgeReach: { value: 0 },
+    wedgeRoot: { value: 0 },
+  };
+  return {
+    tailBend,
+    gaze,
+    closed,
+    body: new ShaderMaterial({
+      defines: { TORSO: 1 },
+      uniforms,
+      vertexShader,
+      fragmentShader: bodyShader,
+    }),
+    feathers: new ShaderMaterial({
+      uniforms,
+      vertexShader,
+      fragmentShader: featherShader,
+      side: DoubleSide,
+    }),
+    update(css: (name: string) => string, wing: { wedgeReach: number; wedgeRoot: number }) {
+      for (const [key, color] of Object.entries(colors)) color.value.set(css('--swallow-' + key));
+      uniforms.wedgeReach.value = wing.wedgeReach;
+      uniforms.wedgeRoot.value = wing.wedgeRoot;
+    },
+  };
+}
