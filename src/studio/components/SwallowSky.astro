@@ -104,7 +104,9 @@
     opacity: 0;
     transition: opacity 1.2s;
   }
-  .sky[data-airborne] .wind { opacity: 1; }
+  /* --across is the bird's travel across the screen, set by swallow.ts as the camera is turned. */
+  .sky[data-airborne] .wind { opacity: calc(max(var(--across, 1), -1 * var(--across, 1))); }
+  .wind { transform: scaleX(calc(sign(var(--across, 1)))); }
   .wind i {
     position: absolute;
     top: var(--y);

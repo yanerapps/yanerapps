@@ -49,9 +49,9 @@ export function makeEaves(lightDirection: { value: Vector3 }) {
     }
   }
   // Concentric, bevelled courses around a carved lotus boss.
-  function roundel(x: number, y: number, z: number, r: number) {
+  function roundel(x: number, y: number, z: number, r: number, detail: number) {
     function disc(inner: number, outer: number, front: number, back: number, color: number) {
-      surface(1, 48, color, (t, u) => {
+      surface(1, [20, 32, 48][detail] as number, color, (t, u) => {
         const d = r * (inner + t * (outer - inner));
         return [x + d * cos(TAU * u), y + d * sin(TAU * u), z + r * (front + t * (back - front))];
       });
@@ -65,7 +65,7 @@ export function makeEaves(lightDirection: { value: Vector3 }) {
     disc(0, 0.22, 0.165, 0.12, light);
     for (let i = 0; i < 8; i++) {
       const a = (i * TAU) / 8;
-      surface(8, 6, lip, (v, u) => {
+      surface([4, 6, 8][detail] as number, [2, 4, 6][detail] as number, lip, (v, u) => {
         const l = r * (0.205 + 0.553 * v);
         const w = r * 0.173 * (u * 2 - 1) * Math.pow(sin(v * Math.PI), 0.68);
         const h = r * (0.013 + 0.126 * sin(v * Math.PI) * sin(u * Math.PI));
@@ -87,25 +87,30 @@ export function makeEaves(lightDirection: { value: Vector3 }) {
     const s = pitch * i,
       [x, y, z] = origin(s, 0);
     const size = i === 0 ? radius : 0.116;
+    // The bird's own tile fills a quarter of the frame; the courses behind it shrink toward the edge
+    // of the shot, and their faces thin out with them.
+    const detail = i === 0 ? 2 : i < 6 ? 1 : 0;
+    const arc = [10, 16, 24][detail] as number,
+      span = detail === 2 ? 3 : 2;
     for (let j = 0; j < 6; j++) {
       const start = j * 0.27;
-      surface(3, 24, (i + j) % 2 === 0 ? clay : 0x394c5b, (v, u) => {
+      surface(span, arc, (i + j) % 2 === 0 ? clay : 0x394c5b, (v, u) => {
         const [px, py, pz] = origin(s, start + v * 0.286);
         const r = size * (1 - 0.052 * v);
         const a = Math.PI * u;
         return [px + r * cos(a), py + r * sin(a), pz];
       });
       if (j > 0)
-        surface(3, 24, lip, (v, u) => {
+        surface(span, arc, lip, (v, u) => {
           const [px, py, pz] = origin(s, start + v * 0.023);
           const r = size * (0.98 + 0.053 * sin(v * Math.PI));
           return [px + r * cos(Math.PI * u), py + r * sin(Math.PI * u), pz];
         });
     }
-    roundel(x, y, z + 0.034, size);
+    roundel(x, y, z + 0.034, size, detail);
     // Dished pan between neighbouring convex tiles. The exposed apron
     // comes down to a point under each channel.
-    surface(12, 12, clay, (v, u) => {
+    surface([5, 8, 12][detail] as number, [6, 8, 12][detail] as number, clay, (v, u) => {
       const [px, py, pz] = origin(s + pitch * u, v * 1.64);
       return [px, py - 0.047 * sin(Math.PI * u), pz];
     });
@@ -114,7 +119,7 @@ export function makeEaves(lightDirection: { value: Vector3 }) {
       [0.81, 0.9, lip],
       [0.9, 1, shadow],
     ] as const) {
-      surface(1, 18, c, (v, u) => {
+      surface(1, [10, 12, 18][detail] as number, c, (v, u) => {
         const [px, py, pz] = origin(s + pitch * u, 0);
         const k = top + (bottom - top) * v;
         return [
@@ -128,13 +133,14 @@ export function makeEaves(lightDirection: { value: Vector3 }) {
   // Lacquered fascia and the stepped returns under the last tile.
   function beam(top: number, h: number, front: number, end: number, c: number) {
     function path(t: number, v: number, d: number): Point {
-      const s = t * courses * pitch;
+      // The beams curl up only near the hip, so that is where their segments gather.
+      const s = t ** 1.6 * courses * pitch;
       const [x, y, z] = origin(s, d);
       return [x + end, y + top - v * h, z + front];
     }
-    surface(64, 1, c, (t, v) => path(t, v, 0));
-    surface(64, 1, c, (t, d) => path(t, 0, d * 1.6));
-    surface(64, 1, shadow, (t, d) => path(t, 1, d * 1.6));
+    surface(32, 1, c, (t, v) => path(t, v, 0));
+    surface(32, 1, c, (t, d) => path(t, 0, d * 1.6));
+    surface(32, 1, shadow, (t, d) => path(t, 1, d * 1.6));
     surface(1, 16, c, (v, d) => path(0, v, d * 1.6));
   }
   beam(-0.002, 0.135, -0.026, 0.127, shadow);

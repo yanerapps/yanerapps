@@ -1,13 +1,14 @@
 import {
   Bone,
-  CylinderGeometry,
-  Quaternion,
-  MathUtils,
   CatmullRomCurve3,
+  CylinderGeometry,
   Group,
+  MathUtils,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshPhongMaterial,
+  Quaternion,
   Skeleton,
   SkinnedMesh,
   SphereGeometry,
@@ -72,8 +73,6 @@ export const WING = {
   wedgeReach: 0.49, // covert wedge: how far out along the leading edge it reaches
   wedgeRoot: 0.61, // and the chord fraction it leaves uncovered at the root
   fluff: 2, // how far the feather tips along the back and the underside stand out of the outline; 0 removes them
-  unify: false, // one feather size curve and one set of edge, relief and grain rules; false paints each part its old way
-  relief: 0, // how far the feathers stand out of the surface under the light; 0 paints them flat
   rootOffsetX: 0, // live offsets for the distributed flight-feather attachment line
   rootOffsetZ: 0,
 };
@@ -99,7 +98,7 @@ function face(bird: Group) {
   const horn = new MeshPhongMaterial({ color: 0x1a1b26, specular: 0x44434a, shininess: 28 });
   const jaw = new MeshPhongMaterial({ color: 0x393039 });
   skull.add(new Mesh(loft('bill'), horn), new Mesh(loft('jaw'), jaw));
-  const sphere = new SphereGeometry(1, 24, 16);
+  const sphere = new SphereGeometry(1, 14, 10); // an eye is a dozen pixels across
   const rim = new MeshPhongMaterial({ color: 0x463633, specular: 0x654632, shininess: 18 });
   const black = new MeshPhongMaterial({ color: 0x04040a, specular: 0x778595, shininess: 94 });
   const sparkle = new MeshBasicMaterial({ color: 0xfff8e7 });
@@ -244,6 +243,7 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
     return { side, mesh, shoulder, sweeper, wrist, outer };
   });
 
+  const turn = new Matrix4();
   function update(css: (key: string) => string) {
     paint.update(css, WING);
     tufts.visible = WING.fluff > 0;
@@ -302,8 +302,8 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
     const amplitude = W.flap + 0.14 * (1 - track);
     const lift =
       open * (W.dihedral + amplitude * env * Math.cos(arm) + swung) +
-      // Raise the wings into a shallow V when gliding in profile.
-      clear * lerp(0.292, 0.112, env) +
+      // In the glide the wings lie close to level, a few degrees short of one line through the body.
+      clear * lerp(0.03, 0.112, env) +
       0.055 * track * Math.sin(seconds * 2.35);
     paint.raise.value = Math.max(0, lift);
     for (const w of wings) {
@@ -377,6 +377,7 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
         clear,
       ),
     );
+    paint.rump.setFromMatrix4(turn.makeRotationFromEuler(tail.rotation));
   }
   return { bird, body, wings, tail, pose, update };
 }

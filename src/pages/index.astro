@@ -160,6 +160,9 @@ const jsonLd = {
   :global([data-theme='dark']) .hero {
     --haze: var(--night-haze);
   }
+  /* Set by swallow.ts once the swallow is on the wing: the shot can be turned by dragging or swiping sideways. */
+  .hero[data-turnable] { touch-action: pan-y; cursor: grab; }
+  .hero[data-turning] { cursor: grabbing; user-select: none; }
 
   @media (prefers-color-scheme: dark) {
     :global(html:not([data-theme])) .hero { --haze: var(--night-haze); }

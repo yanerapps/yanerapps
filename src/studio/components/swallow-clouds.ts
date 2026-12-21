@@ -4,6 +4,7 @@ import {
   InstancedBufferGeometry,
   LinearMipmapLinearFilter,
   Mesh,
+  NoBlending,
   PlaneGeometry,
   ShaderMaterial,
   Vector2,
@@ -13,12 +14,14 @@ import {
 
 // Clouds are objects in the bird's world, at real depths, shot by the same camera. Parallax, the
 // lens pull-back and the pointer lean then come from the projection instead of per-layer offsets.
-// The bird flies along +x and the camera travels with it, so every cloud streams toward -x and is
-// recycled one wrap length later. Depths are in body lengths; the list runs far to near, which is
-// also the draw order.
+// Each layer is a field of clouds all round the bird, so the camera can turn to any side. The bird
+// flies along +x and the camera travels with it: every cloud streams toward -x and comes round again
+// one field length later, fading with distance so it never appears or vanishes in view. `depth` is the
+// distance, in body lengths, at which a layer's clouds sit in the frame as described below; nearer ones
+// pass under or over it. The list runs far to near, which is also the draw order.
 interface Layer {
   depth: number;
-  count: number;
+  count: number; // clouds in view at once, looking square across the flight path
   y: [number, number]; // anchor height, as a fraction of depth (the frame spans about ±0.26)
   width: [number, number]; // cloud width, as a fraction of depth
   rise: number; // height of the heap, as a fraction of its width
@@ -98,8 +101,10 @@ const LAYERS: Layer[] = [
 /** Cruising speed in body lengths a second (the push-off ends at 4.29), and the seconds over which it is reached. */
 const CRUISE = 12;
 const RAMP = [1.2, 5] as const;
-/** Wrap length over depth: the frame is about 1.2 depths wide, plus a cloud width of margin on each side. */
-const WRAP = 2.4;
+/** Side of each layer's square field, in depths: clouds fade out by 1.45 depths, inside its half. */
+const FIELD = 3;
+/** Clouds in the whole field for each one a layer shows in view. */
+const SPREAD = 5;
 
 // Four sprites, baked once on the GPU. Red holds the light from above, alpha the density.
 const bakeShader = /* glsl */ `
@@ -147,24 +152,24 @@ const vertexShader = /* glsl */ `
 attribute vec3 anchor;
 attribute vec4 puff;
 attribute vec4 look;
-attribute vec2 form;
+attribute vec3 form;
 uniform vec2 travel;
 varying vec2 vUV;
 varying vec4 vLook;
 varying float vHeight, vEdge;
 void main(){
-  float depth=-anchor.z, span=depth*${WRAP.toFixed(1)}, centre=-.58*depth;
-  float along=mod(anchor.x-travel.x-centre+.5*span,span);
-  vec3 p=vec3(centre+along-.5*span,anchor.y-travel.y,anchor.z)+puff.xyz;
+  float depth=form.z, span=depth*${FIELD.toFixed(1)};
+  vec3 p=vec3(mod(anchor.x-travel.x+.5*span,span)-.5*span,anchor.y-travel.y,anchor.z);
   vec4 mv=viewMatrix*vec4(p,1.);
+  // The whole cloud faces the lens, lumps and all, so it reads the same from every side.
   vec2 q=position.xy*vec2(form.x,1.);
   float c=cos(form.y), s=sin(form.y);
-  mv.xy+=mat2(c,s,-s,c)*q*puff.w;
+  mv.xy+=puff.xy+mat2(c,s,-s,c)*q*puff.w;
   gl_Position=projectionMatrix*mv;
   vUV=uv;
   vLook=look;
   vHeight=gl_Position.y/gl_Position.w;
-  vEdge=min(along,span-along)/span;
+  vEdge=1.-smoothstep(1.12,1.45,length(p.xz)/depth);
 }
 `;
 const fragmentShader = /* glsl */ `
@@ -176,15 +181,15 @@ varying float vHeight, vEdge;
 void main(){
   vec2 tile=vec2(mod(vLook.x,2.),floor(vLook.x*.5));
   vec4 s=texture2D(atlas,(tile+vUV)*.5);
-  // Thin toward the title, where the page's haze keeps the type legible, and at the wrap seam.
-  float a=fade*s.a*vLook.y*(1.-.9*smoothstep(.15,.95,vHeight))*smoothstep(0.,.06,vEdge);
+  // Thin toward the title, where the page's haze keeps the type legible, and into the distance.
+  float a=fade*s.a*vLook.y*(1.-.9*smoothstep(.15,.95,vHeight))*vEdge;
   if(a<.003) discard;
   float lit=clamp(s.r+vLook.w,0.,1.);
   vec3 c=mix(vec3(.45,.56,.82),vec3(1.,.985,.96),lit);
   c=mix(c,vec3(.5,.67,.92),vLook.z);
   c*=mix(vec3(1.),vec3(.2,.25,.4),dusk);
-  gl_FragColor=vec4(c,a);
-  #include <colorspace_fragment>
+  // Encoded here, not by the renderer: the clouds blend in their own buffer exactly as they would on the page.
+  gl_FragColor=sRGBTransferOETF(vec4(c,a));
 }
 `;
 
@@ -225,11 +230,15 @@ export function makeClouds(renderer: WebGLRenderer) {
     form: number[] = [];
   for (const layer of LAYERS) {
     const { depth, kind } = layer;
-    for (let i = 0; i < layer.count; i++) {
-      // Spread the clouds evenly along the wrap, then jitter them.
-      const x = ((i + random()) / layer.count) * depth * WRAP;
+    // Rows across the flight path, the farthest first so that nearer clouds are drawn over them.
+    // The thin veils that pass close by keep clear of the bird's own track.
+    const clear = layer.depth < 100 ? 0.6 : 0;
+    const spots = Array.from({ length: layer.count * SPREAD }, (_, i) => ({
+      x: ((i + random()) / (layer.count * SPREAD)) * depth * FIELD,
+      z: (random() < 0.5 ? -1 : 1) * depth * (clear + (FIELD / 2 - clear) * random()),
+    })).sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
+    for (const { x, z } of spots) {
       const y = between(layer.y) * depth;
-      const z = -depth * (1 + 0.08 * (random() - 0.5));
       const width = between(layer.width) * depth;
       const tall = width * layer.rise * (0.6 + 0.8 * random());
       const tilt = -0.32 + 0.16 * (random() - 0.5);
@@ -287,7 +296,7 @@ export function makeClouds(renderer: WebGLRenderer) {
         anchor.push(x, y, z);
         puff.push(px, py, 0, size);
         look.push(tile, layer.alpha, layer.haze, bias);
-        form.push(stretch, turn);
+        form.push(stretch, turn, depth);
       }
     }
   }
@@ -300,7 +309,7 @@ export function makeClouds(renderer: WebGLRenderer) {
   geometry.setAttribute('anchor', new InstancedBufferAttribute(new Float32Array(anchor), 3));
   geometry.setAttribute('puff', new InstancedBufferAttribute(new Float32Array(puff), 4));
   geometry.setAttribute('look', new InstancedBufferAttribute(new Float32Array(look), 4));
-  geometry.setAttribute('form', new InstancedBufferAttribute(new Float32Array(form), 2));
+  geometry.setAttribute('form', new InstancedBufferAttribute(new Float32Array(form), 3));
   const uniforms = {
     atlas: { value: atlas.texture },
     travel: { value: new Vector2() },
@@ -318,8 +327,37 @@ export function makeClouds(renderer: WebGLRenderer) {
     }),
   );
   sky.frustumCulled = false;
+  // Clouds are soft, and their overlapping sprites are most of what the GPU fills each frame. They are
+  // drawn at half size into their own buffer, which is then laid under the bird in one pass.
+  const veil = new WebGLRenderTarget(1, 1, { depthBuffer: false });
+  const backdrop = new Mesh(
+    new PlaneGeometry(2, 2),
+    new ShaderMaterial({
+      uniforms: { map: { value: veil.texture } },
+      vertexShader: 'varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,1.,1.);}',
+      fragmentShader:
+        'uniform sampler2D map;varying vec2 vUV;void main(){gl_FragColor=texture2D(map,vUV);}',
+      blending: NoBlending,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  backdrop.frustumCulled = false;
+  backdrop.renderOrder = -1;
   return {
-    sky,
+    /** Add this to the scene; hide it to leave the clouds out. */
+    backdrop,
+    /** Call before the scene is rendered, with the camera that will shoot it. */
+    render(camera: Camera) {
+      if (!backdrop.visible) return;
+      renderer.setRenderTarget(veil);
+      renderer.render(sky, camera);
+      renderer.setRenderTarget(null);
+    },
+    /** The size of the canvas's drawing buffer, in pixels. */
+    resize(width: number, height: number) {
+      veil.setSize(Math.max(1, width >> 1), Math.max(1, height >> 1));
+    },
     dusk: uniforms.dusk,
     /** 0 to 1. The still poster has no clouds, so they fade in over it once the canvas is live. */
     fade: uniforms.fade,

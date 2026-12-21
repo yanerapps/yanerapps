@@ -93,6 +93,48 @@ export function mount(el: HTMLElement) {
   };
   window.addEventListener('pointermove', onPointer, { passive: true });
   document.documentElement.addEventListener('mouseleave', onLeave);
+
+  // Once the eave is out of the shot the camera can be turned by hand: drag, or swipe sideways, on any
+  // part of the hero that is not a link or a button. A full turn takes about one viewport of travel.
+  // Vertical swipes are left to the page (`touch-action: pan-y` on the hero), so a finger turns the
+  // shot around the bird and a mouse can also tilt it.
+  const hero = el.closest<HTMLElement>('.hero');
+  const wind = el.querySelector<HTMLElement>('.wind');
+  let turnAz = 0, // where the hand has put the camera, radians from the tracking shot
+    turnEl = 0,
+    orbitAz = 0, // eased toward it
+    orbitEl = 0,
+    turnable = false,
+    held = -1,
+    lastX = 0, // Safari reports no movementX for a finger, so the travel is measured here
+    lastY = 0,
+    heading = 2; // the bird's travel across the screen, +1 left to right; 2 forces the first write
+  hero?.addEventListener('pointerdown', (e) => {
+    if (!turnable || !e.isPrimary || e.button > 0) return;
+    if ((e.target as Element).closest('a, button, input, select, textarea')) return;
+    held = e.pointerId;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    hero.setPointerCapture(held);
+    hero.toggleAttribute('data-turning', true);
+    if (e.pointerType === 'mouse') e.preventDefault(); // no text selection while turning
+  });
+  hero?.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== held) return;
+    turnAz -= ((e.clientX - lastX) / innerWidth) * Math.PI * 2;
+    if (e.pointerType === 'mouse') turnEl += ((e.clientY - lastY) / innerHeight) * Math.PI;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    dirty = true;
+    requestFrame();
+  });
+  const release = (e: PointerEvent) => {
+    if (e.pointerId !== held) return;
+    held = -1;
+    hero?.removeAttribute('data-turning');
+  };
+  hero?.addEventListener('pointerup', release);
+  hero?.addEventListener('pointercancel', release);
   const { bird, pose, update } = buildSwallow(lightDirection);
   const { roof, contact, dusk } = makeEaves(lightDirection);
   scene.add(roof);
@@ -103,8 +145,9 @@ export function mount(el: HTMLElement) {
   scene.add(sun, skyLight);
   const focus = new Vector3();
   let elapsed = 0;
+  let airborne = false;
   const clouds = makeClouds(renderer);
-  scene.add(clouds.sky);
+  scene.add(clouds.backdrop);
 
   function compose(t: number, dt: number) {
     const shot = departure(t);
@@ -121,10 +164,17 @@ export function mount(el: HTMLElement) {
         ? seconds / WING.beat
         : cycle.beat;
     pose(beat, gust, t, cycle.count, cycle.glide, shot);
-    el.toggleAttribute('data-airborne', seconds > 0);
+    if (airborne !== seconds > 0) el.toggleAttribute('data-airborne', (airborne = seconds > 0));
     // The clouds stream past at their own depths. The page's fixed haze keeps the type legible.
     clouds.travel(advance, seconds);
     roof.visible = seconds < 1.6;
+    if (turnable !== (!roof.visible && !reduced))
+      hero?.toggleAttribute('data-turnable', (turnable = !roof.visible && !reduced));
+    if (!turnable) turnAz = turnEl = 0;
+    // Follow the hand closely; when the film is paused there is no time step, so land on it at once.
+    const follow = dt > 0 ? 1 - Math.exp(-dt * 14) : 1;
+    orbitAz += (turnAz - orbitAz) * follow;
+    orbitEl += (turnEl - orbitEl) * follow;
     roof.position.set(-advance, -height, 0);
     contact.value = 1 - MathUtils.smoothstep(seconds, 0, 0.19);
     // The opening follows the push off the tiles. During the climb the
@@ -143,10 +193,18 @@ export function mount(el: HTMLElement) {
     const drift = CAMERA.drift ? track : 0;
     const az =
       lerp(0.38, MathUtils.degToRad(CAMERA.azimuth), pull) +
-      drift * (0.032 * Math.sin(seconds * 0.53) + 0.04 * leanX);
-    const elev =
-      lerp(0.056, MathUtils.degToRad(CAMERA.elevation), side) +
-      drift * (0.026 * leanY + 0.023 * Math.sin(seconds * 0.68));
+      drift * (0.032 * Math.sin(seconds * 0.53) + 0.04 * leanX) +
+      orbitAz;
+    // Short of straight up or down, where the horizon would spin.
+    const tilt = lerp(0.056, MathUtils.degToRad(CAMERA.elevation), side);
+    turnEl = MathUtils.clamp(turnEl, -1.2 - tilt, 1.2 - tilt);
+    const elev = tilt + drift * (0.026 * leanY + 0.023 * Math.sin(seconds * 0.68)) + orbitEl;
+    // The streaks of wind on the page run against the bird: reversed from its far side, gone head-on.
+    const across = Math.round(Math.cos(az) * 20) / 20;
+    if (wind && across !== heading) {
+      heading = across;
+      wind.style.setProperty('--across', String(across));
+    }
     const narrow = 1 - MathUtils.smoothstep(camera.aspect, 1, 1.82);
     const distance =
       lerp(3.22 + 1.28 * narrow, 6.98, pull) +
@@ -169,6 +227,7 @@ export function mount(el: HTMLElement) {
   function draw(dt: number) {
     const time = CAMERA.previewTime >= 0 ? CAMERA.previewTime : reduced ? 0 : elapsed;
     compose(time, dt);
+    clouds.render(camera);
     renderer.render(scene, camera);
     dirty = false;
   }
@@ -221,7 +280,7 @@ export function mount(el: HTMLElement) {
     update(css);
     dusk.value = clouds.dusk.value = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
     sun.intensity = 2 - dusk.value * 0.7;
-    clouds.sky.visible = !('poster' in el.dataset); // scripts/sky-poster.mjs shoots the still without them
+    clouds.backdrop.visible = !('poster' in el.dataset); // scripts/sky-poster.mjs shoots the still without them
     dirty = true;
     requestFrame();
   }
@@ -234,10 +293,12 @@ export function mount(el: HTMLElement) {
   // Development only: `?wing` in the URL opens a panel of live sliders for the WING parameters.
   // Vite drops this branch, and the module behind it, from production builds.
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('wing')) {
-    import('./swallow-debug').then((m) => m.mountWingDebug(WING, CAMERA, () => {
-      applyTheme();
-      resize();
-    }));
+    import('./swallow-debug').then((m) =>
+      m.mountWingDebug(WING, CAMERA, () => {
+        applyTheme();
+        resize();
+      }),
+    );
   }
 
   function resize() {
@@ -245,15 +306,19 @@ export function mount(el: HTMLElement) {
     const h = el.clientHeight;
     if (!w || !h) return;
     // Bound the backing buffer on Retina displays even though the sky spans the window.
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt((CAMERA.sharp ? 4200000 : 2400000) / (w * h))));
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio, 2, Math.sqrt((CAMERA.sharp ? 4200000 : 2400000) / (w * h))),
+    );
     renderer.setSize(w, h, false);
+    clouds.resize(canvas.width, canvas.height);
     camera.aspect = w / h;
     // Fit the wings across a portrait screen, and by height on a wide screen.
     camera.zoom = Math.min(0.89, camera.aspect / 1.13);
     camera.filmOffset = -1.15;
     camera.updateProjectionMatrix();
     // setSize clears the canvas. Redraw now, before this frame paints, so a resize never shows a blank frame.
-    if (visible && !failed && 'live' in el.dataset && !renderer.getContext().isContextLost()) draw(0);
+    if (visible && !failed && 'live' in el.dataset && !renderer.getContext().isContextLost())
+      draw(0);
     else dirty = true;
     requestFrame();
   }

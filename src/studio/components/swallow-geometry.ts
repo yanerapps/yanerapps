@@ -96,8 +96,8 @@ export function loft(part: 'body' | 'bill' | 'jaw') {
   const mesh = new Surface();
   // The bill is a few dozen pixels long even at the perch: it needs far fewer faces than the body.
   mesh.grid(
-    (sections.length - 1) * (body ? 5 : 3),
-    body ? 64 : 12,
+    (sections.length - 1) * (body ? 4 : 3),
+    body ? 40 : 12,
     (t, u) => [...at(t, u), t, u, 0, 0],
     true,
   );
@@ -288,7 +288,11 @@ function blade(mesh: Surface, b: Blade) {
   const dx = x1 - x0,
     dz = z1 - z0;
   const across = new Vector3(dz, 0, -dx).normalize();
-  mesh.grid(streamer ? 34 : flight ? 21 : 12, 6, (t, u) => {
+  // Faces go where the outline needs them. Rows crowd toward the rounded tip; a feather seen only from
+  // below, under the wing, gets by with its shaft and two edges.
+  const rows = streamer ? 22 : flight ? 12 : tail ? 8 : layer > 0 ? 7 : 6;
+  mesh.grid(rows, layer < 0 ? 2 : 4, (row, u) => {
+    const t = streamer ? row : 1 - (1 - row) ** 1.6;
     const s = u * 2 - 1;
     const shoulder = Math.sin(Math.PI * t);
     const taper = streamer
@@ -425,7 +429,7 @@ export function wingGeometry(shape: WingShape) {
   const mesh = new Surface();
   // Closed, elliptical leading edge buried in the shoulder. Rows run
   // spanwise. The trailing edge sits between the two banks of coverts.
-  mesh.grid(44, 24, (t, u) => {
+  mesh.grid(26, 14, (t, u) => {
     const z = lerp(-0.062, 0.91, t),
       a = u * 2 * Math.PI;
     const taper = Math.max(0.001, 1 - t ** 2);

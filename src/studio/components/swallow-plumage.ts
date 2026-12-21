@@ -5,7 +5,6 @@ import { Color, DoubleSide, ShaderMaterial, Matrix3, Vector2, Vector3 } from 'th
 const paint = /* glsl */ `
 uniform vec3 back, belly, face, gloss, sheen, rib;
 uniform vec3 lightDirection;
-uniform float relief, unify;
 varying vec3 vN, vEye, vP;
 varying vec2 vUV, vPlume;
 float hash(vec2 point) {
@@ -24,24 +23,6 @@ float edge(float x) {
   float w=max(.0005,fwidth(x)*.68);
   return smoothstep(-w,w,x);
 }
-// The integral of smoothstep(a,b,x) from a: lets a pattern's density change along x without tearing.
-float ramp(float a,float b,float x){
-  float t=clamp((x-a)/(b-a),0.,1.);
-  return (b-a)*(t*t*t-.5*t*t*t*t)+max(0.,x-b);
-}
-// One set of rules for every feather on the bird, when unify is on: the same shadow where one lies
-// over the next, relief in proportion to its length, and the same strength of brush grain.
-const float SEAM=.22, PROUD=.085, GRAIN=.6;
-// A feather is a shingle: a steep face where it lies over the one behind, then a long slope to its tip.
-float shingle(float lap){ return smoothstep(0.,.2,lap)*(1.-lap); }
-// Tilts the normal by a height field, in body lengths, from its screen-space slope. No tangents needed.
-vec3 emboss(vec3 n, float height) {
-  vec3 dx=dFdx(-vEye), dy=dFdy(-vEye);
-  vec3 r1=cross(dy,n), r2=cross(n,dx);
-  float det=dot(dx,r1);
-  height*=relief;
-  return normalize(abs(det)*n-sign(det)*(dFdx(height)*r1+dFdy(height)*r2));
-}
 vec3 lit(vec3 c, vec3 n, float blue) {
   vec3 eye=normalize(vEye);
   float key=dot(n,lightDirection);
@@ -54,7 +35,7 @@ vec3 lit(vec3 c, vec3 n, float blue) {
 const vertexShader = /* glsl */ `
 #include <skinning_pars_vertex>
 #include <morphtarget_pars_vertex>
-uniform mat3 gaze;
+uniform mat3 gaze, rump;
 attribute vec2 plume;
 uniform vec2 tailBend;
 uniform float splay;
@@ -98,6 +79,11 @@ void main(){
     vec3 joint=vec3(.265,.047,0.);
     float turn=smoothstep(.142,.339,position.x);
     transformed=mix(transformed,joint+gaze*(transformed-joint),turn);
+    // The tail feathers grow out of the rump: behind the hips it turns with them, about the same pivot.
+    vec3 hinge=vec3(-.31,.015,0.);
+    float sway=smoothstep(-.17,-.4,position.x);
+    transformed=mix(transformed,hinge+rump*(transformed-hinge),sway);
+    vN=mix(vN,normalMatrix*(rump*normal),sway);
     vN=normalMatrix*mix(normal,gaze*normal,turn);
   #endif
   // The long outer rectrices bend progressively beyond the short fan.
@@ -125,13 +111,6 @@ void main(){
   float angle=abs(vUV.y-.5)*6.283185;
   // Staggered arcs break the bib and the flank into small contour feathers.
   vec2 p=vec2(x*19.,angle*4.3);
-  // One size curve for the whole bird: about 32 feathers to a body length on the trunk, twice as
-  // many toward the bill where they are smallest, and a few fewer over the rump.
-  float size=.039;
-  if(unify>.5){
-    p.x=(32.*x+34.*ramp(.1,.36,x)+4.*ramp(.2,.42,-x))/1.35;
-    size=1./(32.+34.*smoothstep(.1,.36,x)-4.*smoothstep(.2,.42,-x));
-  }
   p.y+=.26*sin(x*6.+up);
   float stroke=grain(p*vec2(2.,14.));
   float mottle=grain(p*vec2(1.8,2.9));
@@ -177,28 +156,10 @@ void main(){
   float lap=fract(contour);
   float seam=(1.-smoothstep(.02,.19,lap))*scaleDetail;
   float vane=smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*scaleDetail;
-  float rise=shingle(lap);
-  // The rump is slim: the same rows around it would be slivers. Pair them up, and blend into that.
-  float slim=unify>.5?smoothstep(-.2,-.32,x):0.;
-  if(slim>0.){
-    vec2 wide=vec2(tile.x-.5*mod(floor(tile.y),2.),p.y*.88);
-    wide.x+=.5*mod(floor(wide.y),2.);
-    float broad=wide.x-.26*pow(2.*abs(fract(wide.y)-.5),2.)+.11*stroke+.15*mottle;
-    float over=fract(broad), keep=1.-smoothstep(.26,.95,fwidth(broad));
-    seam=mix(seam,(1.-smoothstep(.02,.19,over))*keep,slim);
-    vane=mix(vane,smoothstep(.2,.55,over)*(1.-smoothstep(.6,1.,over))*keep,slim);
-    rise=mix(rise,shingle(over),slim);
-  }
   float down=grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)));
-  float grainy=unify>.5?GRAIN:1.;
-  c*=1.+grainy*(fleck*.56+.35*strand+.39*down)+.135*fringe-.07*tips
-    -(unify>.5?SEAM:mix(.32,.18,cream))*seam+.08*vane;
+  c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-mix(.32,.18,cream)*seam+.08*vane;
   float shoulder=exp(-16.*(x-.063)*(x-.063))*smoothstep(.06,.15,abs(vP.z));
   c*=1.-.37*shoulder*(1.-cream)*(1.-.7*mantle);
-  // The contour feathers stand proud of each other; the down of the belly lies softer, and the
-  // small feathers of the head lie close.
-  float proud=unify>.5?PROUD*size*mix(1.,.75,cream):.0034*mix(1.,.55,cream)*(1.-.65*smoothstep(.2,.38,x));
-  n=emboss(n,(proud*rise+.0009*down)*scaleDetail);
   gl_FragColor=vec4(lit(c,n,(1.-cream)*(1.-rust)*(.45+.55*mantle)),1.);
   #include <colorspace_fragment>
 }
@@ -219,8 +180,6 @@ void main(){
   float edgeFade=smoothstep(.57,1.,a);
   float variation=1.+.23*seed+.29*brush+.31*barbs;
   float iridescence=0.;
-  // Barbs give each vane a faint grain; the shaft stands a little proud of it.
-  float height=.0007*brush+.0011*shaft;
   // The pale wing lining is the same warm down as the belly, with the same brush marks.
   vec2 p=vec2(vP.x*19.,vP.z*30.);
   float mottle=grain(p*vec2(1.8,2.9));
@@ -231,37 +190,8 @@ void main(){
   float seam=(1.-smoothstep(.02,.19,fract(overlap)))*(1.-smoothstep(.26,.95,fwidth(overlap)));
   // The lining faces away from the key light. Lift it to the tone the belly gets from the same sky.
   vec3 lining=mix(belly,vec3(.89,.62,.37),.2+.12*mottle)*vec3(1.17,1.14,1.07)
-    *(1.+(unify>.5?GRAIN:1.)*(fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x))))
-      -(unify>.5?SEAM:.18)*seam);
+    *(1.+fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)))-.18*seam);
   float pale=0.;
-  // An upper covert is one sheet of geometry, far larger than the feathers of the back beside it.
-  // Paint it as tiers of feathers that grow from the leading edge to its tip: four abreast, then
-  // two, then one. Tiers are counted in distance from the root, so their sizes agree from sheet to sheet.
-  float tiers=unify>.5&&layer>.5&&layer<3.5?1.:0.;
-  float across=.5, tierLap=0., tierSeed=0., abreast=1., tierSize=.04;
-  if(tiers>0.){
-    float rank=layer-1., q=id/(12.+2.*rank);
-    float d=t*(.283-.058*rank)*(1.-.72*q*q);
-    // Feather length starts at .04 and grows by .45 for each unit of distance: an even count in the log.
-    // Offset from one sheet to the next, or the tiers would rule straight lines down the wing.
-    float s=log(1.+11.25*d)/.45+.3*seed+.3*mottle;
-    float k=floor(s), cu=0., bulge=0.;
-    for(int pass=0;pass<2;pass++){
-      abreast=k<.5?4.:k<1.5?2.:1.;
-      cu=(u*.5+.5)*abreast+(abreast>1.5?.5*mod(k,2.):0.);
-      across=fract(cu);
-      // Each tip is rounded: it reaches furthest at its middle, over the tier behind.
-      bulge=.26*(1.-pow(2.*abs(across-.5),2.));
-      if(s-bulge>=k) break;
-      k-=1.;
-    }
-    tierLap=clamp(s-bulge-k,0.,1.);
-    tierSeed=hash(vec2(k*7.+floor(cu),id+layer*31.))-.5;
-    tierSize=.04*exp(.45*max(k,0.));
-    tiers=1.-smoothstep(.26,.95,fwidth(s));
-    // Only the last, single feather keeps the sheet's own shaft.
-    shaft*=step(abreast,1.5);
-  }
   // The underside takes its folded colours only while the wing lies against the body, not all the way through the unfurl.
   float shut=smoothstep(.7,1.,closed);
   vec3 c;
@@ -280,8 +210,7 @@ void main(){
     float contour=tile.x-.26*pow(2.*abs(fract(tile.y)-.5),2.);
     float lap=fract(contour), fine=(1.-smoothstep(.26,.95,fwidth(contour)))*mix(.35,1.,max(shoulder,closed));
     variation=1.+.33*grain(vP.xz*vec2(140.,48.))
-      -(unify>.5?SEAM:.28)*(1.-smoothstep(.02,.19,lap))*fine+.08*smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*fine;
-    height=(unify>.5?PROUD*.029:.003)*shingle(lap)*fine;
+      -.28*(1.-smoothstep(.02,.19,lap))*fine+.08*smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*fine;
   } else if(layer>3.5) {
     // One oval window on each inner web, so the fanned tail shows a row of separate spots.
     // Seen from either side, it lies on the web the neighbouring feather leaves uncovered.
@@ -313,7 +242,7 @@ void main(){
     iridescence=layer>0.?1.:.07;
   }
   if(layer<4.5){
-    c*=1.-edgeFade*mix(unify>.5?SEAM:.31,.14,pale);
+    c*=1.-edgeFade*mix(.31,.14,pale);
     c+=shaft*(1.-t*.51)*(.037+.13*c)*(1.-pale);
     c+=smoothstep(.935+.05*brush,1.,t)*.023;
     if(abs(layer)>.5 && abs(layer)<3.5) {
@@ -323,21 +252,10 @@ void main(){
       c=mix(c,contour,shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-(layer<0.?shut:closed)));
     }
   }
-  if(tiers>0.){
-    float seamT=1.-smoothstep(.02,.19,tierLap);
-    float besideT=abreast>1.5?smoothstep(.4,.5,abs(across-.5)):0.;
-    float quillT=abreast>1.5?1.-smoothstep(.0,.07,abs(across-.5)):0.;
-    c*=1.+tiers*(-SEAM*seamT-.06*besideT+.12*(tierLap-.5)+.12*tierSeed);
-    c+=tiers*quillT*(1.-tierLap*.5)*(.02+.07*c);
-    height=mix(height,min(.006,PROUD*tierSize)*shingle(tierLap),tiers);
-  }
   if (closed > 0. && abs(layer)<3.5) {
     float fringe=pow(max(0.,1.-a),3.)*.08;
     c+=closed*(1.-pale)*(fringe+.095*brush+.17*pow(t,8.))*gloss;
   }
-  // The lining is laid in the same small shingles as the belly.
-  height=mix(height,(unify>.5?PROUD*.039*.75:.0019)*shingle(fract(overlap))*(1.-smoothstep(.26,.95,fwidth(overlap))),pale);
-  n=emboss(n,height);
   gl_FragColor=vec4(lit(c*mix(variation,1.+.1*seed,pale),n,iridescence),1.);
   #include <colorspace_fragment>
 }
@@ -354,6 +272,7 @@ export function plumage(lightDirection: { value: Vector3 }) {
   };
   const tailBend = new Vector2();
   const gaze = new Matrix3();
+  const rump = new Matrix3();
   const closed = { value: 0 };
   const splay = { value: 0 };
   const raise = { value: 0 };
@@ -364,16 +283,17 @@ export function plumage(lightDirection: { value: Vector3 }) {
     ...colors,
     closed,
     gaze: { value: gaze },
+    rump: { value: rump },
     lightDirection,
     wedgeReach: { value: 0 },
     wedgeRoot: { value: 0 },
-    relief: { value: 1 },
     fluff: { value: 1 },
-    unify: { value: 1 },
   };
   return {
     tailBend,
     gaze,
+    /** The tail's rotation, which the body's rump follows. */
+    rump,
     closed,
     splay,
     /** How far the wings are lifted above level, in radians. The flank's pale patch follows it. */
@@ -400,20 +320,12 @@ export function plumage(lightDirection: { value: Vector3 }) {
     }),
     update(
       css: (name: string) => string,
-      wing: {
-        wedgeReach: number;
-        wedgeRoot: number;
-        relief: number;
-        fluff: number;
-        unify: boolean;
-      },
+      wing: { wedgeReach: number; wedgeRoot: number; fluff: number },
     ) {
       for (const [key, color] of Object.entries(colors)) color.value.set(css('--swallow-' + key));
       uniforms.wedgeReach.value = wing.wedgeReach;
       uniforms.wedgeRoot.value = wing.wedgeRoot;
-      uniforms.relief.value = wing.relief;
       uniforms.fluff.value = wing.fluff;
-      uniforms.unify.value = wing.unify ? 1 : 0;
     },
   };
 }
