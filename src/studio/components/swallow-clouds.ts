@@ -158,35 +158,47 @@ uniform vec3 travel;
 uniform float titled;
 varying vec2 vUV;
 varying vec4 vLook;
-varying float vHeight, vEdge;
+varying float vHeight, vEdge, vTurn;
 void main(){
   float depth=form.z, span=depth*${FIELD.toFixed(1)};
   vec3 p=vec3(mod(anchor.xz-travel.xz+.5*span,span)-.5*span,anchor.y-travel.y).xzy;
-  vec4 mv=viewMatrix*vec4(p,1.);
-  // The whole cloud faces the lens, lumps and all, so it reads the same from every side.
+  // Each lump has its own place in the cloud and turns to the lens by itself, so a cloud shows
+  // its sides and its far lumps slide behind its near ones as the camera passes.
+  vec4 mv=viewMatrix*vec4(p+puff.xyz,1.);
   vec2 q=position.xy*vec2(form.x,1.);
   float c=cos(form.y), s=sin(form.y);
-  mv.xy+=puff.xy+mat2(c,s,-s,c)*q*puff.w;
+  // A lump the lens is about to enter thins away; the mist in makeClouds takes over from it.
+  vEdge=smoothstep(.8,2.4,-mv.z/puff.w);
+  mv.xy+=mat2(c,s,-s,c)*q*puff.w;
+  vTurn=form.y;
   gl_Position=projectionMatrix*mv;
   vUV=uv;
   vLook=look;
   vHeight=titled*gl_Position.y/gl_Position.w;
-  vEdge=1.-smoothstep(1.12,1.45,length(p.xz)/depth);
+  vEdge*=1.-smoothstep(1.12,1.45,length(p.xz)/depth);
 }
 `;
 const fragmentShader = /* glsl */ `
 uniform sampler2D atlas;
 uniform float dusk, fade;
+uniform vec3 lightDirection;
 varying vec2 vUV;
 varying vec4 vLook;
-varying float vHeight, vEdge;
+varying float vHeight, vEdge, vTurn;
 void main(){
   vec2 tile=vec2(mod(vLook.x,2.),floor(vLook.x*.5));
   vec4 s=texture2D(atlas,(tile+vUV)*.5);
   // Thin toward the title, where the page's haze keeps the type legible, and into the distance.
   float a=fade*s.a*vLook.y*(1.-.9*smoothstep(.15,.95,vHeight))*vEdge;
   if(a<.003) discard;
-  float lit=clamp(s.r+vLook.w,0.,1.);
+  // Round the lump: a sphere's normal across the sprite, under the sun as the lens sees it. Lumps
+  // take the full effect, the flat veils and streaks a little. Against the light the rims glow.
+  vec2 d=vUV*2.-1.;
+  float ct=cos(vTurn), st=sin(vTurn);
+  vec3 n=vec3(mat2(ct,st,-st,ct)*d,sqrt(max(0.,1.-dot(d,d))));
+  float full=vLook.x<1.5?1.:.25;
+  float lit=clamp(s.r+vLook.w+full*(.3*(dot(n,lightDirection)-.3)
+    +.55*pow(1.-n.z,3.)*max(0.,-lightDirection.z)),0.,1.);
   vec3 c=mix(vec3(.45,.56,.82),vec3(1.,.985,.96),lit);
   c=mix(c,vec3(.5,.67,.92),vLook.z);
   c*=mix(vec3(1.),vec3(.2,.25,.4),dusk);
@@ -205,7 +217,15 @@ function seeded(seed: number) {
   };
 }
 
-export function makeClouds(renderer: WebGLRenderer) {
+/**
+ * `lightDirection` is the sun as the camera sees it, kept up to date by the caller; `sun` is the same
+ * sun in the world, which never moves.
+ */
+export function makeClouds(
+  renderer: WebGLRenderer,
+  lightDirection: { value: Vector3 },
+  sun: Vector3,
+) {
   const atlas = new WebGLRenderTarget(1024, 1024, {
     depthBuffer: false,
     generateMipmaps: true,
@@ -231,8 +251,16 @@ export function makeClouds(renderer: WebGLRenderer) {
     look: number[] = [],
     form: number[] = [];
   // One entry per cloud: where it is, the side of its layer's field, and its run of sprites.
-  const heaps: { x: number; y: number; z: number; span: number; first: number; sprites: number }[] =
-    [];
+  const heaps: {
+    x: number;
+    y: number;
+    z: number;
+    span: number;
+    first: number;
+    sprites: number;
+    reach: [number, number, number] | undefined;
+    thick: number;
+  }[] = [];
   for (const layer of LAYERS) {
     const { depth, kind } = layer;
     // The thin veils that pass close by keep clear of the bird's own track.
@@ -244,27 +272,28 @@ export function makeClouds(renderer: WebGLRenderer) {
       const width = between(layer.width) * depth;
       const tall = width * layer.rise * (0.6 + 0.8 * random());
       const tilt = -0.32 + 0.16 * (random() - 0.5);
+      const bearing = random() * Math.PI * 2; // which way a streak of cirrus runs
+      // How much of the sun a lump sees from its place in the cloud: the sunward, upper side is bright.
+      const sunlit = (px: number, py: number, pz: number) =>
+        0.32 *
+        ((px / (width / 2)) * sun.x +
+          (py / (tall || 1) - 0.4) * sun.y +
+          (pz / (width * 0.3)) * sun.z);
       const parts: number[][] = [];
       // A soft bright core fills the heap, so sky never shows between its lumps.
-      if (kind === 'heap') parts.push([0, tall * 0.2, width * 0.34, 2, 0.16, 1.5, 0]);
+      if (kind === 'heap') parts.push([0, tall * 0.2, 0, width * 0.34, 2, 0.16, 1.5, 0]);
       for (let n = Math.round(between(layer.puffs)); n > 0; n--) {
         if (kind === 'heap') {
           const px = (random() - 0.5) * width * 0.86;
           const py = random() ** 1.5 * tall * (1 - ((2 * px) / width) ** 2) ** 0.7;
           const size = width * (0.2 + 0.14 * random()) * (1 - (0.4 * py) / (tall || 1));
-          parts.push([
-            px,
-            py,
-            size,
-            Math.floor(random() * 2),
-            (py / (tall || 1) - 0.45) * 0.5,
-            1,
-            0,
-          ]);
+          const pz = (random() - 0.5) * width * 0.6 * Math.sqrt(1 - ((2 * px) / width) ** 2);
+          parts.push([px, py, pz, size, Math.floor(random() * 2), sunlit(px, py, pz), 1, 0]);
         } else if (kind === 'veil') {
           parts.push([
             (random() - 0.5) * width * 0.6,
             (random() - 0.5) * width * 0.1,
+            (random() - 0.5) * width * 0.5,
             width * 0.5,
             2,
             0.1,
@@ -274,8 +303,9 @@ export function makeClouds(renderer: WebGLRenderer) {
         } else {
           const along = (random() - 0.5) * width;
           parts.push([
-            along * Math.cos(tilt),
+            along * Math.cos(tilt) * Math.cos(bearing),
             along * Math.sin(tilt) + (random() - 0.5) * width * 0.1,
+            along * Math.cos(tilt) * Math.sin(bearing),
             width * 0.2,
             3,
             0.5,
@@ -286,8 +316,19 @@ export function makeClouds(renderer: WebGLRenderer) {
       }
       // Base first, so the lit tops overlap the shaded lumps below them.
       parts.sort((a, b) => (a[1] as number) - (b[1] as number));
-      heaps.push({ x, y, z, span: depth * FIELD, first: anchor.length / 3, sprites: parts.length });
-      for (const [px, py, size, tile, bias, stretch, turn] of parts as [
+      heaps.push({
+        x,
+        y,
+        z,
+        span: depth * FIELD,
+        first: anchor.length / 3,
+        sprites: parts.length,
+        // Heaps are thick enough to fly into: their half-extents, and how dense the mist inside is.
+        reach: kind === 'heap' ? [width * 0.5, tall * 0.75, width * 0.36] : undefined,
+        thick: layer.alpha,
+      });
+      for (const [px, py, pz, size, tile, bias, stretch, turn] of parts as [
+        number,
         number,
         number,
         number,
@@ -297,7 +338,7 @@ export function makeClouds(renderer: WebGLRenderer) {
         number,
       ][]) {
         anchor.push(x, y, z);
-        puff.push(px, py, 0, size);
+        puff.push(px, py, pz, size);
         look.push(tile, layer.alpha, layer.haze, bias);
         form.push(stretch, turn, depth);
       }
@@ -330,33 +371,72 @@ export function makeClouds(renderer: WebGLRenderer) {
     const parts = heaps.map(({ first, sprites }) =>
       from.subarray(first * size, (first + sprites) * size),
     );
-    return { to: drawn.array as Float32Array, drawn, parts };
+    return { to: drawn.array as Float32Array, drawn, parts, size };
   });
+  const puffs = columns[1] as (typeof columns)[number];
+  const close = new Uint8Array(heaps.length); // 1 for a heap near enough to sort lump by lump
+  const ranks = heaps.map(({ sprites }) => Uint8Array.from({ length: sprites }, (_, j) => j));
   const order = Uint16Array.from(heaps, (_, i) => i);
   const laid = new Uint16Array(heaps.length).fill(65535); // the order the buffers hold
   const far = new Float32Array(heaps.length); // each cloud's distance down the lens
   const gaze = new Vector3(),
-    eye = new Vector3();
+    eye = new Vector3(),
+    dim = new Vector3(0.48, 0.54, 0.67); // the mist at dusk
   function arrange(camera: Camera) {
     camera.getWorldDirection(gaze);
     eye.setFromMatrixPosition(camera.matrixWorld);
     const at = uniforms.travel.value;
-    for (const [i, { x, y, z, span }] of heaps.entries()) {
+    let mist = 0,
+      anyClose = false;
+    for (const [i, { x, y, z, span, reach, thick }] of heaps.entries()) {
       // Where the vertex shader will put it: wrapped into the field around the bird.
-      const px = ((((x - at.x + span / 2) % span) + span) % span) - span / 2;
-      const pz = ((((z - at.z + span / 2) % span) + span) % span) - span / 2;
-      far[i] = (px - eye.x) * gaze.x + (y - at.y - eye.y) * gaze.y + (pz - eye.z) * gaze.z;
+      const px = ((((x - at.x + span / 2) % span) + span) % span) - span / 2 - eye.x;
+      const py = y - at.y - eye.y;
+      const pz = ((((z - at.z + span / 2) % span) + span) % span) - span / 2 - eye.z;
+      far[i] = px * gaze.x + py * gaze.y + pz * gaze.z;
+      close[i] = 0;
+      if (!reach) continue;
+      // A heap near the lens is seen lump by lump: its own lumps go back to front as well.
+      if (Math.hypot(px, py, pz) < 5 * reach[0]) {
+        close[i] = 1;
+        anyClose = true;
+        const lumps = puffs.parts[i] as Float32Array;
+        const rank = ranks[i] as Uint8Array;
+        for (let j = 0; j < rank.length; j++) {
+          const depth = (n: number) =>
+            (lumps[n * 4] as number) * gaze.x +
+            (lumps[n * 4 + 1] as number) * gaze.y +
+            (lumps[n * 4 + 2] as number) * gaze.z;
+          // Insertion sort, farthest first; the ranks barely change from one frame to the next.
+          const lump = rank[j] as number;
+          let k = j;
+          for (; k > 0 && depth(rank[k - 1] as number) < depth(lump); k--)
+            rank[k] = rank[k - 1] as number;
+          rank[k] = lump;
+        }
+      }
+      // How deep the lens is inside this heap: 1 at its heart, 0 at its skin.
+      const inside =
+        1 - Math.hypot(px / reach[0], (py + 0.45 * reach[1]) / reach[1], pz / reach[2]);
+      if (inside > 0) mist = Math.max(mist, thick * Math.min(1, inside * 2.2));
     }
+    fog.mist.value = mist;
     order.sort((a, b) => (far[b] as number) - (far[a] as number));
     // From one frame to the next the order seldom changes; the buffers are refilled only when it has.
-    if (order.every((cloud, k) => cloud === laid[k])) return;
-    laid.set(order);
-    for (const { to, drawn, parts } of columns) {
+    if (!anyClose && order.every((cloud, k) => cloud === laid[k])) return;
+    if (anyClose) laid.fill(65535);
+    else laid.set(order);
+    for (const { to, drawn, parts, size } of columns) {
       let k = 0;
       for (const i of order) {
         const part = parts[i] as Float32Array;
-        to.set(part, k);
-        k += part.length;
+        if (close[i])
+          for (const lump of ranks[i] as Uint8Array)
+            for (let c = 0; c < size; c++) to[k++] = part[lump * size + c] as number;
+        else {
+          to.set(part, k);
+          k += part.length;
+        }
       }
       drawn.needsUpdate = true;
     }
@@ -367,6 +447,7 @@ export function makeClouds(renderer: WebGLRenderer) {
     titled: { value: 1 },
     dusk: { value: 0 },
     fade: { value: 0 },
+    lightDirection,
   };
   const sky = new Mesh(
     geometry,
@@ -384,13 +465,17 @@ export function makeClouds(renderer: WebGLRenderer) {
   // Clouds are soft, and their overlapping sprites are most of what the GPU fills each frame. They are
   // drawn at half size into their own buffer, which is then laid under the bird in one pass.
   const veil = new WebGLRenderTarget(1, 1, { depthBuffer: false });
+  // The mist the lens is in, 0 to 1, and its colour (display-referred, like the cloud buffer).
+  const fog = { mist: { value: 0 }, tint: { value: new Vector3(0.98, 0.975, 0.965) } };
   const backdrop = new Mesh(
     new PlaneGeometry(2, 2),
     new ShaderMaterial({
-      uniforms: { map: { value: veil.texture } },
+      uniforms: { map: { value: veil.texture }, ...fog },
       vertexShader: 'varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,1.,1.);}',
+      // Inside a heap the sky is lost in mist.
       fragmentShader:
-        'uniform sampler2D map;varying vec2 vUV;void main(){gl_FragColor=texture2D(map,vUV);}',
+        'uniform sampler2D map;uniform float mist;uniform vec3 tint;varying vec2 vUV;' +
+        'void main(){gl_FragColor=mix(texture2D(map,vUV),vec4(tint,1.),mist*.92);}',
       blending: NoBlending,
       depthTest: false,
       depthWrite: false,
@@ -398,6 +483,27 @@ export function makeClouds(renderer: WebGLRenderer) {
   );
   backdrop.frustumCulled = false;
   backdrop.renderOrder = -1;
+  // And the bird, a few lengths ahead of the lens, is veiled by it.
+  const haze = new Mesh(
+    backdrop.geometry,
+    new ShaderMaterial({
+      uniforms: fog,
+      vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader:
+        'uniform float mist;uniform vec3 tint;void main(){gl_FragColor=vec4(tint,mist*.38);}',
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  haze.frustumCulled = false;
+  haze.renderOrder = 9;
+  backdrop.add(haze);
+  let wide = 1,
+    high = 1,
+    share = 0.5;
+  const fit = () =>
+    veil.setSize(Math.max(1, Math.round(wide * share)), Math.max(1, Math.round(high * share)));
   return {
     /** Add this to the scene; hide it to leave the clouds out. */
     backdrop,
@@ -405,13 +511,21 @@ export function makeClouds(renderer: WebGLRenderer) {
     render(camera: Camera) {
       if (!backdrop.visible) return;
       arrange(camera);
+      fog.tint.value.set(0.98, 0.975, 0.965).lerp(dim, uniforms.dusk.value);
       renderer.setRenderTarget(veil);
       renderer.render(sky, camera);
       renderer.setRenderTarget(null);
     },
     /** The size of the canvas's drawing buffer, in pixels. */
     resize(width: number, height: number) {
-      veil.setSize(Math.max(1, width >> 1), Math.max(1, height >> 1));
+      wide = width;
+      high = height;
+      fit();
+    },
+    /** Half size does for the distant sky of the tracking shot; flown through, the clouds need more. */
+    close(on: boolean) {
+      share = on ? 0.75 : 0.5;
+      fit();
     },
     dusk: uniforms.dusk,
     /** 0 to 1. The still poster has no clouds, so they fade in over it once the canvas is live. */

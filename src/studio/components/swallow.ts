@@ -202,6 +202,7 @@ export function mount(el: HTMLElement) {
     pressed = false;
     keys.clear();
     flying = true;
+    clouds.close(true);
     if (paused) toggle?.click();
     hero?.toggleAttribute('data-flying', true);
     if (flightUi) flightUi.hidden = false;
@@ -213,6 +214,7 @@ export function mount(el: HTMLElement) {
   function handBack() {
     if (!flying || !game) return;
     flying = false;
+    clouds.close(false);
     // Unwind whole turns, so the bird eases back the short way to its heading.
     const turns = Math.round(game.flight.yaw / (2 * Math.PI)) * 2 * Math.PI;
     game.flight.yaw -= turns;
@@ -236,7 +238,7 @@ export function mount(el: HTMLElement) {
   const focus = new Vector3();
   let elapsed = 0;
   let airborne = false;
-  const clouds = makeClouds(renderer);
+  const clouds = makeClouds(renderer, lightDirection, worldLight);
   scene.add(clouds.backdrop);
 
   function compose(t: number, dt: number) {
