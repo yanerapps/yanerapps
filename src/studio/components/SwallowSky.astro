@@ -56,6 +56,13 @@
   .cloudscape { z-index: -1; overflow: clip; }
   .cloudscape::after { content: ''; background: var(--haze); }
   .clouds { background: var(--sky); }
+  /* Flown by hand (swallow.ts sets data-flying on the hero): the sky is the whole first screen, without
+     the haze that keeps the title legible or the page's own streaks of wind. */
+  :global(.hero[data-flying]) :is(.flight-track, .atmosphere) { display: block; position: absolute; inset: 0; height: auto; }
+  :global(.hero[data-flying]) .sky { position: absolute; inset: 0; margin: 0; min-height: 0; mask-image: none; }
+  :global(.hero[data-flying]) .cloudscape::after,
+  :global(.hero[data-flying]) .wind { opacity: 0; }
+  .cloudscape::after { transition: opacity .6s; }
   /* The sky stays behind the first incoming project. Scroll distance stays native. */
   @media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {

@@ -61,10 +61,16 @@ const jsonLd = {
               </a>
             ))}
           </nav>
+          <button class="takeover" type="button" data-takeover hidden>Take the wing</button>
           <button class="flight" type="button" data-flight aria-label="Pause flight" hidden>
             <span class="pause"><UiIcon name="pause" size={18} /></span>
             <span class="play"><UiIcon name="play" size={18} /></span>
           </button>
+        </div>
+        <div class="flight-ui" data-flight-ui hidden>
+          <p class="glide"><b data-glide>0</b> m on the wind <span>best <b data-best>0</b> m</span></p>
+          <p>Point to steer. Hold to flap. Find the wind and ride it.</p>
+          <button class="takeover" type="button" data-handback>Hand back <kbd>Esc</kbd></button>
         </div>
       </div>
     </section>
@@ -272,6 +278,41 @@ const jsonLd = {
     .skyline .flight { margin-left: 0; }
   }
   .flight { margin-left: auto; background: light-dark(#ffffff91, #191e26a1); }
+  /* Taking over the swallow (swallow.ts). The page's own furniture steps aside while the visitor flies. */
+  .takeover {
+    width: auto;
+    padding-inline: 16px;
+    border-radius: 22px;
+    font: inherit;
+    font-weight: 550;
+    color: inherit;
+    background: light-dark(#ffffff91, #191e26a1);
+  }
+  .takeover kbd { font: inherit; opacity: .55; }
+  .takeover:has(kbd) { display: inline-flex; align-items: center; gap: 8px; }
+  .skyline .takeover { margin-left: auto; }
+  .skyline .takeover:not([hidden]) + .flight { margin-left: 0; }
+  .hero[data-flying] { touch-action: none; cursor: crosshair; user-select: none; min-height: 100svh; }
+  .hero[data-flying] :is(.name, .masthead > header, .intro, .skyline) {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s, visibility 0s .5s;
+  }
+  .hero :is(.name, .masthead > header, .intro, .skyline) { transition: opacity .5s; }
+  .flight-ui {
+    position: absolute;
+    inset: clamp(20px, 5svh, 48px) 0 auto;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    text-align: center;
+    text-shadow: 0 1px 12px light-dark(#fff, #0b1220);
+  }
+  .flight-ui[hidden] { display: none; }
+  .flight-ui p { margin: 0; font-weight: 500; }
+  .flight-ui .glide { font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.03em; font-weight: 550; }
+  .flight-ui .glide span { opacity: .6; margin-left: 10px; font-size: .6em; letter-spacing: 0; }
+  .flight-ui button { margin-top: 8px; cursor: pointer; }
   .dock {
     position: absolute;
     bottom: 0;

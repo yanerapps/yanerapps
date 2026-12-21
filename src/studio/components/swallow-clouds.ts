@@ -7,9 +7,9 @@ import {
   NoBlending,
   PlaneGeometry,
   ShaderMaterial,
-  Vector2,
   WebGLRenderTarget,
   type WebGLRenderer,
+  Vector3,
 } from 'three';
 
 // Clouds are objects in the bird's world, at real depths, shot by the same camera. Parallax, the
@@ -153,13 +153,14 @@ attribute vec3 anchor;
 attribute vec4 puff;
 attribute vec4 look;
 attribute vec3 form;
-uniform vec2 travel;
+uniform vec3 travel;
+uniform float titled;
 varying vec2 vUV;
 varying vec4 vLook;
 varying float vHeight, vEdge;
 void main(){
   float depth=form.z, span=depth*${FIELD.toFixed(1)};
-  vec3 p=vec3(mod(anchor.x-travel.x+.5*span,span)-.5*span,anchor.y-travel.y,anchor.z);
+  vec3 p=vec3(mod(anchor.xz-travel.xz+.5*span,span)-.5*span,anchor.y-travel.y).xzy;
   vec4 mv=viewMatrix*vec4(p,1.);
   // The whole cloud faces the lens, lumps and all, so it reads the same from every side.
   vec2 q=position.xy*vec2(form.x,1.);
@@ -168,7 +169,7 @@ void main(){
   gl_Position=projectionMatrix*mv;
   vUV=uv;
   vLook=look;
-  vHeight=gl_Position.y/gl_Position.w;
+  vHeight=titled*gl_Position.y/gl_Position.w;
   vEdge=1.-smoothstep(1.12,1.45,length(p.xz)/depth);
 }
 `;
@@ -312,7 +313,8 @@ export function makeClouds(renderer: WebGLRenderer) {
   geometry.setAttribute('form', new InstancedBufferAttribute(new Float32Array(form), 3));
   const uniforms = {
     atlas: { value: atlas.texture },
-    travel: { value: new Vector2() },
+    travel: { value: new Vector3() },
+    titled: { value: 1 },
     dusk: { value: 0 },
     fade: { value: 0 },
   };
@@ -327,6 +329,8 @@ export function makeClouds(renderer: WebGLRenderer) {
     }),
   );
   sky.frustumCulled = false;
+  const line = new Vector3(),
+    strayed = new Vector3();
   // Clouds are soft, and their overlapping sprites are most of what the GPU fills each frame. They are
   // drawn at half size into their own buffer, which is then laid under the bird in one pass.
   const veil = new WebGLRenderTarget(1, 1, { depthBuffer: false });
@@ -362,16 +366,21 @@ export function makeClouds(renderer: WebGLRenderer) {
     /** 0 to 1. The still poster has no clouds, so they fade in over it once the canvas is live. */
     fade: uniforms.fade,
     /** Where the bird has got to: `advance` along its heading, `seconds` since it left the eave. */
-    travel(advance: number, seconds: number) {
+    travel(advance: number, seconds: number, at?: Vector3) {
       // `advance` holds the push-off speed for ever. Past the eave the bird works up to cruising
       // speed: add the distance that extra speed covers (the integral of its smoothstep ramp).
       const w = Math.min(Math.max((seconds - RAMP[0]) / (RAMP[1] - RAMP[0]), 0), 1);
       const gained = (RAMP[1] - RAMP[0]) * (w ** 3 - w ** 4 / 2) + Math.max(0, seconds - RAMP[1]);
       // The climb levels off; only the first second and a half has the eave to compare against.
-      uniforms.travel.value.set(
-        advance + (CRUISE - 4.29) * gained,
-        5.2 * (1 - Math.exp(-seconds / 2.7)),
-      );
+      line.set(advance + (CRUISE - 4.29) * gained, 5.2 * (1 - Math.exp(-seconds / 2.7)), 0);
+      // Flown by hand the bird is wherever `at` says. What it strayed from the tracking shot's line is
+      // kept afterwards, so the sky never jumps when the shot takes over again.
+      if (at) strayed.subVectors(at, line);
+      uniforms.travel.value.addVectors(line, strayed);
     },
+    /** Where the bird is in the cloud field. Read only. */
+    place: uniforms.travel.value,
+    /** 1 thins the clouds toward the title at the top of the frame; 0 leaves the whole sky. */
+    titled: uniforms.titled,
   };
 }

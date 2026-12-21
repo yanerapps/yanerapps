@@ -110,7 +110,7 @@ export function mount(el: HTMLElement) {
     lastY = 0,
     heading = 2; // the bird's travel across the screen, +1 left to right; 2 forces the first write
   hero?.addEventListener('pointerdown', (e) => {
-    if (!turnable || !e.isPrimary || e.button > 0) return;
+    if (!turnable || flying || !e.isPrimary || e.button > 0) return;
     if ((e.target as Element).closest('a, button, input, select, textarea')) return;
     held = e.pointerId;
     lastX = e.clientX;
@@ -135,10 +135,100 @@ export function mount(el: HTMLElement) {
   };
   hero?.addEventListener('pointerup', release);
   hero?.addEventListener('pointercancel', release);
+
+  // Taking over: the visitor flies the swallow. swallow-game.ts holds the flight itself and loads on
+  // the first take-over; here are the controls, the chase camera and the hand-over each way.
+  //   steer   move the pointer (or a finger) off the middle of the screen, or the arrow keys
+  //   flap    hold the mouse button or Space; a finger held high, or a second finger
+  //   leave   Escape, or the Hand back button
+  const takeover = hero?.querySelector<HTMLButtonElement>('[data-takeover]');
+  const flightUi = hero?.querySelector<HTMLElement>('[data-flight-ui]');
+  const glideOut = flightUi?.querySelector<HTMLElement>('[data-glide]');
+  const bestOut = flightUi?.querySelector<HTMLElement>('[data-best]');
+  let game: ReturnType<typeof import('./swallow-game.ts').makeGame> | undefined;
+  let flying = false,
+    hand = 0, // 0 the tracking shot has the bird, 1 the visitor does; eased between
+    lens = -1, // the `hand` the projection was last set for
+    baseZoom = 1,
+    stickX = 0, // pointer: -1 left to 1 right, and -1 down to 1 up
+    stickY = 0,
+    pressed = false,
+    fingers = 0,
+    chaseYaw = 0,
+    chasePitch = 0,
+    shownGlide = -1,
+    shownBest = -1;
+  const keys = new Set<string>();
+  const chase = new Vector3(),
+    ahead = new Vector3();
+  const stick = (e: PointerEvent) => {
+    const dead = (v: number) =>
+      MathUtils.clamp(Math.sign(v) * Math.max(0, Math.abs(v) - 0.06) * 1.7, -1, 1);
+    stickX = dead((e.clientX / innerWidth) * 2 - 1);
+    stickY = dead(1 - (e.clientY / innerHeight) * 2);
+  };
+  window.addEventListener('pointermove', (e) => flying && stick(e), { passive: true });
+  hero?.addEventListener('pointerdown', (e) => {
+    if (!flying || (e.target as Element).closest('a, button')) return;
+    if (e.pointerType === 'mouse') pressed = true;
+    else fingers++;
+    stick(e);
+    e.preventDefault();
+  });
+  const lift = (e: PointerEvent) => {
+    if (!flying) return;
+    if (e.pointerType === 'mouse') pressed = false;
+    else if ((fingers = Math.max(0, fingers - 1)) === 0) stickX = stickY = 0; // a lifted finger flies level
+  };
+  window.addEventListener('pointerup', lift);
+  window.addEventListener('pointercancel', lift);
+  const FLIGHT_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '];
+  window.addEventListener('keydown', (e) => {
+    if (!flying) return;
+    if (e.key === 'Escape') handBack();
+    else if (FLIGHT_KEYS.includes(e.key)) keys.add(e.key);
+    else return;
+    e.preventDefault();
+  });
+  window.addEventListener('keyup', (e) => keys.delete(e.key));
+  async function takeOver() {
+    if (flying || !turnable) return;
+    if (!game) {
+      game = (await import('./swallow-game.ts')).makeGame();
+      scene.add(game.wind);
+    }
+    game.start(clouds.place);
+    chaseYaw = chasePitch = stickX = stickY = fingers = 0;
+    pressed = false;
+    keys.clear();
+    flying = true;
+    if (paused) toggle?.click();
+    hero?.toggleAttribute('data-flying', true);
+    if (flightUi) flightUi.hidden = false;
+    // The whole first screen is the sky while the visitor flies; the page waits underneath.
+    scrollTo(0, 0);
+    document.documentElement.style.overflow = 'hidden';
+    requestFrame();
+  }
+  function handBack() {
+    if (!flying || !game) return;
+    flying = false;
+    // Unwind whole turns, so the bird eases back the short way to its heading.
+    const turns = Math.round(game.flight.yaw / (2 * Math.PI)) * 2 * Math.PI;
+    game.flight.yaw -= turns;
+    chaseYaw -= turns;
+    hero?.removeAttribute('data-flying');
+    if (flightUi) flightUi.hidden = true;
+    document.documentElement.style.overflow = '';
+    takeover?.focus();
+  }
+  takeover?.addEventListener('click', takeOver);
+  flightUi?.querySelector('[data-handback]')?.addEventListener('click', handBack);
   const { bird, pose, update } = buildSwallow(lightDirection);
   const { roof, contact, dusk } = makeEaves(lightDirection);
   scene.add(roof);
   flight.add(bird);
+  flight.rotation.order = 'YZX'; // heading, then climb, then bank
   const sun = new DirectionalLight(0xfff6e3, 2);
   sun.position.copy(worldLight);
   const skyLight = new HemisphereLight(0xeaf6ff, 0xffe7c6, 1.5);
@@ -157,7 +247,27 @@ export function mount(el: HTMLElement) {
     leanY += (aimY - leanY) * k;
     breeze = Math.max(0, breeze - dt * 0.6);
     const gust = track * (0.32 + 0.21 * Math.sin(t * 1.25) + breeze * 0.6);
-    const cycle = flightBeat(t, WING.beat);
+    if (dt > 0) hand += ((flying ? 1 : 0) - hand) * (1 - Math.exp(-dt * 3.5));
+    if (!flying && hand < 0.002) hand = 0;
+    if (flying && game) {
+      const turn = stickX + (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0);
+      const climb = stickY + (keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0);
+      const flap = pressed || keys.has(' ') || fingers > 1 || (fingers > 0 && stickY > 0.45);
+      game.step(
+        MathUtils.clamp(turn, -1, 1),
+        MathUtils.clamp(climb, -1, 1),
+        flap,
+        WING.beat,
+        dt,
+        hand,
+        dusk.value,
+      );
+      const glide = Math.round(game.glided),
+        best = Math.round(game.best);
+      if (glideOut && glide !== shownGlide) glideOut.textContent = String((shownGlide = glide));
+      if (bestOut && best !== shownBest) bestOut.textContent = String((shownBest = best));
+    } else if (game) game.step(0, 0, false, WING.beat, 0, hand, dusk.value);
+    const cycle = flying && game ? game.wing : flightBeat(t, WING.beat);
     const beat = WING.freeze
       ? 1 + WING.phase
       : WING.always && track === 1
@@ -166,11 +276,18 @@ export function mount(el: HTMLElement) {
     pose(beat, gust, t, cycle.count, cycle.glide, shot);
     if (airborne !== seconds > 0) el.toggleAttribute('data-airborne', (airborne = seconds > 0));
     // The clouds stream past at their own depths. The page's fixed haze keeps the type legible.
-    clouds.travel(advance, seconds);
+    clouds.travel(
+      advance,
+      seconds,
+      flying && game ? chase.set(game.flight.x, game.flight.y, game.flight.z) : undefined,
+    );
+    clouds.titled.value = 1 - hand;
     roof.visible = seconds < 1.6;
-    if (turnable !== (!roof.visible && !reduced))
+    if (turnable !== (!roof.visible && !reduced)) {
       hero?.toggleAttribute('data-turnable', (turnable = !roof.visible && !reduced));
-    if (!turnable) turnAz = turnEl = 0;
+      if (takeover) takeover.hidden = !turnable;
+    }
+    if (!turnable || flying) turnAz = turnEl = 0;
     // Follow the hand closely; when the film is paused there is no time step, so land on it at once.
     const follow = dt > 0 ? 1 - Math.exp(-dt * 14) : 1;
     orbitAz += (turnAz - orbitAz) * follow;
@@ -184,7 +301,13 @@ export function mount(el: HTMLElement) {
     // Settle into a shallow dive after the feet clear the tile. Keep the
     // head to the right and both wings visible throughout the glide.
     const side = shot.clear;
-    flight.rotation.z = MathUtils.degToRad(CAMERA.flightPitch) * side;
+    // Flown by hand, the bird banks, turns and climbs as the flight says; `hand` eases it in and out.
+    const flown = game?.flight;
+    flight.rotation.set(
+      hand * (flown?.roll ?? 0),
+      hand * (flown?.yaw ?? 0),
+      MathUtils.degToRad(CAMERA.flightPitch) * side + hand * (flown?.pitch ?? 0),
+    );
     flight.position.set(
       0.105 * launch + 0.071 * track * Math.sin(seconds * 0.91),
       0.048 * launch + 0.03 * track * Math.sin(0.87 * seconds),
@@ -200,7 +323,7 @@ export function mount(el: HTMLElement) {
     turnEl = MathUtils.clamp(turnEl, -1.2 - tilt, 1.2 - tilt);
     const elev = tilt + drift * (0.026 * leanY + 0.023 * Math.sin(seconds * 0.68)) + orbitEl;
     // The streaks of wind on the page run against the bird: reversed from its far side, gone head-on.
-    const across = Math.round(Math.cos(az) * 20) / 20;
+    const across = Math.round(Math.cos(az) * (1 - hand) * 20) / 20;
     if (wind && across !== heading) {
       heading = across;
       wind.style.setProperty('--across', String(across));
@@ -220,6 +343,40 @@ export function mount(el: HTMLElement) {
       .set(Math.sin(az) * Math.cos(elev), Math.sin(elev), Math.cos(az) * Math.cos(elev))
       .multiplyScalar(distance)
       .add(focus);
+    if (hand > 0 && flown) {
+      // The chase: behind and a little above, swinging round after the bird a moment late.
+      if (dt > 0) {
+        chaseYaw += (flown.yaw - chaseYaw) * (1 - Math.exp(-dt * 4.5));
+        chasePitch += (flown.pitch * 0.55 - chasePitch) * (1 - Math.exp(-dt * 3.5));
+      }
+      ahead.set(
+        Math.cos(chaseYaw) * Math.cos(chasePitch),
+        Math.sin(chasePitch),
+        -Math.sin(chaseYaw) * Math.cos(chasePitch),
+      );
+      camera.position.lerp(
+        chase
+          .copy(ahead)
+          .multiplyScalar(-6)
+          .setY(chase.y + 1.5),
+        hand,
+      );
+      focus.lerp(
+        chase
+          .copy(ahead)
+          .multiplyScalar(3)
+          .setY(chase.y + 0.3),
+        hand,
+      );
+    }
+    if (lens !== hand) {
+      // A long lens for the portrait, a wider one from behind, where it is the sky that moves.
+      lens = hand;
+      camera.fov = lerp(FOV, 46, hand);
+      camera.zoom = lerp(baseZoom, 1, hand);
+      camera.filmOffset = lerp(-1.15, 0, hand);
+      camera.updateProjectionMatrix();
+    }
     camera.lookAt(focus);
     camera.updateMatrixWorld();
     lightDirection.value.copy(worldLight).transformDirection(camera.matrixWorldInverse);
@@ -313,9 +470,8 @@ export function mount(el: HTMLElement) {
     clouds.resize(canvas.width, canvas.height);
     camera.aspect = w / h;
     // Fit the wings across a portrait screen, and by height on a wide screen.
-    camera.zoom = Math.min(0.89, camera.aspect / 1.13);
-    camera.filmOffset = -1.15;
-    camera.updateProjectionMatrix();
+    baseZoom = Math.min(0.89, camera.aspect / 1.13);
+    lens = -1; // compose() sets the projection, for the tracking shot or the chase
     // setSize clears the canvas. Redraw now, before this frame paints, so a resize never shows a blank frame.
     if (visible && !failed && 'live' in el.dataset && !renderer.getContext().isContextLost())
       draw(0);
