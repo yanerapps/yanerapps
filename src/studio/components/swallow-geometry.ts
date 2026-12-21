@@ -288,10 +288,9 @@ function blade(mesh: Surface, b: Blade) {
   const dx = x1 - x0,
     dz = z1 - z0;
   const across = new Vector3(dz, 0, -dx).normalize();
-  // Faces go where the outline needs them. Rows crowd toward the rounded tip; a feather seen only from
-  // below, under the wing, gets by with its shaft and two edges.
-  const rows = streamer ? 22 : flight ? 12 : tail ? 8 : layer > 0 ? 7 : 6;
-  mesh.grid(rows, layer < 0 ? 2 : 4, (row, u) => {
+  // Faces go where the outline needs them. Rows crowd toward the rounded tip.
+  const rows = streamer ? 22 : flight ? 12 : tail ? 8 : 7;
+  mesh.grid(rows, 4, (row, u) => {
     const t = streamer ? row : 1 - (1 - row) ** 1.6;
     const s = u * 2 - 1;
     const shoulder = Math.sin(Math.PI * t);
@@ -315,13 +314,23 @@ function blade(mesh: Surface, b: Blade) {
       y =
         0.014 * shoulder - 0.038 * z * z + 0.012 * t * t + ridge + (streamer ? 0.038 * t ** 3 : 0);
     else if (!flight) {
-      const side = Math.sign(layer);
       const distance = Math.max(0, foreEdge(z) - x);
       const chord = 0.352 * Math.max(0, 1 - ((z + 0.062) / 0.972) ** 2);
       const section = chord > 0 ? MathUtils.clamp(distance / chord, 0, 1) : 1;
       const thickness = ((0.054 - (0.028 * (z + 0.062)) / 0.972) * chord) / 0.352;
-      const height = 2 * thickness * Math.sqrt(section * (1 - section)) + 0.011;
-      y += side * (height + 0.004 * (Math.abs(layer) - 1) + 0.006 * shoulder);
+      // A covert grows out of the leading edge: its root lies under that surface and it lifts clear along
+      // its length, so nothing shows between the two from ahead. Shorter tiers sit higher. Toward the
+      // wrist the leading edge thins to nothing, and the coverts settle onto the flight feathers with it,
+      // their forward web turned down onto them.
+      const full = Math.min(1, thickness / 0.02);
+      const clear =
+        (lerp(0.008, 0.011, full) +
+          lerp(0.0015, 0.004, full) * (layer - 1) +
+          0.006 * shoulder * full) *
+        (1 - (1 - full) * Math.max(0, s) ** 2);
+      y +=
+        2 * thickness * Math.sqrt(section * (1 - section)) +
+        lerp(-0.012 * full, clear, smoothstep(t, 0, 0.4));
     }
     return [x, y, z, s, t, layer, id];
   });
@@ -394,11 +403,10 @@ function foldWing(wing: BufferGeometry) {
         half * u * taper -
         (flight ? 0.056 : 0.029) * Math.sin(v * Math.PI);
       const flank = 0.034 + 0.119 * smoothstep(along, -0.777, 0.019);
-      const tier = flight ? 0.008 : Math.sign(layer) * (0.024 + 0.008 * row);
+      const tier = flight ? 0.008 : 0.024 + 0.008 * row;
       const arc = 1 - 0.24 * (height / 0.109) ** 2;
       depth = (flank + tier + 0.008 * Math.sin(v * Math.PI) - u * 0.0035) * arc;
       depth -= 0.108 * (1 - smoothstep(v, 0, 0.72)) + (0.055 * smoothstep(q, 0.76, 1) * row) / 3;
-      if (layer < 0) depth = Math.max(0.014, depth * 0.85);
     } else {
       const r = (z + 0.062) / 0.972;
       const fullness = Math.sqrt(Math.max(0, 1 - (2 * r - 1) ** 2));
@@ -428,7 +436,7 @@ export interface WingShape {
 export function wingGeometry(shape: WingShape) {
   const mesh = new Surface();
   // Closed, elliptical leading edge buried in the shoulder. Rows run
-  // spanwise. The trailing edge sits between the two banks of coverts.
+  // spanwise. Its underside is the wing lining; the coverts lie on its upper side only.
   mesh.grid(26, 14, (t, u) => {
     const z = lerp(-0.062, 0.91, t),
       a = u * 2 * Math.PI;
@@ -449,23 +457,21 @@ export function wingGeometry(shape: WingShape) {
       id: i,
     });
   }
-  for (const side of [-1, 1]) {
-    for (const [row, count] of [13, 15, 17].entries()) {
-      for (let i = 0; i < count; i++) {
-        const q = i / (count - 1),
-          z = q * (0.78 - 0.07 * row);
-        const reach = (0.283 - 0.058 * row) * (1 - 0.72 * q * q) + 0.009 * Math.sin(i * 2.31 + row);
-        const swept = q * q * (0.115 - 0.025 * row);
-        const x = foreEdge(z) - 0.064;
-        blade(mesh, {
-          from: [x, z],
-          to: [x - reach + swept * 0.42, z + swept + 0.029],
-          curve: 0.008,
-          width: (0.061 - 0.008 * row) * (1 + 0.21 * q - 0.7 * q ** 3),
-          layer: side * (row + 1),
-          id: i,
-        });
-      }
+  for (const [row, count] of [13, 15, 17].entries()) {
+    for (let i = 0; i < count; i++) {
+      const q = i / (count - 1),
+        z = q * (0.78 - 0.07 * row);
+      const reach = (0.283 - 0.058 * row) * (1 - 0.72 * q * q) + 0.009 * Math.sin(i * 2.31 + row);
+      const swept = q * q * (0.115 - 0.025 * row);
+      const x = foreEdge(z) - 0.064;
+      blade(mesh, {
+        from: [x, z],
+        to: [x - reach + swept * 0.42, z + swept + 0.029],
+        curve: 0.008,
+        width: (0.061 - 0.008 * row) * (1 + 0.21 * q - 0.7 * q ** 3),
+        layer: row + 1,
+        id: i,
+      });
     }
   }
   const wing = bindWing(mesh.geometry());

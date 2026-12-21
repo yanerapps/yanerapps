@@ -190,18 +190,27 @@ void main(){
   // The lining faces away from the key light. Lift it to the tone the belly gets from the same sky.
   vec3 lining=mix(belly,vec3(.89,.62,.37),.2+.12*mottle)*vec3(1.17,1.14,1.07)
     *(1.+fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)))-.18*seam);
-  float pale=0.;
   // The underside takes its folded colours only while the wing lies against the body, not all the way through the unfurl.
   float shut=smoothstep(.7,1.,closed);
-  // Whatever is dark under the wing is this one grey: the flight feathers, and the coverts and leading edge past the pale lining.
+  // Whatever is dark under the wing is this one grey: the flight feathers, and the leading edge past the pale lining.
   vec3 slate=mix(back*.39,rib*.48,.63);
+  // The pale lining fades along the wing as the wedge is set. Behind, it ends where the under coverts of a
+  // living wing do: in a row of rounded tips, shorter toward the wrist.
+  float behind=.057+.068*sin(vP.z*3.6)-.046*vP.z*vP.z-vP.x;
+  float cell=vP.z*22.;
+  float reach=.347-.41*vP.z*vP.z-.03*pow(2.*abs(fract(cell)-.5),2.)+.012*sin(floor(cell)*2.31);
+  float white=1.-smoothstep(wedgeReach-.1,wedgeReach+.12,vP.z/1.35+max(0.,-vP.x)*wedgeRoot*2.);
+  // Near the shoulder the lining is full whatever the wedge says.
+  white=max(white*(1.-smoothstep(.178,.29,-vP.x)),.78*(1.-smoothstep(.18,.76,vP.z))*(1.-smoothstep(.17,.34,-vP.x)));
+  white*=edge(reach-behind);
   vec3 c;
   if(layer>4.5) {
     // The rolled front of the arm wraps from indigo to pale underwing.
     // Height above the chord line: only the face that is clearly underneath is pale, so the rims stay blue from above.
     float shoulder=smoothstep(-.022,.004,vP.y-.044*sin(vP.z*2.45)+.025*vP.z*vP.z-.075*vP.x);
     float inner=1.-smoothstep(.08,.5,vP.z);
-    c=mix(lining*.9,back*(1.+.14*inner)+gloss*.11*inner,shoulder);
+    // Ahead of where the coverts root, the leading edge itself stays pale out to the wrist.
+    c=mix(mix(slate*1.2,lining*.9,max(white,smoothstep(.5,.7,u))),back*(1.+.14*inner)+gloss*.11*inner,shoulder);
     c=mix(c,mix(slate,back*.55,shoulder),smoothstep(.73,.91,vP.z));
     c=mix(c,back*(.73+.22*brush),mix(shut,closed,shoulder));
     iridescence=max(shoulder,closed);
@@ -227,36 +236,30 @@ void main(){
     c=mix(slate,mix(back*.405,rib*.39,.47),top);
     c*=.81+.44*smoothstep(.36,.94,t);
     c+=gloss*(.019+.022*top)*(1.-a);
+    // The lining runs on over the roots of the flight feathers, where the under coverts lie on a living wing.
+    c=mix(c,lining*.9,(1.-top)*white*(1.-shut));
     iridescence=.25+.3*top;
   } else {
-    float covert=abs(layer);
     float shadow=.66+.48*smoothstep(.34,.95,t);
-    float white=1.-smoothstep(wedgeReach-.1,wedgeReach+.12,vP.z/1.35+
-      max(0.,-vP.x)*wedgeRoot*2.);
-    white*=1.-smoothstep(.178,.29,-vP.x);
-    // Both faces of an under covert are pale: from ahead its upper face shows under the pale leading edge.
-    pale=layer>0.?0.:white*(1.-shut);
-    c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):gl_FrontFacing?back*.76:slate*1.2;
-    c=mix(c*shadow,lining*(.9+.1*shadow),pale);
-    c=mix(c,back*(.41+.39*covert/3.)*shadow,layer<0.?shut:closed);
-    iridescence=layer>0.?1.:.07;
+    c=mix(back*.6,back*1.18,(layer-1.)*.43)*shadow;
+    c=mix(c,back*(.41+.39*layer/3.)*shadow,closed);
+    iridescence=1.;
   }
   if(layer<4.5){
-    c*=1.-edgeFade*mix(.31,.14,pale);
-    c+=shaft*(1.-t*.51)*(.037+.13*c)*(1.-pale);
+    c*=1.-edgeFade*.31;
+    c+=shaft*(1.-t*.51)*(.037+.13*c);
     c+=smoothstep(.935+.05*brush,1.,t)*.023;
-    if(abs(layer)>.5 && abs(layer)<3.5) {
+    if(layer>.5 && layer<3.5) {
       float shoulder=1.-smoothstep(.18,.76,vP.z);
-      vec3 contour=layer>0.?(back*1.12+gloss*.12)*(1.+.18*brush):lining;
-      if(layer<0.&&gl_FrontFacing)contour=c;
-      c=mix(c,contour,shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-(layer<0.?shut:closed)));
+      vec3 contour=(back*1.12+gloss*.12)*(1.+.18*brush);
+      c=mix(c,contour,shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-closed));
     }
   }
-  if (closed > 0. && abs(layer)<3.5) {
+  if (closed > 0. && layer<3.5) {
     float fringe=pow(max(0.,1.-a),3.)*.08;
-    c+=closed*(1.-pale)*(fringe+.095*brush+.17*pow(t,8.))*gloss;
+    c+=closed*(fringe+.095*brush+.17*pow(t,8.))*gloss;
   }
-  gl_FragColor=vec4(lit(c*mix(variation,1.+.1*seed,pale),n,iridescence),1.);
+  gl_FragColor=vec4(lit(c*variation,n,iridescence),1.);
   #include <colorspace_fragment>
 }
 `;
