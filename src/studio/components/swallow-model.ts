@@ -81,7 +81,7 @@ function face(bird: Group) {
   const sparkle = new MeshBasicMaterial({ color: 0xfff8e7 });
   for (const side of [1, -1]) {
     const eye = new Group();
-    eye.position.set(0.402, 0.063, 0.099 * side);
+    eye.position.set(0.402, 0.06, 0.091 * side);
     eye.rotation.y = side * 0.34;
     eye.scale.z = side;
     const socket = new Mesh(sphere, rim);

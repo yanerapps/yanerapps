@@ -24,7 +24,7 @@ export const CAMERA = {
   drift: true,
   elevation: 1,
   azimuth: 25,
-  flightPitch: -23,
+  flightPitch: -6,
   distance: 5.92,
 };
 
@@ -203,6 +203,7 @@ export function mount(el: HTMLElement) {
     paused = !paused;
     toggle.setAttribute('aria-label', paused ? 'Resume flight' : 'Pause flight');
     toggle.toggleAttribute('data-paused', paused);
+    el.toggleAttribute('data-paused', paused);
     if (!paused) requestFrame();
   });
   motion.addEventListener('change', () => {

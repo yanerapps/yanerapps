@@ -77,6 +77,7 @@ void main(){
 const bodyShader =
   paint +
   /* glsl */ `
+uniform float closed;
 void main(){
   vec3 n=normalize(vN);
   float x=vP.x;
@@ -97,7 +98,9 @@ void main(){
   float tips=(1.-smoothstep(.02,.2,fract(quill)))*(1.-smoothstep(.2,.85,fwidth(quill)));
   // A deep, curving collar separates rust on the throat from warm down.
   float breast=1.-edge(x-.218+.061*up+ruffle);
-  float side=edge(.08-up+.26*smoothstep(.16,.49,-x)+fleck*.19);
+  // The pale flank rises under the wing root, so the open underwing meets cream, not indigo.
+  float armpit=smoothstep(-.24,-.08,x)*(1.-smoothstep(.13,.21,x))*(1.-closed);
+  float side=edge(.08-up+.26*smoothstep(.16,.49,-x)+.42*armpit+fleck*.19);
   float cream=breast*side;
   float bib=edge(x-.332-.029*up+ruffle)*edge(-up-.21+fleck*.21);
   float blaze=edge(x-.448+.016*up+ruffle)*edge(up-.21+fleck*.09);
@@ -119,7 +122,7 @@ void main(){
   float down=grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)));
   c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-.18*seam;
   float shoulder=exp(-16.*(x-.063)*(x-.063))*smoothstep(.06,.15,abs(vP.z));
-  c*=1.-.37*shoulder;
+  c*=1.-.37*shoulder*(1.-cream);
   gl_FragColor=vec4(lit(c,n,(1.-cream)*(1.-rust)*(.45+.55*mantle)),1.);
   #include <colorspace_fragment>
 }
