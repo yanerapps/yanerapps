@@ -9,6 +9,8 @@ import {
 const { lerp, smoothstep } = MathUtils;
 export const WRIST = 0.54;
 export const HAND = 0.91;
+// Shoulder joint. It sits high, so the open wing leaves the body level with the back.
+export const ROOT = [0.146, 0.06, 0.063] as const;
 
 // Bird coordinates are relative to a unit-length torso. X points
 // toward the bill, Y up, Z out along the right wing. Mirror only at the joint.
@@ -74,7 +76,11 @@ export function loft(part: 'body' | 'bill' | 'jaw') {
       const angle = u * Math.PI * 2,
         h = Math.cos(angle);
       const y = lerp(bottom, top, (1 + h) * 0.5);
-      return [x, y, w * Math.sin(angle) * (body ? 1 + 0.062 * h : 1), t, u, 0, 0];
+      // Square the upper half of the section across the shoulders: a broad back the wings run into.
+      const shoulders = body ? smoothstep(x, -0.2, 0) * (1 - smoothstep(x, 0.2, 0.3)) : 0;
+      const side = Math.sin(angle);
+      const z = Math.sign(side) * Math.abs(side) ** (1 - 0.38 * shoulders * Math.max(0, h));
+      return [x, y, w * z * (body ? 1 + 0.062 * h : 1), t, u, 0, 0];
     },
     true,
   );
@@ -183,7 +189,8 @@ function blade(mesh: Surface, b: Blade) {
       b.width *
       taper *
       (0.52 + 0.48 * smoothstep(t, 0, 0.35)) *
-      Math.max(0.0001, 1 - t ** (flight ? 6 : 8)) ** 0.38;
+      // Outer primaries end in a point. Inner feathers and coverts stay round-tipped.
+      Math.max(0.0001, 1 - t ** (flight ? lerp(6, 2.8, smoothstep(id, 8, 16)) : 5)) ** 0.38;
     const offset = b.curve * shoulder + s * width * (1 - 0.16 * s);
     const x = x0 + dx * t + across.x * offset,
       z = z0 + dz * t + across.z * offset;
@@ -197,7 +204,7 @@ function blade(mesh: Surface, b: Blade) {
       const distance = Math.max(0, foreEdge(z) - x);
       const chord = 0.352 * Math.max(0, 1 - ((z + 0.062) / 0.972) ** 2);
       const section = chord > 0 ? MathUtils.clamp(distance / chord, 0, 1) : 1;
-      const thickness = ((0.068 - (0.04 * (z + 0.062)) / 0.972) * chord) / 0.352;
+      const thickness = ((0.054 - (0.028 * (z + 0.062)) / 0.972) * chord) / 0.352;
       const height = 2 * thickness * Math.sqrt(section * (1 - section)) + 0.011;
       y += side * (height + 0.004 * (Math.abs(layer) - 1) + 0.006 * shoulder);
     }
@@ -222,9 +229,9 @@ const tips: Point[] = [
   [-0.394, 0.956],
   [-0.376, 1.054],
   [-0.353, 1.159],
-  [-0.319, 1.247],
-  [-0.267, 1.331],
-  [-0.208, 1.38],
+  [-0.326, 1.258],
+  [-0.288, 1.352],
+  [-0.243, 1.436],
 ];
 
 // Fold the fan back along the flank. The leading edge rolls under the
@@ -287,9 +294,9 @@ function foldWing(wing: BufferGeometry) {
     const fold = feather ? 1 : smoothstep(z, -0.062, 0.026);
     rest.setXYZ(
       i,
-      lerp(x, along - 0.146, fold),
-      lerp(y, height - 0.04, fold),
-      lerp(z, depth - 0.063, fold),
+      lerp(x, along - ROOT[0], fold),
+      lerp(y, height - ROOT[1], fold),
+      lerp(z, depth - ROOT[2], fold),
     );
   }
   folded.setIndex(wing.getIndex());
@@ -313,7 +320,7 @@ export function wingGeometry(shape: WingShape) {
     const taper = Math.max(0.001, 1 - t ** 2);
     const half = 0.176 * taper;
     const x = foreEdge(z) - half * (1 - Math.cos(a));
-    const y = arch(z) + 0.075 * x + (0.068 - 0.04 * t) * Math.sin(a) * taper;
+    const y = arch(z) + 0.075 * x + (0.054 - 0.028 * t) * Math.sin(a) * taper;
     return [x, y, z, Math.cos(a), z, 5, 0];
   });
   for (const [i, to] of tips.entries()) {
@@ -331,15 +338,15 @@ export function wingGeometry(shape: WingShape) {
     for (const [row, count] of [13, 15, 17].entries()) {
       for (let i = 0; i < count; i++) {
         const q = i / (count - 1),
-          z = q * (0.675 - 0.06 * row);
-        const reach = (0.283 - 0.058 * row) * (1 - 0.56 * q * q) + 0.009 * Math.sin(i * 2.31 + row);
+          z = q * (0.78 - 0.07 * row);
+        const reach = (0.283 - 0.058 * row) * (1 - 0.72 * q * q) + 0.009 * Math.sin(i * 2.31 + row);
         const swept = q * q * (0.115 - 0.025 * row);
         const x = foreEdge(z) - 0.064;
         blade(mesh, {
           from: [x, z],
           to: [x - reach + swept * 0.42, z + swept + 0.029],
           curve: 0.008,
-          width: (0.061 - 0.008 * row) * (1 + 0.21 * q),
+          width: (0.061 - 0.008 * row) * (1 + 0.21 * q - 0.7 * q ** 3),
           layer: side * (row + 1),
           id: i,
         });

@@ -26,6 +26,7 @@ export const CAMERA = {
   azimuth: 25,
   flightPitch: -6,
   distance: 5.92,
+  sharp: false, // debug panel only: draw with a 4.2 MP buffer cap instead of 2.4 MP
 };
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -235,7 +236,10 @@ export function mount(el: HTMLElement) {
   // Development only: `?wing` in the URL opens a panel of live sliders for the WING parameters.
   // Vite drops this branch, and the module behind it, from production builds.
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('wing')) {
-    import('./swallow-debug').then((m) => m.mountWingDebug(WING, CAMERA, applyTheme));
+    import('./swallow-debug').then((m) => m.mountWingDebug(WING, CAMERA, () => {
+      applyTheme();
+      resize();
+    }));
   }
 
   function resize() {
@@ -243,7 +247,7 @@ export function mount(el: HTMLElement) {
     const h = el.clientHeight;
     if (!w || !h) return;
     // Bound the backing buffer on Retina displays even though the sky spans the window.
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(2400000 / (w * h))));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt((CAMERA.sharp ? 4200000 : 2400000) / (w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Fit the wings across a portrait screen, and by height on a wide screen.

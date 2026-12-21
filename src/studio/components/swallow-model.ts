@@ -14,7 +14,7 @@ import {
   TubeGeometry,
   Vector3,
 } from 'three';
-import { loft, tailGeometry, wingGeometry, HAND, WRIST } from './swallow-geometry.ts';
+import { loft, tailGeometry, wingGeometry, HAND, ROOT, WRIST } from './swallow-geometry.ts';
 import { plumage } from './swallow-plumage.ts';
 
 import { PERCH_X, tileHeight } from './swallow-eaves.ts';
@@ -81,17 +81,17 @@ function face(bird: Group) {
   const sparkle = new MeshBasicMaterial({ color: 0xfff8e7 });
   for (const side of [1, -1]) {
     const eye = new Group();
-    eye.position.set(0.402, 0.06, 0.091 * side);
+    eye.position.set(0.402, 0.06, 0.086 * side);
     eye.rotation.y = side * 0.34;
     eye.scale.z = side;
     const socket = new Mesh(sphere, rim);
-    socket.scale.set(0.026, 0.024, 0.012);
+    socket.scale.set(0.0225, 0.021, 0.0105);
     const pupil = new Mesh(sphere, black);
-    pupil.scale.set(0.022, 0.021, 0.014);
-    pupil.position.z = 0.004;
+    pupil.scale.set(0.019, 0.018, 0.012);
+    pupil.position.z = 0.0035;
     const glint = new Mesh(sphere, sparkle);
-    glint.position.set(0.006, 0.008, 0.016);
-    glint.scale.setScalar(0.0039);
+    glint.position.set(0.005, 0.007, 0.0138);
+    glint.scale.setScalar(0.0034);
     const nostril = new Mesh(sphere, black);
     nostril.position.set(0.484, 0.063, 0.022 * side);
     nostril.scale.set(0.008, 0.002, 0.004);
@@ -196,7 +196,7 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
     half.scale.z = side;
     tail.add(half);
     const root = new Group();
-    root.position.set(0.146, 0.04, 0.063 * side);
+    root.position.set(ROOT[0], ROOT[1], ROOT[2] * side);
     root.scale.z = side;
 
     const mesh = new SkinnedMesh(vanes, paint.feathers);

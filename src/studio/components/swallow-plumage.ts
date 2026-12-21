@@ -99,7 +99,7 @@ void main(){
   // A deep, curving collar separates rust on the throat from warm down.
   float breast=1.-edge(x-.218+.061*up+ruffle);
   // The pale flank rises under the wing root, so the open underwing meets cream, not indigo.
-  float armpit=smoothstep(-.24,-.08,x)*(1.-smoothstep(.13,.21,x))*(1.-closed);
+  float armpit=smoothstep(-.13,-.03,x)*(1.-smoothstep(.13,.21,x))*(1.-closed);
   float side=edge(.08-up+.26*smoothstep(.16,.49,-x)+.42*armpit+fleck*.19);
   float cream=breast*side;
   float bib=edge(x-.332-.029*up+ruffle)*edge(-up-.21+fleck*.21);
@@ -118,11 +118,13 @@ void main(){
   tile.x+=.5*mod(floor(tile.y),2.);
   float contour=tile.x-.26*pow(2.*abs(fract(tile.y)-.5),2.)+.11*stroke+.15*mottle;
   float scaleDetail=1.-smoothstep(.26,.95,fwidth(contour));
-  float seam=(1.-smoothstep(.02,.19,fract(contour)))*scaleDetail;
+  float lap=fract(contour);
+  float seam=(1.-smoothstep(.02,.19,lap))*scaleDetail;
+  float vane=smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*scaleDetail;
   float down=grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)));
-  c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-.18*seam;
+  c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-mix(.32,.18,cream)*seam+.08*vane;
   float shoulder=exp(-16.*(x-.063)*(x-.063))*smoothstep(.06,.15,abs(vP.z));
-  c*=1.-.37*shoulder*(1.-cream);
+  c*=1.-.37*shoulder*(1.-cream)*(1.-.7*mantle);
   gl_FragColor=vec4(lit(c,n,(1.-cream)*(1.-rust)*(.45+.55*mantle)),1.);
   #include <colorspace_fragment>
 }
@@ -143,19 +145,43 @@ void main(){
   float edgeFade=smoothstep(.57,1.,a);
   float variation=1.+.23*seed+.29*brush+.31*barbs;
   float iridescence=0.;
+  // The pale wing lining is the same warm down as the belly, with the same brush marks.
+  vec2 p=vec2(vP.x*19.,vP.z*30.);
+  float mottle=grain(p*vec2(1.8,2.9));
+  float fleck=grain(p*vec2(2.,14.))*.48+mottle*.32+grain(p*vec2(5.,28.))*.22;
+  vec2 row=vec2(p.x*1.35,p.y*1.76);
+  row.x+=.5*mod(floor(row.y),2.);
+  float overlap=row.x-.26*pow(2.*abs(fract(row.y)-.5),2.)+.15*mottle;
+  float seam=(1.-smoothstep(.02,.19,fract(overlap)))*(1.-smoothstep(.26,.95,fwidth(overlap)));
+  // The lining faces away from the key light. Lift it to the tone the belly gets from the same sky.
+  vec3 lining=mix(belly,vec3(.89,.62,.37),.2+.12*mottle)*vec3(1.17,1.14,1.07)
+    *(1.+fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)))-.18*seam);
+  float pale=0.;
   vec3 c;
   if(layer>4.5) {
     // The rolled front of the arm wraps from indigo to pale underwing.
-    float shoulder=smoothstep(-.055,.032,vP.y-.028*sin(vP.z*2.45));
-    c=mix(belly*.83,back,shoulder);
+    float shoulder=smoothstep(-.045,.018,vP.y-.028*sin(vP.z*2.45));
+    float inner=1.-smoothstep(.08,.5,vP.z);
+    c=mix(lining*.9,back*(1.+.14*inner)+gloss*.11*inner,shoulder);
     c=mix(c,back*.55,smoothstep(.73,.91,vP.z));
     c=mix(c,back*(.73+.22*brush),closed);
     iridescence=max(shoulder,closed);
-    variation=1.+.33*grain(vP.xz*vec2(140.,48.));
+    // Small overlapping contour feathers, the same scale as the mantle beside them.
+    vec2 tile=vec2(vP.x*34.,vP.z*38.);
+    tile.x+=.5*mod(floor(tile.y),2.);
+    float contour=tile.x-.26*pow(2.*abs(fract(tile.y)-.5),2.);
+    float lap=fract(contour), fine=(1.-smoothstep(.26,.95,fwidth(contour)))*mix(.35,1.,max(shoulder,closed));
+    variation=1.+.33*grain(vP.xz*vec2(140.,48.))
+      -.28*(1.-smoothstep(.02,.19,lap))*fine+.08*smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*fine;
   } else if(layer>3.5) {
-    float spot=1.-edge(abs(t-(.72-.032*id)-.028*u)-.114+.071*a*a);
-    if(id>4.5)spot=1.-edge(abs(t-.321-.015*u)-.041+.038*a*a);
-    c=mix(back*.45,belly*.96,spot);
+    // One oval window on each inner web, so the fanned tail shows a row of separate spots.
+    // Seen from either side, it lies on the web the neighbouring feather leaves uncovered.
+    float web=gl_FrontFacing?.22:-.22;
+    vec2 oval=vec2((u+web)/.66,(t-(.72-.032*id))/.1);
+    if(id>4.5)oval=vec2((u+web*.8)/.7,(t-.321)/.045);
+    // The central pair carries no window.
+    float spot=(1.-edge(length(oval)-1.))*step(.5,id);
+    c=mix(back*mix(.52,.33,a),belly*.96,spot);
     iridescence=.32;
   } else if(abs(layer)<.5) {
     float top=gl_FrontFacing?1.:0.;
@@ -170,26 +196,27 @@ void main(){
     float white=1.-smoothstep(wedgeReach-.1,wedgeReach+.12,vP.z/1.35+
       max(0.,-vP.x)*wedgeRoot*2.);
     white*=1.-smoothstep(.178,.29,-vP.x);
-    c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):mix(back*.76,belly,white);
-    c*=shadow;
+    pale=layer>0.?0.:white*(1.-closed);
+    c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):back*.76;
+    c=mix(c*shadow,lining*(.9+.1*shadow),pale);
     c=mix(c,back*(.41+.39*covert/3.)*shadow,closed);
     iridescence=layer>0.?1.:.07;
   }
   if(layer<4.5){
-    c*=1.-edgeFade*.31;
-    c+=shaft*(1.-t*.51)*(.037+.13*c);
+    c*=1.-edgeFade*mix(.31,.14,pale);
+    c+=shaft*(1.-t*.51)*(.037+.13*c)*(1.-pale);
     c+=smoothstep(.935+.05*brush,1.,t)*.023;
     if(abs(layer)>.5 && abs(layer)<3.5) {
       float shoulder=1.-smoothstep(.18,.76,vP.z);
-      vec3 contour=layer>0.?back:belly;
-      c=mix(c,contour*(.96+.21*brush),shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-closed));
+      vec3 contour=layer>0.?(back*1.12+gloss*.12)*(1.+.18*brush):lining;
+      c=mix(c,contour,shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-closed));
     }
   }
   if (closed > 0. && abs(layer)<3.5) {
     float fringe=pow(max(0.,1.-a),3.)*.08;
     c+=closed*(fringe+.095*brush+.17*pow(t,8.))*gloss;
   }
-  gl_FragColor=vec4(lit(c*variation,n,iridescence),1.);
+  gl_FragColor=vec4(lit(c*mix(variation,1.+.1*seed,pale),n,iridescence),1.);
   #include <colorspace_fragment>
 }
 `;

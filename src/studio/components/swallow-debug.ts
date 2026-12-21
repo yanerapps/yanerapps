@@ -17,6 +17,7 @@ const GROUPS: [string, Row[]][] = [
       ['azimuth', '方位角', -80, 80, 1],
       ['flightPitch', '飞行俯仰偏移', -45, 45, 1],
       ['distance', '跟拍距离', 5, 12, 0.01],
+      ['sharp', '420 万像素（关 = 240 万）'],
     ],
   ],
   [
