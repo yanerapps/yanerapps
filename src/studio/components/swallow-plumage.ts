@@ -223,6 +223,33 @@ void main(){
   vec3 lining=mix(belly,vec3(.89,.62,.37),.2+.12*mottle)*vec3(1.17,1.14,1.07)
     *(1.+fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)))-.18*seam);
   float pale=0.;
+  // An upper covert is one sheet of geometry, far larger than the feathers of the back beside it.
+  // Paint it as tiers of feathers that grow from the leading edge to its tip: four abreast, then
+  // two, then one. Tiers are counted in distance from the root, so their sizes agree from sheet to sheet.
+  float tiers=unify>.5&&layer>.5&&layer<3.5?1.:0.;
+  float across=.5, tierLap=0., tierSeed=0., abreast=1.;
+  if(tiers>0.){
+    float rank=layer-1., q=id/(12.+2.*rank);
+    float d=t*(.283-.058*rank)*(1.-.72*q*q);
+    // Feather length starts at .04 and grows by .45 for each unit of distance: an even count in the log.
+    // Offset from one sheet to the next, or the tiers would rule straight lines down the wing.
+    float s=log(1.+11.25*d)/.45+.3*seed+.3*mottle;
+    float k=floor(s), cu=0., bulge=0.;
+    for(int pass=0;pass<2;pass++){
+      abreast=k<.5?4.:k<1.5?2.:1.;
+      cu=(u*.5+.5)*abreast+(abreast>1.5?.5*mod(k,2.):0.);
+      across=fract(cu);
+      // Each tip is rounded: it reaches furthest at its middle, over the tier behind.
+      bulge=.26*(1.-pow(2.*abs(across-.5),2.));
+      if(s-bulge>=k) break;
+      k-=1.;
+    }
+    tierLap=clamp(s-bulge-k,0.,1.);
+    tierSeed=hash(vec2(k*7.+floor(cu),id+layer*31.))-.5;
+    tiers=1.-smoothstep(.26,.95,fwidth(s));
+    // Only the last, single feather keeps the sheet's own shaft.
+    shaft*=step(abreast,1.5);
+  }
   // The underside takes its folded colours only while the wing lies against the body, not all the way through the unfurl.
   float shut=smoothstep(.7,1.,closed);
   vec3 c;
@@ -283,6 +310,14 @@ void main(){
       if(layer<0.&&gl_FrontFacing)contour=c;
       c=mix(c,contour,shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-(layer<0.?shut:closed)));
     }
+  }
+  if(tiers>0.){
+    float seamT=1.-smoothstep(.02,.19,tierLap);
+    float besideT=abreast>1.5?smoothstep(.4,.5,abs(across-.5)):0.;
+    float quillT=abreast>1.5?1.-smoothstep(.0,.07,abs(across-.5)):0.;
+    c*=1.+tiers*(-.2*seamT-.06*besideT+.12*(tierLap-.5)+.12*tierSeed);
+    c+=tiers*quillT*(1.-tierLap*.5)*(.02+.07*c);
+    height=mix(height,.0042*shingle(tierLap),tiers);
   }
   if (closed > 0. && abs(layer)<3.5) {
     float fringe=pow(max(0.,1.-a),3.)*.08;
