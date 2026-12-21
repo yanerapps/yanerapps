@@ -1,27 +1,22 @@
+// The upturned corner of a tiled eave, where the film opens. Built in the bird's own centimetres.
 import {
   BufferGeometry,
   Color,
   DoubleSide,
   Float32BufferAttribute,
   Mesh,
-  ShaderMaterial,
-  Vector3,
-} from 'three';
-
-// Axial section of the corner barrel tile. The feet use this same crown.
-export const PERCH_X = -0.035;
-const radius = 0.146,
-  centre = -0.446;
-export function tileHeight(x: number) {
-  return centre + Math.sqrt(Math.max(0, radius * radius - (x - PERCH_X) ** 2));
-}
+  MeshStandardNodeMaterial,
+} from 'three/webgpu';
+import { mx_noise_float, positionLocal, vec3, vertexColor } from 'three/tsl';
+import { SCALE, centre, radius, PERCH_X } from './swallow-perch.ts';
+import { punch } from './swallow-feather.ts';
 
 type Point = [number, number, number];
 const TAU = 2 * Math.PI;
 const { sin, cos } = Math;
 
 // Batch the clay, stamped tile ends and timber mouldings into one static mesh.
-export function makeEaves(lightDirection: { value: Vector3 }) {
+export function makeEaves() {
   const positions: number[] = [],
     colors: number[] = [],
     triangles: number[] = [];
@@ -39,7 +34,8 @@ export function makeEaves(lightDirection: { value: Vector3 }) {
       c = new Color(color);
     for (let r = 0; r <= rows; r++) {
       for (let i = 0; i <= cols; i++) {
-        positions.push(...point(r / rows, i / cols));
+        const [x, y, z] = point(r / rows, i / cols);
+        positions.push(x * SCALE, y * SCALE, z * SCALE);
         colors.push(c.r, c.g, c.b);
         if (r === rows || i === cols) continue;
         const a = start + r * (cols + 1) + i,
@@ -162,44 +158,15 @@ export function makeEaves(lightDirection: { value: Vector3 }) {
   geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
   geometry.setIndex(triangles);
   geometry.computeVertexNormals();
-  const contact = { value: 1 };
-  const dusk = { value: 0 };
-  const material = new ShaderMaterial({
-    uniforms: { lightDirection, contact, dusk },
-    side: DoubleSide,
-    vertexColors: true,
-    vertexShader: /* glsl */ `
-    varying vec3 vNormal,vLocal,vCol;
-    void main(){
-      vNormal=normalMatrix*normal;
-      vLocal=position;
-      vCol=color;
-      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-    }`,
-    fragmentShader: /* glsl */ `
-    varying vec3 vNormal,vLocal,vCol;
-    uniform vec3 lightDirection;
-    uniform float contact,dusk;
-    float noiseAt(vec2 p){
-      vec3 q=fract(vec3(p.xyx)*vec3(.1371,.1713,.1537));
-      q+=dot(q,q.yzx+19.19);
-      return fract((q.x+q.y)*q.z);
-    }
-    void main(){
-      vec3 n=normalize(vNormal)*(gl_FrontFacing?1.:-1.);
-      float key=dot(n,lightDirection);
-      float gloss=pow(max(0.,dot(n,normalize(lightDirection+vec3(0.,0.,1.)))),24.);
-      vec2 st=vLocal.xy+vec2(.37,-.63)*vLocal.z;
-      float grit=noiseAt(floor(st*425.))-.5;
-      float fleck=noiseAt(floor(st*124.))-.5;
-      vec2 delta=vLocal.xz+vec2(.055,.01);
-      float shade=exp(-dot(delta*vec2(4.,7.),delta*vec2(4.,7.)));
-      float occlusion=1.-contact*.69*shade;
-      vec3 c=(vCol*(.45+.88*max(0.,key)+grit*.36+fleck*.18)+vec3(.13,.14,.15)*gloss)*occlusion;
-      c*=mix(vec3(1.),vec3(.46,.56,.8),dusk);
-      gl_FragColor=vec4(c,1.);
-      #include <colorspace_fragment>
-    }`,
-  });
-  return { roof: new Mesh(geometry, material), contact, dusk };
+  const material = punch(new MeshStandardNodeMaterial({ side: DoubleSide, vertexColors: true }));
+  // Fired clay: soot and lichen in patches, sand in the grain.
+  const patch = mx_noise_float(positionLocal.mul(0.9)).mul(0.22);
+  const grain = mx_noise_float(positionLocal.mul(9)).mul(0.2);
+  material.colorNode = vertexColor()
+    .rgb.mul(vec3(1.2, 1, 0.8))
+    .mul(patch.add(grain).add(1).mul(2.2));
+  material.roughnessNode = grain.add(0.68);
+  const roof = new Mesh(geometry, material);
+  roof.castShadow = roof.receiveShadow = true;
+  return roof;
 }

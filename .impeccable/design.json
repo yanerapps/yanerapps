@@ -303,66 +303,6 @@
           "oklch(83.571% 0.009 260.721)",
           "oklch(95% 0.003 260.721)"
         ]
-      },
-      "sky-top": {
-        "role": "tertiary",
-        "displayName": "Swallow Sky",
-        "canonical": "oklch(78.1% 0.044 234.177)",
-        "tonalRamp": [
-          "oklch(15% 0.008 234.177)",
-          "oklch(26.429% 0.024 234.177)",
-          "oklch(37.857% 0.036 234.177)",
-          "oklch(49.286% 0.043 234.177)",
-          "oklch(60.714% 0.043 234.177)",
-          "oklch(72.143% 0.036 234.177)",
-          "oklch(83.571% 0.024 234.177)",
-          "oklch(95% 0.008 234.177)"
-        ]
-      },
-      "sky-mid": {
-        "role": "tertiary",
-        "displayName": "Swallow Sky Midtone",
-        "canonical": "oklch(85.46% 0.025 226.526)",
-        "tonalRamp": [
-          "oklch(15% 0.004 226.526)",
-          "oklch(26.429% 0.014 226.526)",
-          "oklch(37.857% 0.021 226.526)",
-          "oklch(49.286% 0.024 226.526)",
-          "oklch(60.714% 0.024 226.526)",
-          "oklch(72.143% 0.021 226.526)",
-          "oklch(83.571% 0.014 226.526)",
-          "oklch(95% 0.004 226.526)"
-        ]
-      },
-      "sky-bottom": {
-        "role": "tertiary",
-        "displayName": "Swallow Sky Horizon",
-        "canonical": "oklch(92.758% 0.009 161.34)",
-        "tonalRamp": [
-          "oklch(15% 0.002 161.34)",
-          "oklch(26.429% 0.005 161.34)",
-          "oklch(37.857% 0.008 161.34)",
-          "oklch(49.286% 0.009 161.34)",
-          "oklch(60.714% 0.009 161.34)",
-          "oklch(72.143% 0.008 161.34)",
-          "oklch(83.571% 0.005 161.34)",
-          "oklch(95% 0.002 161.34)"
-        ]
-      },
-      "swallow-back": {
-        "role": "tertiary",
-        "displayName": "Swallow Navy",
-        "canonical": "oklch(34.802% 0.05 255.593)",
-        "tonalRamp": [
-          "oklch(15% 0.009 255.593)",
-          "oklch(26.429% 0.027 255.593)",
-          "oklch(37.857% 0.042 255.593)",
-          "oklch(49.286% 0.049 255.593)",
-          "oklch(60.714% 0.049 255.593)",
-          "oklch(72.143% 0.042 255.593)",
-          "oklch(83.571% 0.027 255.593)",
-          "oklch(95% 0.009 255.593)"
-        ]
       }
     },
     "typographyMeta": {
@@ -520,7 +460,7 @@
   ],
   "narrative": {
     "northStar": "The Quiet Workshop",
-    "overview": "A tidy bench where a few small tools are made with care. The surfaces are cool, near-neutral greys and white sheets; type is Inter, set tight and heavy for headings and calm for reading; labels are typed in IBM Plex Mono like notes pinned to the bench. Restraint is the craft: most of every page is ink on grey, and the one thing that carries colour is the site's own accent.\n\nEvery page on yanerapps.com shares this base (`src/lib/ui/global.css`). The studio and each app site differ only in their accent: vermilion for the studio, the launcher icon's pin green for GPS-Go. The studio adds two signatures of its own: the swallow flying in a muted sky, drawn in code, and the motto \"Ride the Wind\" set in IBM Plex Serif italic.\n\nBoth themes are first-class. Light is the base; dark is a near-black night bench with the same structure, and a manual choice carries across the studio and app pages.\n\n### Design Principles\n\nFour principles govern the studio and every product site, set with the user on 2026-10-31. They are ranked: when two conflict, the earlier one wins.\n\n**1. Meets expectations (符合预期).** Interaction follows convention; expression may be new. Navigation, links, buttons and footers work the way visitors already know. A product site's screenshots, colour and wording match the app itself. Moving between the studio and a product site, visitors always feel they are on the same family's site. Novelty belongs only where it cannot get in the way of use: illustration, motion, typographic character. (Truth of claims is a product principle in PRODUCT.md, not repeated here.)\n\n**2. Clear hierarchy (主次分明).** One focus per screen. Primary and secondary are separated by contrast, using any of size, weight, space and colour, but the primary is always big and everything else gives way to it. Button count is not capped, as long as one thing on each screen is seen first. Apps on Google Play always come first and larger; unreleased apps are plainly secondary. Test: blur a screenshot until the words go; where the eye lands first must be that screen's focus.\n\n**3. Tailor-made (量身打造).** Material comes from three places: the product itself (launcher-icon accent, real screenshots, real interactions), the product's domain (maps and coordinates for GPS-Go, paper and dot grid for Paperdot, networks and signals for PingDeck), and the studio's story (燕儿, the swallow, nest-building, Ride the Wind). The shared base decides how things work: navigation, type, buttons, cards and greys are common to every site. Each site decides what it shows: accent, signature element, illustration and demos. Two tests, both required: with the logo and name removed, the screen would look wrong on another app's site; and every page has at least one element only this product could make.\n\n**4. Restraint (克制).** Restraint governs colour and decoration. Colour: one accent per site, everything else neutral grey, never a second colour for looks. Decoration: nothing that carries no information, such as background grids, glows or icon clutter. Two things are exempt and may be big and rich: each site's signature element (the studio's swallow sky, a product's defining demo) and the product itself (real screenshots and demos). Each site may also use one piece of purely atmospheric domain material (say, Paperdot's dot-grid paper), never behind body text.",
+    "overview": "A tidy bench where a few small tools are made with care. The surfaces are cool, near-neutral greys and white sheets; type is Inter, set tight and heavy for headings and calm for reading; labels are typed in IBM Plex Mono like notes pinned to the bench. Restraint is the craft: most of every page is ink on grey, and the one thing that carries colour is the site's own accent.\n\nEvery page on yanerapps.com shares this base (`src/lib/ui/global.css`). The studio and each app site differ only in their accent: vermilion for the studio, the launcher icon's pin green for GPS-Go. The studio adds two signatures of its own: the swallow taking off from an eave into a clear sky, drawn in code, and the motto \"Ride the Wind\" set in IBM Plex Serif italic.\n\nBoth themes are first-class. Light is the base; dark is a near-black night bench with the same structure, and a manual choice carries across the studio and app pages.\n\n### Design Principles\n\nFour principles govern the studio and every product site, set with the user on 2026-10-31. They are ranked: when two conflict, the earlier one wins.\n\n**1. Meets expectations (符合预期).** Interaction follows convention; expression may be new. Navigation, links, buttons and footers work the way visitors already know. A product site's screenshots, colour and wording match the app itself. Moving between the studio and a product site, visitors always feel they are on the same family's site. Novelty belongs only where it cannot get in the way of use: illustration, motion, typographic character. (Truth of claims is a product principle in PRODUCT.md, not repeated here.)\n\n**2. Clear hierarchy (主次分明).** One focus per screen. Primary and secondary are separated by contrast, using any of size, weight, space and colour, but the primary is always big and everything else gives way to it. Button count is not capped, as long as one thing on each screen is seen first. Apps on Google Play always come first and larger; unreleased apps are plainly secondary. Test: blur a screenshot until the words go; where the eye lands first must be that screen's focus.\n\n**3. Tailor-made (量身打造).** Material comes from three places: the product itself (launcher-icon accent, real screenshots, real interactions), the product's domain (maps and coordinates for GPS-Go, paper and dot grid for Paperdot, networks and signals for PingDeck), and the studio's story (燕儿, the swallow, nest-building, Ride the Wind). The shared base decides how things work: navigation, type, buttons, cards and greys are common to every site. Each site decides what it shows: accent, signature element, illustration and demos. Two tests, both required: with the logo and name removed, the screen would look wrong on another app's site; and every page has at least one element only this product could make.\n\n**4. Restraint (克制).** Restraint governs colour and decoration. Colour: one accent per site, everything else neutral grey, never a second colour for looks. Decoration: nothing that carries no information, such as background grids, glows or icon clutter. Two things are exempt and may be big and rich: each site's signature element (the studio's swallow sky, a product's defining demo) and the product itself (real screenshots and demos). Each site may also use one piece of purely atmospheric domain material (say, Paperdot's dot-grid paper), never behind body text.",
     "keyCharacteristics": [
       "Cool neutral greys, white sheets, near-black ink; no warm paper.",
       "One accent per site, used for kickers, links, bullets, focus and the second line of the hero.",
@@ -590,7 +530,7 @@
       "**Don't** add a second accent colour to a site, or reuse one app's accent on another app's pages.",
       "**Don't** stack shadows or lift anything more than 1px on hover.",
       "**Don't** load three.js eagerly; the swallow is lazy-loaded.",
-      "**Don't** let drag-to-orbit or other heavy interaction into the sky; it only leans.",
+      "**Don't** let the sky take over scrolling or zoom; a drag only turns the shot.",
       "**Don't** invent a new way to navigate, link or press; novelty stays in illustration, motion and type.",
       "**Don't** add decoration that carries no information; a site gets at most one piece of atmospheric domain material, and never behind body text.",
       "**Don't** give an unreleased app the same size or position as an app on Google Play."

@@ -98,16 +98,21 @@ Product terms follow the app's strings (`app/src/main/res/values/strings.xml`) a
 
 ## Barn swallow
 
-The studio builds the bird in Three.js. The source files live in `src/studio/components/`.
+The bird, the eave and the sky are procedural three.js: WebGPU, with WebGL 2 as the fallback. The source files live in `src/studio/components/` and work in centimeters, x forward, y up, z to the bird's right.
 
-- `swallow-geometry.ts` defines body sections, individual feathers and wing skin weights.
-- `swallow-plumage.ts` shades the plumage and bends the outer tail feathers.
-- `swallow-model.ts` assembles and poses the rig. `swallow.ts` runs the camera, wind and playback.
-- `swallow-eaves.ts` builds the tiled roof. Both the claws and the tiles use the same surface height.
-- `swallow-flight.ts` controls the one-time departure and subsequent wingbeats and glides. The bird pushes off after about three seconds. Pausing or leaving the viewport stops the clock. Reduced motion shows the perch.
-- Open `/?wing` on the dev server to scrub through takeoff or inspect a frozen beat or camera angle. Run `node scripts/check-swallow-attachment.mjs` to check foot contact, wing seams, shoulder attachment, straight flight and banking.
+- `swallow-anatomy.ts` holds the body's shape, its colors and the scatter of contour feathers.
+- `swallow-flight.ts` is the film as a function of time: the rest on the eave, the push after about three seconds, then a loop of wingbeats and glides keyed from a reference video.
+- `swallow-rig.ts` turns a pose into one transform per wing and tail feather.
+- `swallow-feather.ts` is the feather's geometry and material. `swallow-bird.ts` assembles the bird, its head and its legs.
+- `swallow-perch.ts` gives the tile's crown to both the roof (`swallow-eaves.ts`) and the feet.
+- `swallow-sky.ts` draws the sky and its clouds, by day and, in the dark theme, by night.
+- `swallow.ts` runs the camera, the light and playback. A frame adds up several sub-frames spread over the shutter time, which gives motion blur and anti-aliasing together. A slow machine steps down in resolution and sub-frames, and at the last step the film pauses.
 
-The home page shows a still until the live model renders. It also keeps the still if JavaScript or WebGL is unavailable. Regenerate the wide (1440 × 640), medium (960 × 640) and narrow (440 × 760) views in both themes after changing the bird, its colours or the framing. The render script needs Google Chrome and `cwebp`.
+`SwallowSky.astro` marks two boxes: `.sky`, which the canvas fills, and `.perch`, the space the layout leaves for the bird. Behind the page's words the sky fades into the page color inside the shader, so the bird itself stays clear. Dragging turns the shot once the eave is out of view. Pausing or leaving the viewport stops the clock. Reduced motion shows the perch.
+
+`npm test` checks that the pose never jumps, from the perch through the loop's seam, and that the wings mirror each other.
+
+The home page shows a still of the perch until the live model renders, and keeps it if JavaScript or the GPU is unavailable. Regenerate the stills (wide, medium and narrow in both themes, and the stamp in the contact section) after changing the bird, the sky or the hero's layout. The render script needs Google Chrome and `cwebp`.
 
 1. Run `npm run build` and `npm run preview -- --port 4322`.
 2. In another terminal, run `npm run sky-poster -- http://localhost:4322`.

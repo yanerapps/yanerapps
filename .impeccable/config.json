@@ -130,24 +130,6 @@
         "reason": "opaque stop of the grid's mask-image, not a painted colour"
       },
       {
-        "rule": "design-system-color",
-        "value": "*",
-        "files": [
-          "src/studio/components/swallow-debug.ts"
-        ],
-        "createdAt": "2026-11-01T01:01:17.848Z",
-        "reason": "dev-only slider panel behind import.meta.env.DEV and ?wing; never ships"
-      },
-      {
-        "rule": "design-system-radius",
-        "value": "*",
-        "files": [
-          "src/studio/components/swallow-debug.ts"
-        ],
-        "createdAt": "2026-11-01T01:01:17.868Z",
-        "reason": "dev-only slider panel behind import.meta.env.DEV and ?wing; never ships"
-      },
-      {
         "rule": "gradient-text",
         "value": "*",
         "files": [

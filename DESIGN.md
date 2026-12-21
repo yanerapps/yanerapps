@@ -22,10 +22,6 @@ colors:
   night-ink: '#f4f5f7'
   night-ink-muted: '#a0a6b0'
   night-ink-dim: '#868c96'
-  sky-top: '#9dbdd0'
-  sky-mid: '#bfd3dc'
-  sky-bottom: '#e2e9e5'
-  swallow-back: '#283b54'
 typography:
   display:
     fontFamily: "'Inter Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif"
@@ -152,7 +148,7 @@ components:
 
 A tidy bench where a few small tools are made with care. The surfaces are cool, near-neutral greys and white sheets; type is Inter, set tight and heavy for headings and calm for reading; labels are typed in IBM Plex Mono like notes pinned to the bench. Restraint is the craft: most of every page is ink on grey, and the one thing that carries colour is the site's own accent.
 
-Every page on yanerapps.com shares this base (`src/lib/ui/global.css`). The studio and each app site differ only in their accent: vermilion for the studio, the launcher icon's pin green for GPS-Go. The studio adds two signatures of its own: the swallow flying in a muted sky, drawn in code, and the motto "Ride the Wind" set in IBM Plex Serif italic.
+Every page on yanerapps.com shares this base (`src/lib/ui/global.css`). The studio and each app site differ only in their accent: vermilion for the studio, the launcher icon's pin green for GPS-Go. The studio adds two signatures of its own: the swallow taking off from an eave into a clear sky, drawn in code, and the motto "Ride the Wind" set in IBM Plex Serif italic.
 
 Both themes are first-class. Light is the base; dark is a near-black night bench with the same structure, and a manual choice carries across the studio and app pages.
 
@@ -200,7 +196,7 @@ A cool, almost colourless workshop with a single signed accent per site.
 
 ### Tertiary
 
-- **The swallow's sky** (`sky-top`, `sky-mid`, `sky-bottom`): a muted print-like blue washing out toward the page; dark mode turns it to dusk indigo. The bird is navy-backed (`swallow-back`) with a white belly and a rust face. These belong to the studio's sky only.
+- **The swallow's sky**: a clear morning blue with sunlit clouds, paling into the page behind the words; dark mode turns it to a moonlit night. The bird is steel blue above with a cream belly and a rust throat and forehead; the eave is slate tile over a red fascia. These colors live in the 3D scene (`src/studio/components/swallow-*.ts`), not in the tokens, and belong to the studio's sky only.
 
 ### Named Rules
 
@@ -286,7 +282,7 @@ Sheet-white rows listing each app on privacy and support overviews: name in ink,
 
 ### Swallow Sky
 
-The studio's signature: a lazy-loaded three.js barn swallow gliding in a muted blue sky, inscribed "Ride the Wind" in the top-right corner. Flat unlit colour, mostly gliding with occasional wingbeats and gusts; a slow camera arc alternates two oblique views and leans a little after the pointer. Reduced motion shows a still glide pose. A still of that pose (`public/sky/`, 4:3 wide and 16:10 once the hero stacks, light and dark) holds the sky until three.js draws, then crossfades away over 0.6s; it stays when JavaScript, the download or WebGL fails.
+The studio's signature: a lazy-loaded three.js barn swallow over the whole first screen. It rests on the corner of a tiled eave, looks round, pushes off after about three seconds and flies on through the clouds in bouts of wingbeats and glides, lit by one sun, with real motion blur. The camera pulls back with the take-off, then swings slowly round the bird; dragging turns the shot, and vertical swipes and the wheel always scroll the page. A pause button stops the film. Reduced motion shows the perch. A still of the perch (`public/sky/`, three shapes, light and dark) holds the sky until three.js draws, then crossfades over 0.6s; it stays when JavaScript, the download or the GPU fails.
 
 ## Do's and Don'ts
 
@@ -306,7 +302,7 @@ The studio's signature: a lazy-loaded three.js barn swallow gliding in a muted b
 - **Don't** add a second accent colour to a site, or reuse one app's accent on another app's pages.
 - **Don't** stack shadows or lift anything more than 1px on hover.
 - **Don't** load three.js eagerly; the swallow is lazy-loaded.
-- **Don't** let drag-to-orbit or other heavy interaction into the sky; it only leans.
+- **Don't** let the sky take over scrolling or zoom; a drag only turns the shot.
 - **Don't** invent a new way to navigate, link or press; novelty stays in illustration, motion and type.
 - **Don't** add decoration that carries no information; a site gets at most one piece of atmospheric domain material, and never behind body text.
 - **Don't** give an unreleased app the same size or position as an app on Google Play.
