@@ -26,6 +26,7 @@ const { smoothstep, lerp } = MathUtils;
 export const WING = {
   beat: 0.266, // seconds per wingbeat; a real swallow is ~2x faster, too quick to read
   downstroke: 0.58, // share of each beat spent on the power stroke; the recovery is quicker
+  hold: 0, // share of each beat the arm waits at the top while the hand and tip catch up and spread
   flap: 0.63, // up-and-down amplitude at the shoulder
   dihedral: 0.1, // wings raised this much in the glide
   lead: 0.4, // the back-sweep runs a little ahead of the up-and-down, peaking at the bottom of the stroke
@@ -58,11 +59,15 @@ export const WING = {
   rootOffsetX: 0, // live offsets for the distributed flight-feather attachment line
   rootOffsetZ: 0,
 };
-/** Stroke angle for a beat position: 0 at the top, π at the bottom, the downstroke taking WING.downstroke of the cycle. */
+/**
+ * Stroke angle for a beat position: 0 at the top, π at the bottom. The downstroke takes
+ * WING.downstroke of the cycle, the recovery follows, and WING.hold of it is spent back at the top.
+ */
 function phase(beat: number) {
   const d = WING.downstroke;
+  const up = Math.max(0.05, 1 - d - WING.hold);
   const c = beat - Math.floor(beat);
-  return c < d ? (Math.PI * c) / d : Math.PI + (Math.PI * (c - d)) / (1 - d);
+  return c < d ? (Math.PI * c) / d : Math.PI + Math.PI * Math.min(1, (c - d) / up);
 }
 
 function face(bird: Group) {

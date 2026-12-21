@@ -24,7 +24,8 @@ const GROUPS: [string, Row[]][] = [
     'Timing',
     [
       ['beat', 'seconds / beat', 0.12, 0.7, 0.01],
-      ['downstroke', 'downstroke share', 0.4, 0.75, 0.01],
+      ['downstroke', 'downstroke share', 0.25, 0.75, 0.01],
+      ['hold', '顶点停顿 (0 = 关)', 0, 0.35, 0.01],
       ['always', 'flap continuously'],
       ['freeze', 'freeze at phase'],
       ['phase', 'phase (0 top → 1)', 0, 1, 0.01],
@@ -94,7 +95,7 @@ const GROUPS: [string, Row[]][] = [
     ],
   ],
 ];
-const STUDY: Partial<Params> = { tuck: 0.28 };
+const STUDY: Partial<Params> = { tuck: 0.28, downstroke: 0.36, hold: 0.2 };
 const FORM: Key[] = ['wedgeReach', 'wedgeRoot', 'rootOffsetX', 'rootOffsetZ'];
 
 export function mountWingDebug(wing: typeof WING, camera: typeof CAMERA, repaint: () => void) {
