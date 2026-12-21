@@ -234,8 +234,9 @@ void main(){
     float white=1.-smoothstep(wedgeReach-.1,wedgeReach+.12,vP.z/1.35+
       max(0.,-vP.x)*wedgeRoot*2.);
     white*=1.-smoothstep(.178,.29,-vP.x);
-    // Only the face turned down is pale. From above, an under covert that shows past the upper ones stays dark.
-    pale=layer>0.||gl_FrontFacing?0.:white*(1.-shut);
+    // The face turned down is pale, and so is the upper face short of its tip: from ahead it shows under the
+    // pale leading edge. From above, the tip of an under covert that shows past the upper ones stays dark.
+    pale=layer>0.?0.:white*(1.-shut)*(gl_FrontFacing?1.-smoothstep(.6,.9,t):1.);
     c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):back*.76;
     c=mix(c*shadow,lining*(.9+.1*shadow),pale);
     c=mix(c,back*(.41+.39*covert/3.)*shadow,layer<0.?shut:closed);
