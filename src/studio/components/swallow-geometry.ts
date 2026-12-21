@@ -53,9 +53,10 @@ export function loft(part: 'body' | 'bill' | 'jaw') {
   const body = part === 'body';
   const sections = body ? trunk : part === 'bill' ? culmen : mandible;
   const mesh = new Surface();
+  // The bill is a few dozen pixels long even at the perch: it needs far fewer faces than the body.
   mesh.grid(
-    (sections.length - 1) * 5,
-    body ? 64 : 24,
+    (sections.length - 1) * (body ? 5 : 3),
+    body ? 64 : 12,
     (t, u) => {
       const f = t * (sections.length - 1),
         i = Math.floor(f),
