@@ -98,6 +98,7 @@ const GROUPS: [string, Row[]][] = [
       ['wedgeReach', 'white wedge reach', 0.2, 0.95, 0.01],
       ['wedgeRoot', 'white wedge root gap', 0, 0.9, 0.01],
       ['relief', '羽毛凹凸 (0 = 平涂)', 0, 3, 0.05],
+      ['fluff', '轮廓羽尖 (0 = 关)', 0, 3, 0.05],
       ['rootOffsetX', 'feather root offset x', -0.08, 0.08, 0.005],
       ['rootOffsetZ', 'feather root offset z', -0.08, 0.08, 0.005],
     ],
@@ -114,7 +115,7 @@ const STUDY: Partial<Params> = {
   nod: 0.07,
   fan: 0.14,
 };
-const FORM: Key[] = ['wedgeReach', 'wedgeRoot', 'relief', 'rootOffsetX', 'rootOffsetZ'];
+const FORM: Key[] = ['wedgeReach', 'wedgeRoot', 'relief', 'fluff', 'rootOffsetX', 'rootOffsetZ'];
 
 export function mountWingDebug(wing: typeof WING, camera: typeof CAMERA, repaint: () => void) {
   // Accessors route controls to the two live objects without duplicating their state.

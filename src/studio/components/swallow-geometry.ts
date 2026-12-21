@@ -104,6 +104,100 @@ export function loft(part: 'body' | 'bill' | 'jaw') {
   return mesh.geometry();
 }
 
+// Small feathers that lie on the trunk with their tips raised, so its outline is feathered instead of
+// a clean curve. They stand along the back and under the breast and belly, the two lines a side view
+// shows. Each vertex also records the surface point beneath it (`skin`), which is what gets painted:
+// a tuft carries exactly the plumage it covers.
+export function tuftGeometry() {
+  let seed = 7;
+  const random = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+  const point = (t: number, u: number) => new Vector3(...trunkAt(MathUtils.clamp(t, 0, 1), u));
+  const positions: number[] = [],
+    skins: number[] = [],
+    normals: number[] = [],
+    uvs: number[] = [],
+    indices: number[] = [];
+  function lay(t: number, u: number, length: number, width: number, lift: number) {
+    const e = 1e-3;
+    const here = point(t, u);
+    const along = point(t - e, u).sub(here),
+      around = point(t, u + e).sub(here);
+    const normal = around.clone().cross(along).normalize();
+    // Out from the spine, whichever way the two tangents happened to wind.
+    if (normal.dot(new Vector3(0, here.y - point(t, 0.25).y, here.z)) < 0) normal.negate();
+    const dt = (length * e) / along.length(),
+      du = (0.5 * width * e) / around.length();
+    const start = positions.length / 3;
+    // Base tucked under the surface, a broad middle, one tip: three triangles.
+    for (const [back, across, raise] of [
+      [0, -1, -0.3],
+      [0, 1, -0.3],
+      [0.55, -0.85, 0.5],
+      [0.55, 0.85, 0.5],
+      [1, 0, 1],
+    ] as const) {
+      const tt = t - dt * back,
+        uu = u + du * across;
+      const on = point(tt, uu);
+      skins.push(on.x, on.y, on.z);
+      on.addScaledVector(normal, lift * raise);
+      positions.push(on.x, on.y, on.z);
+      normals.push(normal.x, normal.y, normal.z);
+      // The plumage is mirrored about the spine, so a tuft that straddles it reflects instead of wrapping.
+      uvs.push(tt, uu < 0 ? -uu : uu > 1 ? 2 - uu : uu);
+    }
+    indices.push(
+      start,
+      start + 1,
+      start + 2,
+      start + 1,
+      start + 3,
+      start + 2,
+      start + 2,
+      start + 3,
+      start + 4,
+    );
+  }
+  // Rows a feather apart along the body, staggered; `band` is the half-width of each strip in turns.
+  const rows = 34;
+  for (let row = 0; row < rows; row++) {
+    const t = 0.1 + (0.62 * (row + 0.5)) / rows;
+    const x = trunkAt(t, 0)[0];
+    // Back: sleek, from the rump to the nape and no further (the head is smooth), narrow enough to
+    // stay clear of the wing roots.
+    if (x < 0.27)
+      for (let k = -2; k <= 2; k++) {
+        const u = (k + (row % 2 ? 0.5 : 0) + 0.4 * (random() - 0.5)) * 0.03;
+        if (Math.abs(u) < 0.075)
+          lay(t + 0.006 * random(), u, 0.042, 0.03, 0.0055 + 0.003 * random());
+      }
+    // Underside: looser, deepest on the breast, from the vent forward to the collar, and short of
+    // the flanks the folded wings lie on.
+    if (x < 0.2)
+      for (let k = -4; k <= 4; k++) {
+        const u = 0.5 + (k + (row % 2 ? 0.5 : 0) + 0.4 * (random() - 0.5)) * 0.031;
+        const loose = 0.009 + 0.004 * smoothstep(x, -0.3, 0.1) + 0.004 * random();
+        lay(t + 0.006 * random(), u, 0.046, 0.034, loose);
+      }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  g.setAttribute('skin', new Float32BufferAttribute(skins, 3));
+  g.setAttribute('normal', new Float32BufferAttribute(normals, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
+  g.setAttribute(
+    'plume',
+    new Float32BufferAttribute(new Float32Array((positions.length / 3) * 2), 2),
+  );
+  g.setIndex(indices);
+  return g;
+}
+
 // One indexed buffer per moving part. Vanes keep their own continuous UVs
 // and layer number, even where a primary overlaps the next one.
 type Vertex = [

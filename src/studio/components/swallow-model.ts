@@ -14,7 +14,15 @@ import {
   TubeGeometry,
   Vector3,
 } from 'three';
-import { loft, tailGeometry, wingGeometry, HAND, ROOT, WRIST } from './swallow-geometry.ts';
+import {
+  loft,
+  tailGeometry,
+  tuftGeometry,
+  wingGeometry,
+  HAND,
+  ROOT,
+  WRIST,
+} from './swallow-geometry.ts';
 import { plumage } from './swallow-plumage.ts';
 
 import { PERCH_X, tileHeight } from './swallow-eaves.ts';
@@ -63,6 +71,7 @@ export const WING = {
   phase: 0.3,
   wedgeReach: 0.49, // covert wedge: how far out along the leading edge it reaches
   wedgeRoot: 0.61, // and the chord fraction it leaves uncovered at the root
+  fluff: 1, // how far the feather tips along the back and the underside stand out of the outline; 0 removes them
   relief: 1, // how far the feathers stand out of the surface under the light; 0 paints them flat
   rootOffsetX: 0, // live offsets for the distributed flight-feather attachment line
   rootOffsetZ: 0,
@@ -195,8 +204,9 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
   bird.rotation.order = 'YZX';
   const paint = plumage(lightDirection);
   const body = new Mesh(loft('body'), paint.body);
+  const tufts = new Mesh(tuftGeometry(), paint.tufts);
   const setFeet = legs(bird);
-  bird.add(body);
+  bird.add(body, tufts);
   const { gaze, eyes } = face(bird);
   const tail = new Group();
   tail.position.set(-0.31, 0.015, 0);
@@ -235,6 +245,7 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
 
   function update(css: (key: string) => string) {
     paint.update(css, WING);
+    tufts.visible = WING.fluff > 0;
     if (offsetX === WING.rootOffsetX && offsetZ === WING.rootOffsetZ) return;
     vanes.dispose();
     vanes = wingGeometry(WING);

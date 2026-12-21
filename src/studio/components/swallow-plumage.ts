@@ -50,10 +50,18 @@ uniform mat3 gaze;
 attribute vec2 plume;
 uniform vec2 tailBend;
 uniform float splay;
+#ifdef TUFT
+  attribute vec3 skin;
+  uniform float fluff;
+#endif
 varying vec3 vN, vEye, vP;
 varying vec2 vUV, vPlume;
 void main(){
   vP=position;
+  #ifdef TUFT
+    // Painted as the surface it lies on, raised from it by the fluff amount.
+    vP=skin;
+  #endif
   vUV=uv;
   vPlume=plume;
   #include <morphinstance_vertex>
@@ -74,11 +82,14 @@ void main(){
   }
   #include <morphtarget_vertex>
   #include <skinning_vertex>
+  #ifdef TUFT
+    transformed=skin+(position-skin)*fluff;
+  #endif
   #ifdef TORSO
     // Blend through the neck to the same transform as the eyes and bill.
     vec3 joint=vec3(.265,.047,0.);
     float turn=smoothstep(.142,.339,position.x);
-    transformed=mix(position,joint+gaze*(position-joint),turn);
+    transformed=mix(transformed,joint+gaze*(transformed-joint),turn);
     vN=normalMatrix*mix(normal,gaze*normal,turn);
   #endif
   // The long outer rectrices bend progressively beyond the short fan.
@@ -290,6 +301,7 @@ export function plumage(lightDirection: { value: Vector3 }) {
     wedgeReach: { value: 0 },
     wedgeRoot: { value: 0 },
     relief: { value: 1 },
+    fluff: { value: 1 },
   };
   return {
     tailBend,
@@ -304,6 +316,14 @@ export function plumage(lightDirection: { value: Vector3 }) {
       vertexShader,
       fragmentShader: bodyShader,
     }),
+    /** The trunk's shader on raised feather tips; see tuftGeometry. */
+    tufts: new ShaderMaterial({
+      defines: { TORSO: 1, TUFT: 1 },
+      uniforms,
+      vertexShader,
+      fragmentShader: bodyShader,
+      side: DoubleSide,
+    }),
     feathers: new ShaderMaterial({
       uniforms,
       vertexShader,
@@ -312,12 +332,13 @@ export function plumage(lightDirection: { value: Vector3 }) {
     }),
     update(
       css: (name: string) => string,
-      wing: { wedgeReach: number; wedgeRoot: number; relief: number },
+      wing: { wedgeReach: number; wedgeRoot: number; relief: number; fluff: number },
     ) {
       for (const [key, color] of Object.entries(colors)) color.value.set(css('--swallow-' + key));
       uniforms.wedgeReach.value = wing.wedgeReach;
       uniforms.wedgeRoot.value = wing.wedgeRoot;
       uniforms.relief.value = wing.relief;
+      uniforms.fluff.value = wing.fluff;
     },
   };
 }
