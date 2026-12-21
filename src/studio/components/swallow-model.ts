@@ -63,6 +63,7 @@ export const WING = {
   phase: 0.3,
   wedgeReach: 0.49, // covert wedge: how far out along the leading edge it reaches
   wedgeRoot: 0.61, // and the chord fraction it leaves uncovered at the root
+  relief: 1, // how far the feathers stand out of the surface under the light; 0 paints them flat
   rootOffsetX: 0, // live offsets for the distributed flight-feather attachment line
   rootOffsetZ: 0,
 };

@@ -5,6 +5,7 @@ import { Color, DoubleSide, ShaderMaterial, Matrix3, Vector2, Vector3 } from 'th
 const paint = /* glsl */ `
 uniform vec3 back, belly, face, gloss, sheen, rib;
 uniform vec3 lightDirection;
+uniform float relief;
 varying vec3 vN, vEye, vP;
 varying vec2 vUV, vPlume;
 float hash(vec2 point) {
@@ -22,6 +23,16 @@ float grain(vec2 p){
 float edge(float x) {
   float w=max(.0005,fwidth(x)*.68);
   return smoothstep(-w,w,x);
+}
+// A feather is a shingle: a steep face where it lies over the one behind, then a long slope to its tip.
+float shingle(float lap){ return smoothstep(0.,.2,lap)*(1.-lap); }
+// Tilts the normal by a height field, in body lengths, from its screen-space slope. No tangents needed.
+vec3 emboss(vec3 n, float height) {
+  vec3 dx=dFdx(-vEye), dy=dFdy(-vEye);
+  vec3 r1=cross(dy,n), r2=cross(n,dx);
+  float det=dot(dx,r1);
+  height*=relief;
+  return normalize(abs(det)*n-sign(det)*(dFdx(height)*r1+dFdy(height)*r2));
 }
 vec3 lit(vec3 c, vec3 n, float blue) {
   vec3 eye=normalize(vEye);
@@ -144,6 +155,9 @@ void main(){
   c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-mix(.32,.18,cream)*seam+.08*vane;
   float shoulder=exp(-16.*(x-.063)*(x-.063))*smoothstep(.06,.15,abs(vP.z));
   c*=1.-.37*shoulder*(1.-cream)*(1.-.7*mantle);
+  // The contour feathers stand proud of each other; the down of the belly lies softer, and the
+  // small feathers of the head lie close.
+  n=emboss(n,(.0034*shingle(lap)*mix(1.,.55,cream)*(1.-.65*smoothstep(.2,.38,x))+.0009*down)*scaleDetail);
   gl_FragColor=vec4(lit(c,n,(1.-cream)*(1.-rust)*(.45+.55*mantle)),1.);
   #include <colorspace_fragment>
 }
@@ -164,6 +178,8 @@ void main(){
   float edgeFade=smoothstep(.57,1.,a);
   float variation=1.+.23*seed+.29*brush+.31*barbs;
   float iridescence=0.;
+  // Barbs give each vane a faint grain; the shaft stands a little proud of it.
+  float height=.0007*brush+.0011*shaft;
   // The pale wing lining is the same warm down as the belly, with the same brush marks.
   vec2 p=vec2(vP.x*19.,vP.z*30.);
   float mottle=grain(p*vec2(1.8,2.9));
@@ -195,6 +211,7 @@ void main(){
     float lap=fract(contour), fine=(1.-smoothstep(.26,.95,fwidth(contour)))*mix(.35,1.,max(shoulder,closed));
     variation=1.+.33*grain(vP.xz*vec2(140.,48.))
       -.28*(1.-smoothstep(.02,.19,lap))*fine+.08*smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*fine;
+    height=.003*shingle(lap)*fine;
   } else if(layer>3.5) {
     // One oval window on each inner web, so the fanned tail shows a row of separate spots.
     // Seen from either side, it lies on the web the neighbouring feather leaves uncovered.
@@ -240,6 +257,9 @@ void main(){
     float fringe=pow(max(0.,1.-a),3.)*.08;
     c+=closed*(1.-pale)*(fringe+.095*brush+.17*pow(t,8.))*gloss;
   }
+  // The lining is laid in the same small shingles as the belly.
+  height=mix(height,.0019*shingle(fract(overlap))*(1.-smoothstep(.26,.95,fwidth(overlap))),pale);
+  n=emboss(n,height);
   gl_FragColor=vec4(lit(c*mix(variation,1.+.1*seed,pale),n,iridescence),1.);
   #include <colorspace_fragment>
 }
@@ -269,6 +289,7 @@ export function plumage(lightDirection: { value: Vector3 }) {
     lightDirection,
     wedgeReach: { value: 0 },
     wedgeRoot: { value: 0 },
+    relief: { value: 1 },
   };
   return {
     tailBend,
@@ -289,10 +310,14 @@ export function plumage(lightDirection: { value: Vector3 }) {
       fragmentShader: featherShader,
       side: DoubleSide,
     }),
-    update(css: (name: string) => string, wing: { wedgeReach: number; wedgeRoot: number }) {
+    update(
+      css: (name: string) => string,
+      wing: { wedgeReach: number; wedgeRoot: number; relief: number },
+    ) {
       for (const [key, color] of Object.entries(colors)) color.value.set(css('--swallow-' + key));
       uniforms.wedgeReach.value = wing.wedgeReach;
       uniforms.wedgeRoot.value = wing.wedgeRoot;
+      uniforms.relief.value = wing.relief;
     },
   };
 }
