@@ -5,6 +5,17 @@ import SwallowSky from '../studio/components/SwallowSky.astro';
 import AppShowcase from '../studio/components/AppShowcase.astro';
 import '../studio/styles/studio.css';
 import { publishedApps, mailto, studio } from '../apps/registry';
+
+// Who runs the site, for search engines. Studio details only: the family behind it stays off the site.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: studio.name,
+  url: studio.url,
+  logo: new URL('/favicon.svg', studio.url).href,
+  email: studio.email,
+  slogan: 'Ride the Wind',
+};
 ---
 
 <Shell
@@ -17,6 +28,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     <link rel="stylesheet" href="/fonts/studio/font.css" />
     <link rel="preload" href="/fonts/studio/anybody.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/sky/clouds.webp" as="image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
   <a class="skip-link" href="#apps">Skip to apps</a>
   <main id="main">
