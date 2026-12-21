@@ -169,6 +169,12 @@ export function mount(el: HTMLElement) {
     camera.updateMatrixWorld();
     lightDirection.value.copy(worldLight).transformDirection(camera.matrixWorldInverse);
   }
+  function draw(dt: number) {
+    const time = CAMERA.previewTime >= 0 ? CAMERA.previewTime : reduced ? 0 : elapsed;
+    compose(time, dt);
+    renderer.render(scene, camera);
+    dirty = false;
+  }
   function frame(now: number) {
     raf = 0;
     if (!visible) return;
@@ -178,10 +184,7 @@ export function mount(el: HTMLElement) {
     const playing = !paused && !reduced && CAMERA.previewTime < 0;
     if (playing && 'live' in el.dataset) elapsed += dt;
     if (playing || dirty) {
-      const time = CAMERA.previewTime >= 0 ? CAMERA.previewTime : reduced ? 0 : elapsed;
-      compose(time, playing ? dt : 0);
-      renderer.render(scene, camera);
-      dirty = false;
+      draw(playing ? dt : 0);
       if (failed) return;
       if (!('live' in el.dataset)) {
         el.dataset.live = '';
@@ -246,7 +249,9 @@ export function mount(el: HTMLElement) {
     camera.zoom = Math.min(0.89, camera.aspect / 1.13);
     camera.filmOffset = -1.15;
     camera.updateProjectionMatrix();
-    dirty = true;
+    // setSize clears the canvas. Redraw now, before this frame paints, so a resize never shows a blank frame.
+    if (visible && !failed && 'live' in el.dataset && !renderer.getContext().isContextLost()) draw(0);
+    else dirty = true;
     requestFrame();
   }
   resize();
