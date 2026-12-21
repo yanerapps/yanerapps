@@ -29,6 +29,9 @@ export const WING = {
   hold: 0, // share of each beat the arm waits at the top while the hand and tip catch up and spread
   flap: 0.63, // up-and-down amplitude at the shoulder
   dihedral: 0.1, // wings raised this much in the glide
+  linger: 0, // the last stroke of a bout waits at the bottom before rising into the glide; 0 to 1
+  overshoot: 0, // the wings rise this far past the glide's dihedral as a bout ends
+  settle: 0.45, // and sink back to it with this time constant, in seconds
   lead: 0.4, // the back-sweep runs a little ahead of the up-and-down, peaking at the bottom of the stroke
   sweepRoot: 0.3, // back-sweep through the power stroke, per section
   sweepMid: 0.12,
@@ -239,13 +242,31 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
   }
   // From the perch the arm lifts first and the wrist unfurls last.
   // Once airborne, each joint trails its parent through the recovery.
-  function pose(beat: number, gust: number, t: number, beats: number, shot: Departure) {
+  function pose(
+    beat: number,
+    gust: number,
+    t: number,
+    beats: number,
+    glide: number,
+    shot: Departure,
+  ) {
     const { open, clear, retract, crouch, push, track, seconds } = shot;
     paint.closed.value = 1 - open;
     const W = WING;
     const launch = t < FIRST_STROKE + W.beat;
     const total = W.always || W.freeze ? Infinity : beats;
     const active = beat >= 0 && beat < total;
+    // Entering the glide: the recovery of the last stroke starts late, so the wings hang at the bottom.
+    const last = beat - (total - 1);
+    if (W.linger && active && last > W.downstroke) {
+      const rest = 1 - W.downstroke;
+      beat = total - rest + rest * ((last - W.downstroke) / rest) ** (1 + 3 * W.linger);
+    }
+    // Then they swing up past the glide's dihedral and sink back to it.
+    const swung =
+      W.overshoot *
+      (active ? 1 - smoothstep(total - beat, 0, 0.74) : 1) *
+      Math.exp(-glide / W.settle);
     const env = active
       ? Math.min(launch ? 1 : smoothstep(beat, 0, 0.58), smoothstep(total - beat, 0, 0.74))
       : 0;
@@ -261,7 +282,7 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
     const bank = track * (0.115 * Math.sin(seconds * 1.29) + gust * 0.145 * Math.sin(t * 4.2));
     const amplitude = W.flap + 0.14 * (1 - track);
     const lift =
-      open * (W.dihedral + amplitude * env * Math.cos(arm)) +
+      open * (W.dihedral + amplitude * env * Math.cos(arm) + swung) +
       // Raise the wings into a shallow V when gliding in profile.
       clear * lerp(0.292, 0.112, env) +
       0.055 * track * Math.sin(seconds * 2.35);

@@ -120,7 +120,7 @@ export function mount(el: HTMLElement) {
       : WING.always && track === 1
         ? seconds / WING.beat
         : cycle.beat;
-    pose(beat, gust, t, cycle.count, shot);
+    pose(beat, gust, t, cycle.count, cycle.glide, shot);
     el.toggleAttribute('data-airborne', seconds > 0);
     // The clouds stream past at their own depths. The page's fixed haze keeps the type legible.
     clouds.travel(advance, seconds);

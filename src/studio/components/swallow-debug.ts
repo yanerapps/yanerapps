@@ -36,6 +36,9 @@ const GROUPS: [string, Row[]][] = [
     [
       ['flap', 'flap amplitude', 0.2, 1.3, 0.01],
       ['dihedral', 'glide dihedral', -0.4, 0.6, 0.01],
+      ['linger', '入滑翔前低点停顿 (0 = 关)', 0, 1, 0.01],
+      ['overshoot', '入滑翔过冲 (0 = 关)', 0, 0.6, 0.01],
+      ['settle', '过冲回落时间 (秒)', 0.1, 1.5, 0.01],
       ['lead', 'fore-aft phase lead', 0, 1.6, 0.01],
     ],
   ],
@@ -95,7 +98,13 @@ const GROUPS: [string, Row[]][] = [
     ],
   ],
 ];
-const STUDY: Partial<Params> = { tuck: 0.28, downstroke: 0.36, hold: 0.2 };
+const STUDY: Partial<Params> = {
+  tuck: 0.28,
+  downstroke: 0.36,
+  hold: 0.2,
+  linger: 0.5,
+  overshoot: 0.22,
+};
 const FORM: Key[] = ['wedgeReach', 'wedgeRoot', 'rootOffsetX', 'rootOffsetZ'];
 
 export function mountWingDebug(wing: typeof WING, camera: typeof CAMERA, repaint: () => void) {
