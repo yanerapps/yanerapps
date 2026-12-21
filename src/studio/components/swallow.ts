@@ -14,48 +14,19 @@ import {
 
 export { WING };
 
-// Bird space: x is forward (the beak), y is up, z is the right wing. The camera
-// moves between oblique underside and upper-side views with slow, eased arcs.
-// Painted barn-swallow livery uses restrained matte shading on the body and wings; the sky sits behind the transparent canvas.
+// Bird space: x points toward the bill, y up and z toward the near wing.
 const FOV = 24; // long lens: the near wing stays close to the far one in size, so the silhouette reads flat
 /** Reads an index the caller already keeps in range. */
 const at = <T>(list: readonly T[], i: number) => list[i] as T;
 // Camera angles are degrees: negative elevation looks up, positive elevation looks down.
 export const CAMERA = {
-  auto: true,
   previewTime: -1,
-  freeze: false,
-  phase: 0, // cycle position: 0 = underside, 0.5 = upper side with equal hold times
-  lowElevation: -32,
-  highElevation: 49,
-  lowAzimuth: 33,
-  highAzimuth: 30,
-  lowDistance: 7.14,
-  highDistance: 7.18,
-  lowHold: 3.8,
-  highHold: 2.6,
-  transition: 5.25, // seconds for each move; each view holds still between moves
+  drift: true,
+  elevation: 1,
+  azimuth: 25,
+  flightPitch: -23,
+  distance: 5.92,
 };
-
-/** Quintic easing starts and stops with zero velocity and acceleration. */
-const cinematicEase = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
-export function cameraView(progress: number, settings = CAMERA) {
-  const low = Math.max(0, settings.lowHold),
-    high = Math.max(0, settings.highHold);
-  const move = Math.max(0.1, settings.transition);
-  const duration = low + high + 2 * move;
-  const time = (((progress % 1) + 1) % 1) * duration;
-  let blend = 0;
-  if (time >= low && time < low + move) blend = cinematicEase((time - low) / move);
-  else if (time >= low + move && time < low + move + high) blend = 1;
-  else if (time >= low + move + high) blend = 1 - cinematicEase((time - low - move - high) / move);
-  return {
-    elevation: (lerp(settings.lowElevation, settings.highElevation, blend) * Math.PI) / 180,
-    azimuth: (lerp(settings.lowAzimuth, settings.highAzimuth, blend) * Math.PI) / 180,
-    distance: lerp(settings.lowDistance, settings.highDistance, blend),
-    duration,
-  };
-}
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export function mount(el: HTMLElement) {
@@ -99,8 +70,7 @@ export function mount(el: HTMLElement) {
   let raf = 0;
   let last = 0;
 
-  // A timed camera arc alternates two oblique views. Pointer/page lean is restrained
-  // during playback and disabled when a debug view is held for inspection.
+  // Pointer motion adds a small amount of parallax to the tracking shot.
   let aimX = 0; // pointer across the viewport, -1..1
   let aimY = 0;
   let leanX = 0; // eased
@@ -164,34 +134,31 @@ export function mount(el: HTMLElement) {
     // lens pulls back to admit the whole wingbeat. The roof stays behind.
     const pull = MathUtils.smoothstep(t, 2.734, 3.555);
     const launch = MathUtils.smoothstep(t, 3.02, 3.52) * (1 - track);
-    flight.rotation.z = 0.078 * track;
+    // Settle into a shallow dive after the feet clear the tile. Keep the
+    // head to the right and both wings visible throughout the glide.
+    const side = shot.clear;
+    flight.rotation.z = MathUtils.degToRad(CAMERA.flightPitch) * side;
     flight.position.set(
       0.105 * launch + 0.071 * track * Math.sin(seconds * 0.91),
       0.048 * launch + 0.03 * track * Math.sin(0.87 * seconds),
       0.045 * track * Math.sin(0.52 * seconds),
     );
-    const auto = CAMERA.auto && !CAMERA.freeze;
-    const view = cameraView(auto ? seconds / cameraView(0).duration : CAMERA.phase);
-    const drift = auto ? track : 0;
+    const drift = CAMERA.drift ? track : 0;
     const az =
-      lerp(0.38, 0.54, pull) * (1 - track) +
-      track * view.azimuth +
-      drift * (0.11 * Math.sin(seconds * 0.53) + 0.088 * leanX);
+      lerp(0.38, MathUtils.degToRad(CAMERA.azimuth), pull) +
+      drift * (0.032 * Math.sin(seconds * 0.53) + 0.04 * leanX);
     const elev =
-      lerp(0.056, -0.055, pull) * (1 - track) +
-      track * view.elevation +
-      drift * (0.052 * leanY + 0.059 * Math.sin(seconds * 0.68));
+      lerp(0.056, MathUtils.degToRad(CAMERA.elevation), side) +
+      drift * (0.026 * leanY + 0.023 * Math.sin(seconds * 0.68));
     const narrow = 1 - MathUtils.smoothstep(camera.aspect, 1, 1.82);
     const distance =
       lerp(3.22 + 1.28 * narrow, 6.98, pull) +
-      track * (view.distance - 6.98) +
+      track * (CAMERA.distance - 6.98) +
       drift * 0.1 * Math.sin(seconds * 1.23);
-    // The near wing projects below the breast from underneath, and
-    // above the back from overhead. Keep its arc clear of the type and dock.
+    // Allow for the upstroke under the title on wider screens.
     focus.set(
-      lerp(-0.035 - 0.186 * narrow, 0, pull),
-      lerp(-0.078, 0.189, pull) * (1 - track) +
-        lerp(-0.161, 0.042, MathUtils.smoothstep(elev, -0.55, 0.85)) * track,
+      lerp(-0.035 - 0.186 * narrow, -0.178, pull),
+      lerp(-0.078, 0.189, pull) + lerp(0.122, 0.035, narrow) * side,
       0,
     );
     camera.position
