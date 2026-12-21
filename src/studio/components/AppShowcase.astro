@@ -186,6 +186,9 @@ const short = (blurb: string) => blurb.replace(/,? for Android$/, '');
     letter-spacing: -.02em;
   }
   .lead .actions { max-width: 56%; margin-top: 26px; padding-top: 0; }
+  /* The pill only shows where the tile's link goes. Its hover lift lifts it above that link, so let
+     the pointer through: the hand cursor and the click both reach the link. */
+  .lead .ts-button { pointer-events: none; }
   .lead .play { font-size: 16px; }
   .lead .device { top: 12%; right: 5%; width: 38%; rotate: -5deg; }
 
