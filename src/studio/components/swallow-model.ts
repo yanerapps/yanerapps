@@ -33,12 +33,12 @@ const { smoothstep, lerp } = MathUtils;
 // these live; the values here are the shipped ones. Angles are radians, lags are in beats.
 export const WING = {
   beat: 0.266, // seconds per wingbeat; a real swallow is ~2x faster, too quick to read
-  downstroke: 0.58, // share of each beat spent on the power stroke; the recovery is quicker
-  hold: 0, // share of each beat the arm waits at the top while the hand and tip catch up and spread
+  downstroke: 0.36, // share of each beat spent on the power stroke: a quick beat down, a slower recovery
+  hold: 0.2, // share of each beat the arm waits at the top while the hand and tip catch up and spread
   flap: 0.63, // up-and-down amplitude at the shoulder
   dihedral: 0.1, // wings raised this much in the glide
-  linger: 0, // the last stroke of a bout waits at the bottom before rising into the glide; 0 to 1
-  overshoot: 0, // the wings rise this far past the glide's dihedral as a bout ends
+  linger: 0.5, // the last stroke of a bout waits at the bottom before rising into the glide; 0 to 1
+  overshoot: 0.22, // the wings rise this far past the glide's dihedral as a bout ends
   settle: 0.45, // and sink back to it with this time constant, in seconds
   lead: 0.4, // the back-sweep runs a little ahead of the up-and-down, peaking at the bottom of the stroke
   sweepRoot: 0.3, // back-sweep through the power stroke, per section
@@ -54,26 +54,26 @@ export const WING = {
   whipTip: 0.52,
   fold: 0.335, // a shallow hand fold on the recovery
   foldSweep: 0.14, // and a touch back
-  splay: 0, // the primaries fan apart by this much at the outermost feather through the power stroke
-  tuck: 0, // how far the whole wing folds toward its perched shape in mid-recovery; 0 leaves it spread
+  splay: 0.14, // the primaries fan apart by this much at the outermost feather through the power stroke
+  tuck: 0.28, // how far the whole wing folds toward its perched shape in mid-recovery; 0 leaves it spread
   twistRoot: 0.04, // leading edge pitched down through the power stroke, per section
   twistMid: 0.155,
   twistTip: 0.12,
   glideSweep: 1, // scales the resting sweep of the three sections
   feet: true, // show the feet tucked under the belly
   bob: 0.015, // body thrown up by each power stroke
-  sink: 0, // in a glide the body settles this far, in body lengths, and the next bout lifts it back
-  nod: 0, // the head lowers by this much while gliding
-  fan: 0, // and the tail spreads this much wider
+  sink: 0.03, // in a glide the body settles this far, in body lengths, and the next bout lifts it back
+  nod: 0.07, // the head lowers by this much while gliding
+  fan: 0.14, // and the tail spreads this much wider
   pitch: 0.03, // and nosed up
   always: false, // flap continuously instead of alternating with glides
   freeze: false, // hold the wing at `phase` of a beat
   phase: 0.3,
   wedgeReach: 0.49, // covert wedge: how far out along the leading edge it reaches
   wedgeRoot: 0.61, // and the chord fraction it leaves uncovered at the root
-  fluff: 1, // how far the feather tips along the back and the underside stand out of the outline; 0 removes them
-  unify: true, // one feather size curve and one set of edge, relief and grain rules; false paints each part its old way
-  relief: 1, // how far the feathers stand out of the surface under the light; 0 paints them flat
+  fluff: 2, // how far the feather tips along the back and the underside stand out of the outline; 0 removes them
+  unify: false, // one feather size curve and one set of edge, relief and grain rules; false paints each part its old way
+  relief: 0, // how far the feathers stand out of the surface under the light; 0 paints them flat
   rootOffsetX: 0, // live offsets for the distributed flight-feather attachment line
   rootOffsetZ: 0,
 };

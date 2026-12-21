@@ -105,17 +105,6 @@ const GROUPS: [string, Row[]][] = [
     ],
   ],
 ];
-const STUDY: Partial<Params> = {
-  tuck: 0.28,
-  downstroke: 0.36,
-  hold: 0.2,
-  linger: 0.5,
-  overshoot: 0.22,
-  splay: 0.14,
-  sink: 0.03,
-  nod: 0.07,
-  fan: 0.14,
-};
 const FORM: Key[] = [
   'wedgeReach',
   'wedgeRoot',
@@ -182,12 +171,6 @@ export function mountWingDebug(wing: typeof WING, camera: typeof CAMERA, repaint
   button('Copy JSON', () => navigator.clipboard.writeText(JSON.stringify(params, null, 2)));
   button('Reset', () => {
     Object.assign(params, defaults);
-    for (const key of inputs.keys()) show(key);
-    repaint();
-  });
-  // The wingbeat studied from a reference flight cycle, to compare against the shipped one (Reset).
-  button('参考动作', () => {
-    Object.assign(params, STUDY);
     for (const key of inputs.keys()) show(key);
     repaint();
   });
