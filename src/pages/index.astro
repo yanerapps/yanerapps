@@ -22,7 +22,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
   <main id="main">
     <section id="top" class="hero hero--title-page" data-signature data-own aria-labelledby="hero-title">
       <div class="wrap masthead">
-        <div class="name"><h1 class="ts-title" id="hero-title">{studio.name}</h1></div>
+        <div class="name"><h1 class="ts-title" id="hero-title"><span>{studio.name}</span></h1></div>
         <header><nav aria-label="Studio">
           <a class="seal" href="#manifesto" aria-label="About Yaner Apps"><img src="/favicon.svg" alt="" width="42" height="42" /></a>
           <a href="#apps">Apps</a>
@@ -66,7 +66,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
           <img src="/favicon.svg" alt="" width="260" height="260" loading="lazy"/>
         </div>
         <div>
-          <h2 id="origin-title">Little swallow</h2>
+          <h2 id="origin-title" class="reveal rise drift"><span>Little swallow</span></h2>
           <p>Yaner <span lang="zh">燕儿</span> means “little swallow.” Swallows build their nests one beakful at a time.</p>
           <p>We take the same approach to software. We build for Android, keep each app focused and leave out dark patterns.</p>
         </div>
@@ -76,7 +76,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     <section class="contact" id="contact" aria-labelledby="contact-title" data-own>
       <div class="wrap">
         <div>
-          <h2 id="contact-title">Write to us</h2>
+          <h2 id="contact-title" class="reveal rise drift"><span>Write to us</span></h2>
           <p>Have a question or an idea for an app? Reach us at <a href={mailto()}>{studio.email}</a>.</p>
           <div class="actions">
             <a class="ts-button" href={mailto()}><UiIcon name="mail" size={18} /> Email us</a>
@@ -296,9 +296,15 @@ import { publishedApps, mailto, studio } from '../apps/registry';
   .dock a:active { scale: .92; }
 
   @media (prefers-reduced-motion: no-preference) {
-    h1, .intro, .masthead > header, .dock { animation: arrive .7s var(--ease) backwards; }
+    .intro, .masthead > header, .dock { animation: arrive .7s var(--ease) backwards; }
+    /* The name rises out of its own line. Only the block axis clips, so the side bearings stay whole. */
+    h1 { overflow-y: clip; }
+    h1 > span { display: block; animation: line-up .9s var(--ease) .08s backwards; }
     .intro { animation-delay: .09s; }
     .dock { animation-delay: .18s; }
+  }
+  @keyframes line-up {
+    from { transform: translateY(105%); }
   }
   @keyframes arrive {
     from { opacity: .18; transform: translateY(20px); }
@@ -311,6 +317,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
   }
   .contact .actions { margin-top: clamp(32px, 3vw, 54px); }
   .contact { background: light-dark(#e7eef8, #1c2736); overflow: clip; }
+  .origin { overflow-x: clip; } /* its heading drifts in from past the right edge */
   .origin .wrap, .contact .wrap {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

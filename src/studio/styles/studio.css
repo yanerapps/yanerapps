@@ -97,3 +97,41 @@
   transform: scale(0.97);
   transition-duration: 0.1s;
 }
+
+/* A heading that rises out of its own line once it scrolls in (.reveal, armed in Shell.astro). The
+   padding keeps descenders inside the clip; only the block axis clips. */
+.motion .reveal.rise {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  overflow-y: clip;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+.motion .reveal.rise > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.9s var(--ease);
+}
+.motion .reveal.rise.in > span {
+  transform: none;
+}
+
+/* On desktop a section heading also drifts in from the right as it comes up the screen. Longhands:
+   the minifier folds a timeline into the `animation` shorthand, which browsers reject. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation-name: drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes drift {
+  from {
+    translate: 9vw 0;
+  }
+}
