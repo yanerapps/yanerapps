@@ -18,13 +18,16 @@ type Station = [x: number, back: number, belly: number, halfWidth: number];
 const trunk: Station[] = [
   [-0.565, 0.026, 0.025, 0.001],
   [-0.48, 0.053, -0.001, 0.043],
-  [-0.34, 0.082, -0.036, 0.076],
+  [-0.41, 0.069, -0.014, 0.059],
+  [-0.34, 0.082, -0.034, 0.075],
   [-0.22, 0.106, -0.086, 0.104],
   [-0.095, 0.124, -0.138, 0.13],
   [0.055, 0.134, -0.17, 0.147],
-  [0.145, 0.136, -0.172, 0.146],
-  [0.217, 0.131, -0.15, 0.132],
-  [0.283, 0.136, -0.108, 0.11],
+  [0.145, 0.136, -0.174, 0.146],
+  [0.19, 0.133, -0.168, 0.14],
+  [0.225, 0.129, -0.148, 0.128],
+  [0.258, 0.127, -0.122, 0.113],
+  [0.288, 0.134, -0.103, 0.107],
   [0.326, 0.153, -0.078, 0.103],
   [0.375, 0.163, -0.057, 0.1],
   [0.415, 0.158, -0.044, 0.09],
@@ -49,40 +52,53 @@ const mandible: Station[] = [
 
 // Smooth the silhouette and cross sections together, so throat, forehead,
 // breast and rump can each have a different offset from the spine.
+// `t` runs from the tail end to the bill, `u` once around from the top.
+const skin =
+  (sections: Station[], body: boolean) =>
+  (t: number, u: number): [x: number, y: number, z: number] => {
+    const f = Math.min(t, 1 - 1e-9) * (sections.length - 1),
+      i = Math.floor(f),
+      v = f - i;
+    const sample = (column: 0 | 1 | 2 | 3) => {
+      const get = (offset: number) =>
+        (sections[MathUtils.clamp(i + offset, 0, sections.length - 1)] as Station)[column];
+      const a = get(-1),
+        b = get(0),
+        c = get(1),
+        d = get(2);
+      return b + 0.5 * v * (c - a + v * (2 * a - 5 * b + 4 * c - d + v * (3 * (b - c) + d - a)));
+    };
+    const x = sample(0),
+      top = sample(1),
+      bottom = sample(2),
+      w = sample(3);
+    const angle = u * Math.PI * 2,
+      h = Math.cos(angle);
+    const y = lerp(bottom, top, (1 + h) * 0.5);
+    if (!body) return [x, y, w * Math.sin(angle)];
+    // A bird's trunk is not an ellipse. Across the shoulders the upper half is squared into a broad
+    // back the wings run into; under the breast the sides fall straighter to the keel of the sternum.
+    const shoulders = smoothstep(x, -0.2, 0) * (1 - smoothstep(x, 0.2, 0.3));
+    const breast = smoothstep(x, -0.3, -0.04) * (1 - smoothstep(x, 0.17, 0.3));
+    const side = Math.sin(angle);
+    const z =
+      Math.sign(side) *
+      Math.abs(side) ** (1 - 0.38 * shoulders * Math.max(0, h) + 0.42 * breast * Math.max(0, -h));
+    return [x, y, w * z * (1 + 0.062 * h)];
+  };
+/** A point on the trunk's surface. */
+export const trunkAt = skin(trunk, true);
+
 export function loft(part: 'body' | 'bill' | 'jaw') {
   const body = part === 'body';
   const sections = body ? trunk : part === 'bill' ? culmen : mandible;
+  const at = skin(sections, body);
   const mesh = new Surface();
   // The bill is a few dozen pixels long even at the perch: it needs far fewer faces than the body.
   mesh.grid(
     (sections.length - 1) * (body ? 5 : 3),
     body ? 64 : 12,
-    (t, u) => {
-      const f = t * (sections.length - 1),
-        i = Math.floor(f),
-        v = f - i;
-      const sample = (column: 0 | 1 | 2 | 3) => {
-        const get = (offset: number) =>
-          (sections[MathUtils.clamp(i + offset, 0, sections.length - 1)] as Station)[column];
-        const a = get(-1),
-          b = get(0),
-          c = get(1),
-          d = get(2);
-        return b + 0.5 * v * (c - a + v * (2 * a - 5 * b + 4 * c - d + v * (3 * (b - c) + d - a)));
-      };
-      const x = sample(0),
-        top = sample(1),
-        bottom = sample(2),
-        w = sample(3);
-      const angle = u * Math.PI * 2,
-        h = Math.cos(angle);
-      const y = lerp(bottom, top, (1 + h) * 0.5);
-      // Square the upper half of the section across the shoulders: a broad back the wings run into.
-      const shoulders = body ? smoothstep(x, -0.2, 0) * (1 - smoothstep(x, 0.2, 0.3)) : 0;
-      const side = Math.sin(angle);
-      const z = Math.sign(side) * Math.abs(side) ** (1 - 0.38 * shoulders * Math.max(0, h));
-      return [x, y, w * z * (body ? 1 + 0.062 * h : 1), t, u, 0, 0];
-    },
+    (t, u) => [...at(t, u), t, u, 0, 0],
     true,
   );
   return mesh.geometry();
