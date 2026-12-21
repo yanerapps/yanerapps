@@ -70,6 +70,7 @@ const GROUPS: [string, Row[]][] = [
     [
       ['fold', 'fold up', 0, 1, 0.01],
       ['foldSweep', 'fold back', 0, 1, 0.005],
+      ['tuck', '上举收翅 (0 = 关)', 0, 0.7, 0.01],
       ['twistRoot', 'twist root', 0, 0.5, 0.01],
       ['twistMid', 'twist hand', 0, 0.6, 0.005],
       ['twistTip', 'twist tip', 0, 0.5, 0.01],
@@ -93,6 +94,7 @@ const GROUPS: [string, Row[]][] = [
     ],
   ],
 ];
+const STUDY: Partial<Params> = { tuck: 0.28 };
 const FORM: Key[] = ['wedgeReach', 'wedgeRoot', 'rootOffsetX', 'rootOffsetZ'];
 
 export function mountWingDebug(wing: typeof WING, camera: typeof CAMERA, repaint: () => void) {
@@ -151,6 +153,12 @@ export function mountWingDebug(wing: typeof WING, camera: typeof CAMERA, repaint
   button('Copy JSON', () => navigator.clipboard.writeText(JSON.stringify(params, null, 2)));
   button('Reset', () => {
     Object.assign(params, defaults);
+    for (const key of inputs.keys()) show(key);
+    repaint();
+  });
+  // The wingbeat studied from a reference flight cycle, to compare against the shipped one (Reset).
+  button('参考动作', () => {
+    Object.assign(params, STUDY);
     for (const key of inputs.keys()) show(key);
     repaint();
   });

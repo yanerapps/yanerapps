@@ -42,6 +42,7 @@ export const WING = {
   whipTip: 0.52,
   fold: 0.335, // a shallow hand fold on the recovery
   foldSweep: 0.14, // and a touch back
+  tuck: 0, // how far the whole wing folds toward its perched shape in mid-recovery; 0 leaves it spread
   twistRoot: 0.04, // leading edge pitched down through the power stroke, per section
   twistMid: 0.155,
   twistTip: 0.12,
@@ -248,6 +249,8 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
     const tip = active ? phase(beat - W.lagTip) : 0;
     const down = env * Math.sin(arm);
     const fold = env * Math.max(0, -Math.sin(hand)) ** 2;
+    // The arm draws in before the hand does, so the tuck follows the arm's phase.
+    const tuck = W.tuck * env * Math.max(0, -Math.sin(arm)) ** 2;
     const sweep = (p: number) => 0.5 * (1 - Math.cos(p + W.lead));
     const reach = (p: number) => Math.max(0, -Math.sin(p + (1.5 - W.reachPeak) * Math.PI)) ** 2;
     const bank = track * (0.115 * Math.sin(seconds * 1.29) + gust * 0.145 * Math.sin(t * 4.2));
@@ -259,7 +262,8 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
       0.055 * track * Math.sin(seconds * 2.35);
     for (const w of wings) {
       const asymmetry = bank * w.side;
-      if (w.mesh.morphTargetInfluences) w.mesh.morphTargetInfluences[0] = 1 - open;
+      if (w.mesh.morphTargetInfluences)
+        w.mesh.morphTargetInfluences[0] = Math.min(1, 1 - open + open * tuck);
       w.shoulder.rotation.x = -lift - asymmetry * 0.22;
       w.shoulder.rotation.z = -W.twistRoot * down * open;
       w.sweeper.rotation.y =
