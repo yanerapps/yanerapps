@@ -84,10 +84,9 @@
 
 /* Hover only where a pointer can hover; on touch a tap would leave the lift stuck on. */
 @media (hover: hover) {
+  /* Hover lifts; only the primary button deepens its fill. Secondary buttons keep their colours. */
   .ts-button:hover {
     transform: translateY(-2px);
-    background: var(--text);
-    color: var(--bg);
   }
   .ts-button:not(.secondary):hover {
     background: color-mix(in srgb, var(--text) 80%, var(--bg));
