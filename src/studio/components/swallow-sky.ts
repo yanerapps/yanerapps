@@ -241,7 +241,8 @@ export function createSky(renderer: WebGPURenderer) {
     show: number;
   }
   const clouds: Cloud[] = [];
-  // Metres. Each layer repeats beyond its reach: a broken floor below, loose clouds, wisps close by.
+  // Metres. Each layer repeats beyond its reach: a broken floor below, loose clouds, wisps close by,
+  // and a thin deck overhead for the shots from below.
   const layer = (
     count: number,
     reach: number,
@@ -267,6 +268,7 @@ export function createSky(renderer: WebGPURenderer) {
   layer(80, 2800, [-480, -190], [460, 1050], 1);
   layer(26, 2600, [-120, 520], [260, 740], 1);
   layer(18, 850, [-130, 170], [90, 230], 0.6);
+  layer(26, 1700, [430, 950], [220, 560], 0.6);
 
   const plane = new PlaneGeometry(1, 1);
   const geometry = new InstancedBufferGeometry();

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { shotAt } from './swallow-camera.ts';
 import { CHANNELS, FRAMES, LIFT, filmAt, makePose, poseAt } from './swallow-flight.ts';
 import { COVERTS, QUILLS, SKIN, solve } from './swallow-rig.ts';
 
@@ -30,6 +31,31 @@ test('the take-off runs from the perch into the loop without a jump', () => {
   assert.deepEqual([a.tuck, a.grip, a.stow], [1, 1, 0], 'starts shut, standing on the tile');
   filmAt(LIFT + 1, a);
   assert.deepEqual([a.tuck, a.grip, a.stow], [0, 0, 1], 'ends open, legs away');
+});
+
+test('the camera moves gently and keeps its distance from beating wings', () => {
+  const step = 1 / 60;
+  const pose = makePose();
+  let last = shotAt(0);
+  for (let t = step; t < 60; t += step) {
+    const shot = shotAt(t);
+    const when = `at ${t.toFixed(2)} s`;
+    assert.ok(Math.abs(shot.distance - last.distance) < 1.2, `distance jumps ${when}`);
+    assert.ok(Math.hypot(shot.x - last.x, shot.y - last.y) < 0.25, `focus jumps ${when}`);
+    assert.ok(Math.abs(shot.roll) < 0.055, `rolls too far ${when}`);
+    if (t > LIFT + 0.4) {
+      const turn = Math.hypot(
+        (shot.azimuth - last.azimuth) * Math.cos(shot.elevation),
+        shot.elevation - last.elevation,
+      );
+      const speed = (turn / step) * (180 / Math.PI);
+      assert.ok(speed < 25, `turns ${speed.toFixed(1)} degrees a second ${when}`);
+    }
+    filmAt(t, pose);
+    if (t > LIFT + 1.1 && pose.flap > 0.7)
+      assert.ok(shot.distance > 69, `too close to raised wings ${when}: ${shot.distance}`);
+    last = shot;
+  }
 });
 
 test('every feather gets a finite unit rotation, and the wings mirror each other', () => {

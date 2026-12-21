@@ -36,7 +36,8 @@ import { at } from '../../lib/at.ts';
 import { createSwallow } from './swallow-bird.ts';
 import { makeEaves } from './swallow-eaves.ts';
 import { shared } from './swallow-feather.ts';
-import { LIFT, courseAt, departure } from './swallow-flight.ts';
+import { shotAt } from './swallow-camera.ts';
+import { LIFT, courseAt, departure, smooth } from './swallow-flight.ts';
 import { SUN, createSky, night } from './swallow-sky.ts';
 
 const EXPOSURE = 1 / 90; // seconds the shutter stays open
@@ -52,12 +53,7 @@ const QUALITY: [ratio: number, samples: number][] = [
 ];
 const CLEAR = LIFT + 1.6; // when the eave has left the shot
 const PIXELS = 6e6; // most the canvas is ever drawn at
-// The shot, seen from ahead and to the bird's right, so it flies left to right: close on the eave,
-// then further off in flight.
-// Radians and centimetres; the distances fill the perch, and x and y are what the camera looks at.
-const CLOSE = { azimuth: 1.22, elevation: -0.03, distance: 37, x: -2.6, y: -1.4 };
-const FLIGHT = { azimuth: 0.9, elevation: -0.07, distance: 67, x: 0, y: 0 };
-const mixed = (key: keyof typeof CLOSE, t: number) => CLOSE[key] + (FLIGHT[key] - CLOSE[key]) * t;
+const STEEPEST = 1.2; // radians; short of straight up or down, where the horizon would spin
 
 function halton(i: number, base: number) {
   let f = 1;
@@ -156,6 +152,7 @@ export async function mount(el: HTMLElement, perch: HTMLElement) {
   let shiftX = 0; // from the canvas's middle to the perch's, in CSS pixels
   let shiftY = 0;
   let fit = 1; // how much further off than on a screen that is all perch
+  let loose = 1; // how freely the bird drifts in the frame; a phone has little room
 
   const environments = new PMREMGenerator(renderer);
   let environment: RenderTarget | undefined;
@@ -182,6 +179,7 @@ export async function mount(el: HTMLElement, perch: HTMLElement) {
     shiftY = top + slot.height / 2 - height / 2;
     const narrow = Math.max(1, (1.2 * slot.height) / slot.width);
     fit = (narrow * height) / slot.height;
+    loose = narrow > 1 ? 0.5 : 1;
     calm.value = (top + slot.height / 2) / height;
     const end = (top + slot.height) / height;
     floor.value = end < 0.95 ? end : 2; // nothing to clear on a wide screen
@@ -246,10 +244,13 @@ export async function mount(el: HTMLElement, perch: HTMLElement) {
 
   // The shot can be turned by hand: drag, or swipe sideways, on any part of the hero that is not a link
   // or a button. Vertical swipes are left to the page (`touch-action: pan-y` on the hero).
-  let turnAz = 0; // where the hand has put the camera, radians from the tracking shot
+  let turnAz = 0; // where the hand has put the camera, radians from the film's own shot
   let turnEl = 0;
   let easedAz = 0;
   let easedEl = 0;
+  let idle = Infinity; // seconds since the hand let go
+  let filmAz = 0; // the film's own shot in the last frame
+  let filmEl = 0;
   let held = -1;
   let turnable = false; // once the eave, built to be seen from one side, is out of the shot
   let lastX = 0; // Safari reports no movementX for a finger, so the travel is measured here
@@ -268,8 +269,6 @@ export async function mount(el: HTMLElement, perch: HTMLElement) {
     if (e.pointerId !== held) return;
     turnAz += ((e.clientX - lastX) / innerWidth) * Math.PI * 2;
     if (e.pointerType === 'mouse') turnEl += ((e.clientY - lastY) / innerHeight) * Math.PI;
-    // Short of straight up or down, where the horizon would spin.
-    turnEl = Math.min(1.2, Math.max(-1.2, turnEl));
     lastX = e.clientX;
     lastY = e.clientY;
     redraw();
@@ -309,27 +308,44 @@ export async function mount(el: HTMLElement, perch: HTMLElement) {
       sky.drift(flownX, flownZ);
       tick++;
     }
+    const shot = shotAt(clock, loose);
+    idle = held === -1 ? idle + (playing ? dt : 0) : 0;
+    if (idle < 4) {
+      // The visitor's view stands still while the film's shot moves on underneath.
+      turnAz += filmAz - shot.azimuth;
+      turnEl += filmEl - shot.elevation;
+      easedAz += filmAz - shot.azimuth;
+      easedEl += filmEl - shot.elevation;
+    } else if (playing) {
+      // Then back to the film, the short way round and no faster than its own moves.
+      const lap = Math.round(turnAz / (2 * Math.PI)) * 2 * Math.PI;
+      turnAz -= lap;
+      easedAz -= lap;
+      const pace = smooth(4, 6, idle) * dt;
+      turnAz -= Math.sign(turnAz) * Math.min(0.3, 0.9 * Math.abs(turnAz)) * pace;
+      turnEl -= Math.sign(turnEl) * Math.min(0.3, 0.9 * Math.abs(turnEl)) * pace;
+    }
+    [filmAz, filmEl] = [shot.azimuth, shot.elevation];
+    turnEl = Math.min(STEEPEST - filmEl, Math.max(-STEEPEST - filmEl, turnEl));
     // Paused, there is no time to ease over: land where the hand is.
     const follow = playing ? 1 - Math.exp(-dt * 14) : 1;
     easedAz += (turnAz - easedAz) * follow;
     easedEl += (turnEl - easedEl) * follow;
     if (turnable !== (clock > CLEAR && !reduced))
       hero.toggleAttribute('data-turnable', (turnable = !turnable));
-    const { pull } = departure(clock);
-    const swing = 0.43 * Math.sin(0.12 * Math.max(0, clock - LIFT - 1.3));
-    const az = mixed('azimuth', pull) - swing + easedAz;
-    const elevation = mixed('elevation', pull) + easedEl;
-    const [lookX, lookY] = [mixed('x', pull), mixed('y', pull)];
+    const az = filmAz + easedAz;
+    const elevation = Math.min(STEEPEST, Math.max(-STEEPEST, filmEl + easedEl));
     camera.position
       .set(
         Math.cos(elevation) * Math.cos(az),
         Math.sin(elevation),
         Math.cos(elevation) * Math.sin(az),
       )
-      .multiplyScalar(mixed('distance', pull) * fit);
-    camera.position.x += lookX;
-    camera.position.y += lookY;
-    camera.lookAt(lookX, lookY, 0);
+      .multiplyScalar(shot.distance * fit);
+    camera.position.x += shot.x;
+    camera.position.y += shot.y;
+    camera.lookAt(shot.x, shot.y, 0);
+    camera.rotateZ(shot.roll);
     // The phase moves on every frame, so the steps in the blur never line up.
     render(clock, clock + EXPOSURE, at(QUALITY, quality)[1], (tick * 0.618034 + 0.5) % 1);
     if (failed) return;

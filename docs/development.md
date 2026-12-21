@@ -106,11 +106,12 @@ The bird, the eave and the sky are procedural three.js: WebGPU, with WebGL 2 as 
 - `swallow-feather.ts` is the feather's geometry and material. `swallow-bird.ts` assembles the bird, its head and its legs.
 - `swallow-perch.ts` gives the tile's crown to both the roof (`swallow-eaves.ts`) and the feet.
 - `swallow-sky.ts` draws the sky and its clouds, by day and, in the dark theme, by night.
-- `swallow.ts` runs the camera, the light and playback. A frame adds up several sub-frames spread over the shutter time, which gives motion blur and anti-aliasing together. A slow machine steps down in resolution and sub-frames, and at the last step the film pauses.
+- `swallow-camera.ts` is the camera as a function of time: level and further off while the wings beat, closer and from above or below, in turn, while they glide. Its keys are timed to the flight loop, so change the two together.
+- `swallow.ts` runs the light, playback and the visitor's hand on the camera. A frame adds up several sub-frames spread over the shutter time, which gives motion blur and anti-aliasing together. A slow machine steps down in resolution and sub-frames, and at the last step the film pauses.
 
-`SwallowSky.astro` marks two boxes: `.sky`, which the canvas fills, and `.perch`, the space the layout leaves for the bird. Behind the page's words the sky fades into the page color inside the shader, so the bird itself stays clear. Dragging turns the shot once the eave is out of view. Pausing or leaving the viewport stops the clock. Reduced motion shows the perch.
+`SwallowSky.astro` marks two boxes: `.sky`, which the canvas fills, and `.perch`, the space the layout leaves for the bird. Behind the page's words the sky fades into the page color inside the shader, so the bird itself stays clear. Dragging turns the shot once the eave is out of view; four seconds after the hand lets go, the camera eases back to its own path. Pausing or leaving the viewport stops the clock. Reduced motion shows the perch.
 
-`npm test` checks that the pose never jumps, from the perch through the loop's seam, and that the wings mirror each other.
+`npm test` checks that the pose never jumps, from the perch through the loop's seam, that the camera turns gently and stays clear of raised wings, and that the wings mirror each other.
 
 The home page shows a still of the perch until the live model renders, and keeps it if JavaScript or the GPU is unavailable. Regenerate the stills (wide, medium and narrow in both themes, and the stamp in the contact section) after changing the bird, the sky or the hero's layout. The render script needs Google Chrome and `cwebp`.
 

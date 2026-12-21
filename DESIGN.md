@@ -282,7 +282,7 @@ Sheet-white rows listing each app on privacy and support overviews: name in ink,
 
 ### Swallow Sky
 
-The studio's signature: a lazy-loaded three.js barn swallow over the whole first screen. It rests on the corner of a tiled eave, looks round, pushes off after about three seconds and flies on through the clouds in bouts of wingbeats and glides, lit by one sun, with real motion blur. The camera pulls back with the take-off, then swings slowly round the bird; dragging turns the shot, and vertical swipes and the wheel always scroll the page. A pause button stops the film. Reduced motion shows the perch. A still of the perch (`public/sky/`, three shapes, light and dark) holds the sky until three.js draws, then crossfades over 0.6s; it stays when JavaScript, the download or the GPU fails.
+The studio's signature: a lazy-loaded three.js barn swallow over the whole first screen. It rests on the corner of a tiled eave, looks round, pushes off after about three seconds and flies on through the clouds in bouts of wingbeats and glides, lit by one sun, with real motion blur. The camera pulls back with the take-off and follows in one unbroken shot: level and further off while the wings beat, closer and from above or below while they glide. Dragging turns the shot, which eases back after four seconds, and vertical swipes and the wheel always scroll the page. A pause button stops the film. Reduced motion shows the perch. A still of the perch (`public/sky/`, three shapes, light and dark) holds the sky until three.js draws, then crossfades over 0.6s; it stays when JavaScript, the download or the GPU fails.
 
 ## Do's and Don'ts
 

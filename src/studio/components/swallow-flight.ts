@@ -221,11 +221,10 @@ export function courseAt(t: number): Course {
   };
 }
 
-/** What the camera and the roof do around the take-off at `t` seconds. */
+/** How far the bird has left the eave at `t` seconds. */
 export function departure(t: number) {
   const s = Math.max(0, t - LIFT);
   return {
-    pull: smooth(LIFT - 0.62, LIFT + 0.22, t), // from the close shot to the tracking shot, before the wings open wide
     track: smooth(LIFT, LIFT + 2.2, t), // the slow path and the wind of the flight set in
     // Centimetres the bird has left the tile behind and below.
     advance: s * (24 + 46 * smooth(0, 1, s)),
