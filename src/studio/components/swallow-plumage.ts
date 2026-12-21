@@ -29,6 +29,9 @@ float ramp(float a,float b,float x){
   float t=clamp((x-a)/(b-a),0.,1.);
   return (b-a)*(t*t*t-.5*t*t*t*t)+max(0.,x-b);
 }
+// One set of rules for every feather on the bird, when unify is on: the same shadow where one lies
+// over the next, relief in proportion to its length, and the same strength of brush grain.
+const float SEAM=.22, PROUD=.085, GRAIN=.6;
 // A feather is a shingle: a steep face where it lies over the one behind, then a long slope to its tip.
 float shingle(float lap){ return smoothstep(0.,.2,lap)*(1.-lap); }
 // Tilts the normal by a height field, in body lengths, from its screen-space slope. No tangents needed.
@@ -124,7 +127,11 @@ void main(){
   vec2 p=vec2(x*19.,angle*4.3);
   // One size curve for the whole bird: about 32 feathers to a body length on the trunk, twice as
   // many toward the bill where they are smallest, and a few fewer over the rump.
-  if(unify>.5) p.x=(32.*x+34.*ramp(.1,.36,x)+4.*ramp(.2,.42,-x))/1.35;
+  float size=.039;
+  if(unify>.5){
+    p.x=(32.*x+34.*ramp(.1,.36,x)+4.*ramp(.2,.42,-x))/1.35;
+    size=1./(32.+34.*smoothstep(.1,.36,x)-4.*smoothstep(.2,.42,-x));
+  }
   p.y+=.26*sin(x*6.+up);
   float stroke=grain(p*vec2(2.,14.));
   float mottle=grain(p*vec2(1.8,2.9));
@@ -183,12 +190,15 @@ void main(){
     rise=mix(rise,shingle(over),slim);
   }
   float down=grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)));
-  c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-mix(.32,.18,cream)*seam+.08*vane;
+  float grainy=unify>.5?GRAIN:1.;
+  c*=1.+grainy*(fleck*.56+.35*strand+.39*down)+.135*fringe-.07*tips
+    -(unify>.5?SEAM:mix(.32,.18,cream))*seam+.08*vane;
   float shoulder=exp(-16.*(x-.063)*(x-.063))*smoothstep(.06,.15,abs(vP.z));
   c*=1.-.37*shoulder*(1.-cream)*(1.-.7*mantle);
   // The contour feathers stand proud of each other; the down of the belly lies softer, and the
   // small feathers of the head lie close.
-  n=emboss(n,(.0034*rise*mix(1.,.55,cream)*(1.-.65*smoothstep(.2,.38,x))+.0009*down)*scaleDetail);
+  float proud=unify>.5?PROUD*size*mix(1.,.75,cream):.0034*mix(1.,.55,cream)*(1.-.65*smoothstep(.2,.38,x));
+  n=emboss(n,(proud*rise+.0009*down)*scaleDetail);
   gl_FragColor=vec4(lit(c,n,(1.-cream)*(1.-rust)*(.45+.55*mantle)),1.);
   #include <colorspace_fragment>
 }
@@ -221,13 +231,14 @@ void main(){
   float seam=(1.-smoothstep(.02,.19,fract(overlap)))*(1.-smoothstep(.26,.95,fwidth(overlap)));
   // The lining faces away from the key light. Lift it to the tone the belly gets from the same sky.
   vec3 lining=mix(belly,vec3(.89,.62,.37),.2+.12*mottle)*vec3(1.17,1.14,1.07)
-    *(1.+fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)))-.18*seam);
+    *(1.+(unify>.5?GRAIN:1.)*(fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x))))
+      -(unify>.5?SEAM:.18)*seam);
   float pale=0.;
   // An upper covert is one sheet of geometry, far larger than the feathers of the back beside it.
   // Paint it as tiers of feathers that grow from the leading edge to its tip: four abreast, then
   // two, then one. Tiers are counted in distance from the root, so their sizes agree from sheet to sheet.
   float tiers=unify>.5&&layer>.5&&layer<3.5?1.:0.;
-  float across=.5, tierLap=0., tierSeed=0., abreast=1.;
+  float across=.5, tierLap=0., tierSeed=0., abreast=1., tierSize=.04;
   if(tiers>0.){
     float rank=layer-1., q=id/(12.+2.*rank);
     float d=t*(.283-.058*rank)*(1.-.72*q*q);
@@ -246,6 +257,7 @@ void main(){
     }
     tierLap=clamp(s-bulge-k,0.,1.);
     tierSeed=hash(vec2(k*7.+floor(cu),id+layer*31.))-.5;
+    tierSize=.04*exp(.45*max(k,0.));
     tiers=1.-smoothstep(.26,.95,fwidth(s));
     // Only the last, single feather keeps the sheet's own shaft.
     shaft*=step(abreast,1.5);
@@ -268,8 +280,8 @@ void main(){
     float contour=tile.x-.26*pow(2.*abs(fract(tile.y)-.5),2.);
     float lap=fract(contour), fine=(1.-smoothstep(.26,.95,fwidth(contour)))*mix(.35,1.,max(shoulder,closed));
     variation=1.+.33*grain(vP.xz*vec2(140.,48.))
-      -.28*(1.-smoothstep(.02,.19,lap))*fine+.08*smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*fine;
-    height=.003*shingle(lap)*fine;
+      -(unify>.5?SEAM:.28)*(1.-smoothstep(.02,.19,lap))*fine+.08*smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*fine;
+    height=(unify>.5?PROUD*.029:.003)*shingle(lap)*fine;
   } else if(layer>3.5) {
     // One oval window on each inner web, so the fanned tail shows a row of separate spots.
     // Seen from either side, it lies on the web the neighbouring feather leaves uncovered.
@@ -301,7 +313,7 @@ void main(){
     iridescence=layer>0.?1.:.07;
   }
   if(layer<4.5){
-    c*=1.-edgeFade*mix(.31,.14,pale);
+    c*=1.-edgeFade*mix(unify>.5?SEAM:.31,.14,pale);
     c+=shaft*(1.-t*.51)*(.037+.13*c)*(1.-pale);
     c+=smoothstep(.935+.05*brush,1.,t)*.023;
     if(abs(layer)>.5 && abs(layer)<3.5) {
@@ -315,16 +327,16 @@ void main(){
     float seamT=1.-smoothstep(.02,.19,tierLap);
     float besideT=abreast>1.5?smoothstep(.4,.5,abs(across-.5)):0.;
     float quillT=abreast>1.5?1.-smoothstep(.0,.07,abs(across-.5)):0.;
-    c*=1.+tiers*(-.2*seamT-.06*besideT+.12*(tierLap-.5)+.12*tierSeed);
+    c*=1.+tiers*(-SEAM*seamT-.06*besideT+.12*(tierLap-.5)+.12*tierSeed);
     c+=tiers*quillT*(1.-tierLap*.5)*(.02+.07*c);
-    height=mix(height,.0042*shingle(tierLap),tiers);
+    height=mix(height,min(.006,PROUD*tierSize)*shingle(tierLap),tiers);
   }
   if (closed > 0. && abs(layer)<3.5) {
     float fringe=pow(max(0.,1.-a),3.)*.08;
     c+=closed*(1.-pale)*(fringe+.095*brush+.17*pow(t,8.))*gloss;
   }
   // The lining is laid in the same small shingles as the belly.
-  height=mix(height,.0019*shingle(fract(overlap))*(1.-smoothstep(.26,.95,fwidth(overlap))),pale);
+  height=mix(height,(unify>.5?PROUD*.039*.75:.0019)*shingle(fract(overlap))*(1.-smoothstep(.26,.95,fwidth(overlap))),pale);
   n=emboss(n,height);
   gl_FragColor=vec4(lit(c*mix(variation,1.+.1*seed,pale),n,iridescence),1.);
   #include <colorspace_fragment>
