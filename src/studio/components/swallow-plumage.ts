@@ -83,8 +83,7 @@ void main(){
     vec3 hinge=vec3(-.31,.015,0.);
     float sway=smoothstep(-.17,-.4,position.x);
     transformed=mix(transformed,hinge+rump*(transformed-hinge),sway);
-    vN=mix(vN,normalMatrix*(rump*normal),sway);
-    vN=normalMatrix*mix(normal,gaze*normal,turn);
+    vN=normalMatrix*mix(mix(normal,gaze*normal,turn),rump*normal,sway);
   #endif
   // The long outer rectrices bend progressively beyond the short fan.
   // Propagate a small wave toward the tips and tilt their normals with it.
@@ -194,6 +193,8 @@ void main(){
   float pale=0.;
   // The underside takes its folded colours only while the wing lies against the body, not all the way through the unfurl.
   float shut=smoothstep(.7,1.,closed);
+  // Whatever is dark under the wing is this one grey: the flight feathers, and the coverts and leading edge past the pale lining.
+  vec3 slate=mix(back*.39,rib*.48,.63);
   vec3 c;
   if(layer>4.5) {
     // The rolled front of the arm wraps from indigo to pale underwing.
@@ -201,7 +202,7 @@ void main(){
     float shoulder=smoothstep(-.022,.004,vP.y-.044*sin(vP.z*2.45)+.025*vP.z*vP.z-.075*vP.x);
     float inner=1.-smoothstep(.08,.5,vP.z);
     c=mix(lining*.9,back*(1.+.14*inner)+gloss*.11*inner,shoulder);
-    c=mix(c,back*.55,smoothstep(.73,.91,vP.z));
+    c=mix(c,mix(slate,back*.55,shoulder),smoothstep(.73,.91,vP.z));
     c=mix(c,back*(.73+.22*brush),mix(shut,closed,shoulder));
     iridescence=max(shoulder,closed);
     // Small overlapping contour feathers, the same scale as the mantle beside them.
@@ -223,7 +224,6 @@ void main(){
     iridescence=.32;
   } else if(abs(layer)<.5) {
     float top=gl_FrontFacing?1.:0.;
-    vec3 slate=mix(back*.39,rib*.48,.63);
     c=mix(slate,mix(back*.405,rib*.39,.47),top);
     c*=.81+.44*smoothstep(.36,.94,t);
     c+=gloss*(.019+.022*top)*(1.-a);
@@ -234,10 +234,9 @@ void main(){
     float white=1.-smoothstep(wedgeReach-.1,wedgeReach+.12,vP.z/1.35+
       max(0.,-vP.x)*wedgeRoot*2.);
     white*=1.-smoothstep(.178,.29,-vP.x);
-    // The face turned down is pale, and so is the upper face short of its tip: from ahead it shows under the
-    // pale leading edge. From above, the tip of an under covert that shows past the upper ones stays dark.
-    pale=layer>0.?0.:white*(1.-shut)*(gl_FrontFacing?1.-smoothstep(.6,.9,t):1.);
-    c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):back*.76;
+    // Both faces of an under covert are pale: from ahead its upper face shows under the pale leading edge.
+    pale=layer>0.?0.:white*(1.-shut);
+    c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):gl_FrontFacing?back*.76:slate*1.2;
     c=mix(c*shadow,lining*(.9+.1*shadow),pale);
     c=mix(c,back*(.41+.39*covert/3.)*shadow,layer<0.?shut:closed);
     iridescence=layer>0.?1.:.07;
