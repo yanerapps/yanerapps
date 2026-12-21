@@ -27,6 +27,31 @@ const { title, description, image, imageAlt, siteName, favicon, appleTouchIcon }
     <meta name="color-scheme" content="light dark" />
     <ThemeBoot />
     <script is:inline>
+      // Between the home page and an app's page, the app's launcher icon carries over. Pages opt in
+      // with @view-transition; this names the one visible icon on each side, tagged data-vt-icon with
+      // the app's path. Inline in the head: a deferred module can miss pagereveal.
+      (() => {
+        const name = (vt, other) => {
+          const here = location.pathname;
+          const key = here === '/' ? other : other === '/' ? here : null;
+          if (!vt || !key) return;
+          const sel = '[data-vt-icon="' + key + '"]';
+          // The home page shows each icon twice (dock and tile): prefer the one by the link just used.
+          const used = document.activeElement;
+          const el = [(used?.closest('li') || used)?.querySelector?.(sel), ...document.querySelectorAll(sel)].find((e) => {
+            const r = e?.getBoundingClientRect();
+            return r?.width && r.bottom > 0 && r.top < innerHeight;
+          });
+          if (!el) return;
+          el.style.viewTransitionName = 'app-icon';
+          vt.finished.finally(() => (el.style.viewTransitionName = ''));
+        };
+        const path = (url) => url && new URL(url).pathname;
+        addEventListener('pageswap', (e) => name(e.viewTransition, path(e.activation?.entry?.url)));
+        addEventListener('pagereveal', (e) => name(e.viewTransition, path(window.navigation?.activation?.from?.url)));
+      })();
+    </script>
+    <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
     <SeoHead

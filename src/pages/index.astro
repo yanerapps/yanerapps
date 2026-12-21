@@ -46,7 +46,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
           <nav class="dock" aria-label="Android apps">
             {publishedApps.map(({ id, app }) => (
               <a href={'/' + id} aria-label={app.name}>
-                <img src={app.showcase.icon} alt="" width="56" height="56" />
+                <img src={app.showcase.icon} alt="" width="56" height="56" data-vt-icon={'/' + id} />
               </a>
             ))}
           </nav>
@@ -109,10 +109,18 @@ import { publishedApps, mailto, studio } from '../apps/registry';
   import '../lib/ui/theme-ui';
 </script>
 
+<style is:global>
+  /* The launcher icon carries over to the app's page and back (Shell.astro; product.css opts in the other end). */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-group(app-icon) { animation-duration: .45s; animation-timing-function: var(--ease); }
+  }
+</style>
+
 <style>
   :global(html:has(.masthead)) {
     --sans: 'Figtree', system-ui, sans-serif;
-    --display: 'Anybody', var(--sans);
+    --display: 'Anybody', 'Anybody Fallback', var(--sans);
     --side: clamp(20px, 4.5vw, 84px);
     --bg: light-dark(#f7f7f6, #121519);
     --text: light-dark(#101113, #f8f9fa);
@@ -192,7 +200,9 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     font-weight: 500;
     transition: color .2s;
   }
-  nav a:hover, footer a:hover { color: var(--accent); }
+  @media (hover: hover) {
+    nav a:hover, footer a:hover { color: var(--accent); }
+  }
   .seal, .signature { margin-right: auto; }
   .seal { margin-left: -5px; }
 
@@ -206,10 +216,14 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     border: none;
     padding: 0;
     cursor: pointer;
-    transition: background .25s;
+    transition: background .25s, scale .1s;
   }
 
-  button:hover { background: var(--line); }
+  @media (hover: hover) {
+    button:hover { background: var(--line); }
+    .flight:hover { background: var(--panel); }
+  }
+  button:active { scale: .92; }
   [data-theme-toggle] { margin-right: -10px; }
   :global(html:not(.js)) [data-theme-toggle],
   .sun, :global([data-theme='dark']) .moon, .play, [data-paused] .pause { display: none; }
@@ -239,7 +253,6 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     .skyline .flight { margin-left: 0; }
   }
   .flight { margin-left: auto; background: light-dark(#ffffff91, #191e26a1); }
-  .flight:hover { background: var(--panel); }
   .dock {
     position: absolute;
     bottom: 0;
@@ -253,7 +266,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     backdrop-filter: blur(22px) saturate(1.3);
     gap: 14px;
   }
-  .dock a { position: relative; transition: transform .35s var(--ease); }
+  .dock a { position: relative; transition: transform .35s var(--ease), scale .1s; }
   .dock img {
     border-radius: 24%;
     box-shadow: 0 2px 3px #16243a22, 0 8px 14px -8px #0e224c55;
@@ -274,8 +287,13 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     opacity: 0;
     transition: opacity .2s;
   }
-  .dock a:is(:hover,:focus-visible) { transform: translateY(-8px) scale(1.08); }
-  .dock a:is(:hover,:focus-visible)::after { opacity: 1; }
+  .dock a:focus-visible { transform: translateY(-8px) scale(1.08); }
+  .dock a:focus-visible::after { opacity: 1; }
+  @media (hover: hover) {
+    .dock a:hover { transform: translateY(-8px) scale(1.08); }
+    .dock a:hover::after { opacity: 1; }
+  }
+  .dock a:active { scale: .92; }
 
   @media (prefers-reduced-motion: no-preference) {
     h1, .intro, .masthead > header, .dock { animation: arrive .7s var(--ease) backwards; }

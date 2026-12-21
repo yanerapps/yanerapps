@@ -385,11 +385,18 @@ html:not(.js) .product .opening {
   background: transparent;
   color: inherit;
 }
-.product .ts-button:hover {
-  transform: translateY(-2px);
+/* Hover only where a pointer can hover; on touch a tap would leave the lift stuck on. */
+@media (hover: hover) {
+  .product .ts-button:hover {
+    transform: translateY(-2px);
+  }
+  .product .ts-button.secondary:hover {
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
 }
-.product .ts-button.secondary:hover {
-  background: color-mix(in srgb, currentColor 9%, transparent);
+.product .ts-button:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
 }
 .product :is(.opening, .get) :focus-visible,
 .product .header:not([data-scrolled]) :focus-visible {
@@ -785,5 +792,17 @@ html:not(.js) .product .opening {
   }
   .example .demonstration {
     grid-area: auto;
+  }
+}
+
+/* The home page and the app pages carry the app's launcher icon across (named in Shell.astro);
+   the rest of the page crossfades. Both ends opt in, so other links load as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(app-icon) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease);
   }
 }

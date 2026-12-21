@@ -14,3 +14,14 @@
   font-display: swap;
   src: url('anybody.woff2') format('woff2');
 }
+/* Arial sized to Anybody (500, 97% wide), measured on the home title "Yaner Apps", so the title
+   keeps its width and baseline when Anybody arrives. Metrics: ascent 1590, descent 480, 2000 upm.
+   shortcut: Android has no Arial and skips this face, add a Roboto-sized one if its swap shows. */
+@font-face {
+  font-family: 'Anybody Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 110.2%;
+  ascent-override: 72.15%;
+  descent-override: 21.78%;
+  line-gap-override: 0%;
+}

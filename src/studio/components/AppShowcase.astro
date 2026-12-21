@@ -36,7 +36,7 @@ const short = (blurb: string) => blurb.replace(/,? for Android$/, '');
         const lead = i === 0;
         return (
           <li class:list={['tile', { lead }]} id={id} style={`--ground:${tile.ground}`}>
-            <img class="launcher" src={app.showcase.icon} alt="" width="64" height="64" loading="lazy" />
+            <img class="launcher" src={app.showcase.icon} alt="" width="64" height="64" loading="lazy" data-vt-icon={appPaths(id).home} />
             <h3><a class="cover" href={appPaths(id).home}>{app.name}</a></h3>
             <p>{lead ? app.showcase.summary : short(app.blurb)}</p>
             <div class="actions">
@@ -106,7 +106,10 @@ const short = (blurb: string) => blurb.replace(/,? for Android$/, '');
     padding: clamp(18px, 1.7vw, 30px);
     border-radius: 30px;
     background: var(--ground);
+    transition: scale .15s var(--ease);
   }
+  /* Pressing the tile's link sinks the tile: `scale`, since the scroll entrance owns transform. */
+  .tile:has(.cover:active) { scale: .98; }
   .launcher {
     width: 44px;
     border-radius: 23%;
@@ -152,7 +155,11 @@ const short = (blurb: string) => blurb.replace(/,? for Android$/, '');
     font-weight: 550;
     transition: text-underline-offset .25s;
   }
-  .play:hover { text-underline-offset: 6px; }
+  @media (hover: hover) {
+    .play:hover { text-underline-offset: 6px; }
+    .tile:hover .device { translate: 0 -3%; }
+    .lead:hover .ts-button { transform: translateY(-2px); background: color-mix(in srgb, var(--text) 80%, var(--bg)); }
+  }
   .device {
     position: absolute;
     top: 31%;
@@ -162,7 +169,6 @@ const short = (blurb: string) => blurb.replace(/,? for Android$/, '');
     pointer-events: none;
     transition: translate .5s var(--ease);
   }
-  .tile:hover .device { translate: 0 -3%; }
 
   .lead { grid-area: span 2 / span 2; padding: clamp(24px, 2.6vw, 48px); }
   .lead .launcher { width: 64px; }
@@ -182,7 +188,6 @@ const short = (blurb: string) => blurb.replace(/,? for Android$/, '');
   .lead .actions { max-width: 56%; margin-top: 26px; padding-top: 0; }
   .lead .play { font-size: 16px; }
   .lead .device { top: 12%; right: 5%; width: 38%; rotate: -5deg; }
-  .lead:hover .ts-button { transform: translateY(-2px); background: color-mix(in srgb, var(--text) 80%, var(--bg)); }
 
   /* Past the first five, tiles fill rows of four; a short last row widens its tiles so the grid keeps a straight edge. */
   @media (min-width: 1101px) {
