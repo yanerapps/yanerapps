@@ -2,7 +2,8 @@
 // sky shows until three.js has drawn its first frame. Needs Google Chrome, cwebp and a running site:
 //   npm run build && npm run preview -- --port 4322   (in another shell)
 //   npm run sky-poster -- http://localhost:4322
-// Re-run whenever the bird, its colours or the sky's shape change.
+// Re-run whenever the bird, its colours or the sky's shape change. The generated clouds are left out:
+// soft alpha would make the files five times larger, so they fade in once the canvas is live.
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -93,6 +94,7 @@ try {
           ' aspect-ratio: auto !important; background: none !important; mask-image: none !important }' +
           ' .sky picture { display: none } .sky canvas { opacity: 1 !important; transition: none !important }';
         const go = () => {
+          document.querySelector('.sky').dataset.poster = ''; // no clouds: they fade in over the poster
           document.documentElement.dataset.theme = '${theme}';
           document.head.append(style);
           const t0 = performance.now();

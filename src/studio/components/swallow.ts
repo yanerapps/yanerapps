@@ -1,3 +1,4 @@
+import { makeClouds } from './swallow-clouds.ts';
 import { departure, flightBeat } from './swallow-flight.ts';
 import { makeEaves } from './swallow-eaves.ts';
 import { buildSwallow, WING } from './swallow-model.ts';
@@ -31,7 +32,6 @@ export const CAMERA = {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export function mount(el: HTMLElement) {
-  const clouds = el.parentElement?.querySelector<HTMLElement>('.clouds');
   const canvas = document.createElement('canvas');
   el.append(canvas);
   let renderer: WebGLRenderer;
@@ -58,7 +58,7 @@ export function mount(el: HTMLElement) {
   });
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(FOV, 16 / 9, 0.1, 60);
+  const camera = new PerspectiveCamera(FOV, 16 / 9, 0.1, 4000); // far enough for the generated clouds
   const worldLight = new Vector3(0.4, 0.85, 1).normalize();
   const lightDirection = { value: new Vector3() };
 
@@ -103,6 +103,8 @@ export function mount(el: HTMLElement) {
   scene.add(sun, skyLight);
   const focus = new Vector3();
   let elapsed = 0;
+  const clouds = makeClouds(renderer);
+  scene.add(clouds.sky);
 
   function compose(t: number, dt: number) {
     const shot = departure(t);
@@ -120,14 +122,8 @@ export function mount(el: HTMLElement) {
         : cycle.beat;
     pose(beat, gust, t, cycle.count, shot);
     el.toggleAttribute('data-airborne', seconds > 0);
-    // Drift the distant clouds more slowly than the roof. The fixed haze
-    // keeps the type legible as the camera gains altitude.
-    if (clouds) {
-      const climb = MathUtils.smoothstep(seconds, 0, 2.65);
-      const x = -climb * (6 + 5 * Math.sin(seconds * 0.23));
-      const y = climb * (8 + 3 * Math.sin(seconds * 0.36));
-      clouds.style.transform = climb ? `translate3d(${x}%,${y}%,0) scale(${1 + 0.13 * climb})` : '';
-    }
+    // The clouds stream past at their own depths. The page's fixed haze keeps the type legible.
+    clouds.travel(advance, seconds);
     roof.visible = seconds < 1.6;
     roof.position.set(-advance, -height, 0);
     contact.value = 1 - MathUtils.smoothstep(seconds, 0, 0.19);
@@ -184,6 +180,7 @@ export function mount(el: HTMLElement) {
     if (failed || renderer.getContext().isContextLost()) return;
     const playing = !paused && !reduced && CAMERA.previewTime < 0;
     if (playing && 'live' in el.dataset) elapsed += dt;
+    clouds.fade.value = playing ? Math.min(1, clouds.fade.value + dt / 0.8) : 1;
     if (playing || dirty) {
       draw(playing ? dt : 0);
       if (failed) return;
@@ -222,8 +219,9 @@ export function mount(el: HTMLElement) {
     const cs = getComputedStyle(document.documentElement);
     const css = (name: string) => cs.getPropertyValue(name).trim();
     update(css);
-    dusk.value = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
+    dusk.value = clouds.dusk.value = document.documentElement.dataset.theme === 'dark' ? 1 : 0;
     sun.intensity = 2 - dusk.value * 0.7;
+    clouds.sky.visible = !('poster' in el.dataset); // scripts/sky-poster.mjs shoots the still without them
     dirty = true;
     requestFrame();
   }

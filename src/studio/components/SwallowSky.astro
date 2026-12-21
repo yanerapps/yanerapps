@@ -55,10 +55,7 @@
   }
   .cloudscape { z-index: -1; overflow: clip; }
   .cloudscape::after { content: ''; background: var(--haze); }
-  .clouds {
-    background: var(--sky);
-    transform-origin: left bottom;
-  }
+  .clouds { background: var(--sky); }
   /* The sky stays behind the first incoming project. Scroll distance stays native. */
   @media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
@@ -134,7 +131,6 @@
 
   @media (max-width: 760px) {
     .flight-track, .atmosphere { display: contents; }
-    .clouds { background-position: 74% bottom; }
     .sky {
       position: relative;
       inset: auto;

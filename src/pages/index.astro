@@ -27,7 +27,6 @@ const jsonLd = {
   <Fragment slot="head">
     <link rel="stylesheet" href="/fonts/studio/font.css" />
     <link rel="preload" href="/fonts/studio/anybody.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/sky/clouds.webp" as="image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
   <a class="skip-link" href="#apps">Skip to apps</a>
@@ -150,7 +149,12 @@ const jsonLd = {
     overflow: clip;
     --haze: linear-gradient(#fafafa 0%, #f6f8fbc7 19%, #f2f6fa24 56%, transparent 77%, #f6f7f9b8);
     --night-haze: linear-gradient(#0c111a 0%, #101a2af0 24%, #13233999 70%, #131927ba);
-    --sky: #eef2f7 url('/sky/clouds.webp') center bottom / cover no-repeat;
+  }
+  /* The sky's wash and the glow of the sun. The clouds themselves are drawn with the swallow. */
+  .hero, .contact {
+    --sky:
+      radial-gradient(ellipse 46% 80% at 0% 42%, #fffaf2cc, #fff6ea55 38%, transparent 72%),
+      linear-gradient(#88b6eb, #a0c9f4 28%, #b0d4f5 55%, #c4dcf4 82%, #d3e2f2);
   }
 
   :global([data-theme='dark']) .hero {
@@ -366,7 +370,7 @@ const jsonLd = {
   }
   .seal-print img { width: 100%; }
   .postmark {
-    background: url('/sky/clouds.webp') center bottom / cover;
+    background: var(--sky);
     border: 10px solid #fff;
     border-radius: 2px;
     box-shadow: 0 10px 24px -14px #0004;
