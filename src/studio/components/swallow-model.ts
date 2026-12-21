@@ -54,6 +54,9 @@ export const WING = {
   glideSweep: 1, // scales the resting sweep of the three sections
   feet: true, // show the feet tucked under the belly
   bob: 0.015, // body thrown up by each power stroke
+  sink: 0, // in a glide the body settles this far, in body lengths, and the next bout lifts it back
+  nod: 0, // the head lowers by this much while gliding
+  fan: 0, // and the tail spreads this much wider
   pitch: 0.03, // and nosed up
   always: false, // flap continuously instead of alternating with glides
   freeze: false, // hold the wing at `phase` of a beat
@@ -325,9 +328,11 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
       clear,
     );
     const dip = (1 - clear) * (0.005 * breathing - 0.063 * crouch + 0.025 * push);
+    // How settled the glide is: it eases in after a bout, and the first two beats of the next undo it.
+    const eased = track * (active ? 1 - smoothstep(beat, 0, 2) : 1 - Math.exp(-glide / 0.5));
     const bob = -W.bob * env * Math.cos(arm - 0.42) * clear;
     bird.rotation.set(-0.066 * track + bank, 0.06 * bank, pitch);
-    bird.position.set(0.035 * crouch + 0.055 * push * (1 - clear), dip + bob, 0);
+    bird.position.set(0.035 * crouch + 0.055 * push * (1 - clear), dip + bob - W.sink * eased, 0);
     setFeet(1 - smoothstep(seconds, 0, 0.15), retract);
     // A small saccade, a blink and a look down the eave precede launch.
     gaze.rotation.set(
@@ -335,7 +340,7 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
       lerp(-0.048 - 0.338 * look + 0.16 * brace, -0.19 * bank, clear),
       lerp(
         -pitch + 0.07 + 0.076 * look - 0.105 * brace + 0.19 * push,
-        -0.051 - 0.025 * down,
+        -0.051 - 0.025 * down - W.nod * eased,
         clear,
       ),
       'YZX',
@@ -346,7 +351,8 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
     for (const eye of eyes) eye.scale.y = 1 - 0.96 * blink;
     tail.scale.z =
       lerp(0.31, 1.04 - 0.18 * env + 0.1 * Math.sin(seconds * 1.5) + 0.14 * gust, open) +
-      0.29 * open * (1 - track);
+      0.29 * open * (1 - track) +
+      W.fan * eased;
     paint.tailBend.set(t * 8.2, 0.009 + open * (0.027 + 0.047 * gust + 0.03 * env));
     tail.rotation.set(
       -bank * 0.7,

@@ -87,6 +87,9 @@ const GROUPS: [string, Row[]][] = [
       ['feet', 'show feet'],
       ['bob', 'bob', 0, 0.08, 0.001],
       ['pitch', 'pitch', 0, 0.15, 0.001],
+      ['sink', '滑翔时身体下沉 (0 = 关)', 0, 0.12, 0.001],
+      ['nod', '滑翔时低头 (0 = 关)', 0, 0.3, 0.005],
+      ['fan', '滑翔时尾羽张开 (0 = 关)', 0, 0.5, 0.01],
     ],
   ],
   [
@@ -106,6 +109,9 @@ const STUDY: Partial<Params> = {
   linger: 0.5,
   overshoot: 0.22,
   splay: 0.14,
+  sink: 0.03,
+  nod: 0.07,
+  fan: 0.14,
 };
 const FORM: Key[] = ['wedgeReach', 'wedgeRoot', 'rootOffsetX', 'rootOffsetZ'];
 
