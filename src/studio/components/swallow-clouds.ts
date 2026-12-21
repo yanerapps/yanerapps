@@ -1,5 +1,6 @@
 import {
   Camera,
+  DynamicDrawUsage,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
   LinearMipmapLinearFilter,
@@ -18,7 +19,7 @@ import {
 // flies along +x and the camera travels with it: every cloud streams toward -x and comes round again
 // one field length later, fading with distance so it never appears or vanishes in view. `depth` is the
 // distance, in body lengths, at which a layer's clouds sit in the frame as described below; nearer ones
-// pass under or over it. The list runs far to near, which is also the draw order.
+// pass under or over it.
 interface Layer {
   depth: number;
   count: number; // clouds in view at once, looking square across the flight path
@@ -229,16 +230,16 @@ export function makeClouds(renderer: WebGLRenderer) {
     puff: number[] = [],
     look: number[] = [],
     form: number[] = [];
+  // One entry per cloud: where it is, the side of its layer's field, and its run of sprites.
+  const heaps: { x: number; y: number; z: number; span: number; first: number; sprites: number }[] =
+    [];
   for (const layer of LAYERS) {
     const { depth, kind } = layer;
-    // Rows across the flight path, the farthest first so that nearer clouds are drawn over them.
     // The thin veils that pass close by keep clear of the bird's own track.
     const clear = layer.depth < 100 ? 0.6 : 0;
-    const spots = Array.from({ length: layer.count * SPREAD }, (_, i) => ({
-      x: ((i + random()) / (layer.count * SPREAD)) * depth * FIELD,
-      z: (random() < 0.5 ? -1 : 1) * depth * (clear + (FIELD / 2 - clear) * random()),
-    })).sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
-    for (const { x, z } of spots) {
+    for (let i = 0; i < layer.count * SPREAD; i++) {
+      const x = ((i + random()) / (layer.count * SPREAD)) * depth * FIELD;
+      const z = (random() < 0.5 ? -1 : 1) * depth * (clear + (FIELD / 2 - clear) * random());
       const y = between(layer.y) * depth;
       const width = between(layer.width) * depth;
       const tall = width * layer.rise * (0.6 + 0.8 * random());
@@ -285,6 +286,7 @@ export function makeClouds(renderer: WebGLRenderer) {
       }
       // Base first, so the lit tops overlap the shaded lumps below them.
       parts.sort((a, b) => (a[1] as number) - (b[1] as number));
+      heaps.push({ x, y, z, span: depth * FIELD, first: anchor.length / 3, sprites: parts.length });
       for (const [px, py, size, tile, bias, stretch, turn] of parts as [
         number,
         number,
@@ -306,11 +308,59 @@ export function makeClouds(renderer: WebGLRenderer) {
   geometry.setIndex(quad.getIndex());
   geometry.setAttribute('position', quad.getAttribute('position'));
   geometry.setAttribute('uv', quad.getAttribute('uv'));
-  geometry.instanceCount = anchor.length / 3;
-  geometry.setAttribute('anchor', new InstancedBufferAttribute(new Float32Array(anchor), 3));
-  geometry.setAttribute('puff', new InstancedBufferAttribute(new Float32Array(puff), 4));
-  geometry.setAttribute('look', new InstancedBufferAttribute(new Float32Array(look), 4));
-  geometry.setAttribute('form', new InstancedBufferAttribute(new Float32Array(form), 3));
+  const count = anchor.length / 3;
+  geometry.instanceCount = count;
+  // The sprites are translucent, so the clouds must be drawn from the farthest to the nearest, and
+  // which is farthest changes as the camera turns and the field streams past. Each attribute keeps
+  // its sprites as they were laid out, cloud by cloud, and is refilled every frame in the order of
+  // the day.
+  const columns = (
+    [
+      ['anchor', anchor, 3],
+      ['puff', puff, 4],
+      ['look', look, 4],
+      ['form', form, 3],
+    ] as const
+  ).map(([name, values, size]) => {
+    const from = new Float32Array(values);
+    const drawn = new InstancedBufferAttribute(new Float32Array(from), size);
+    drawn.setUsage(DynamicDrawUsage);
+    geometry.setAttribute(name, drawn);
+    // One view of the laid-out values per cloud, to copy from.
+    const parts = heaps.map(({ first, sprites }) =>
+      from.subarray(first * size, (first + sprites) * size),
+    );
+    return { to: drawn.array as Float32Array, drawn, parts };
+  });
+  const order = Uint16Array.from(heaps, (_, i) => i);
+  const laid = new Uint16Array(heaps.length).fill(65535); // the order the buffers hold
+  const far = new Float32Array(heaps.length); // each cloud's distance down the lens
+  const gaze = new Vector3(),
+    eye = new Vector3();
+  function arrange(camera: Camera) {
+    camera.getWorldDirection(gaze);
+    eye.setFromMatrixPosition(camera.matrixWorld);
+    const at = uniforms.travel.value;
+    for (const [i, { x, y, z, span }] of heaps.entries()) {
+      // Where the vertex shader will put it: wrapped into the field around the bird.
+      const px = ((((x - at.x + span / 2) % span) + span) % span) - span / 2;
+      const pz = ((((z - at.z + span / 2) % span) + span) % span) - span / 2;
+      far[i] = (px - eye.x) * gaze.x + (y - at.y - eye.y) * gaze.y + (pz - eye.z) * gaze.z;
+    }
+    order.sort((a, b) => (far[b] as number) - (far[a] as number));
+    // From one frame to the next the order seldom changes; the buffers are refilled only when it has.
+    if (order.every((cloud, k) => cloud === laid[k])) return;
+    laid.set(order);
+    for (const { to, drawn, parts } of columns) {
+      let k = 0;
+      for (const i of order) {
+        const part = parts[i] as Float32Array;
+        to.set(part, k);
+        k += part.length;
+      }
+      drawn.needsUpdate = true;
+    }
+  }
   const uniforms = {
     atlas: { value: atlas.texture },
     travel: { value: new Vector3() },
@@ -354,6 +404,7 @@ export function makeClouds(renderer: WebGLRenderer) {
     /** Call before the scene is rendered, with the camera that will shoot it. */
     render(camera: Camera) {
       if (!backdrop.visible) return;
+      arrange(camera);
       renderer.setRenderTarget(veil);
       renderer.render(sky, camera);
       renderer.setRenderTarget(null);
