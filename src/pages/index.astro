@@ -146,7 +146,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
     grid-template-columns: minmax(0, 1fr) minmax(340px, 29%);
     grid-template-rows: auto auto 1fr auto;
     grid-template-areas: "name nav" "name intro" ". ." "base base";
-    min-height: max(100svh, min(60vw, 1060px));
+    min-height: 100svh;
     column-gap: 3vw;
     padding-block: clamp(20px, 2.25vw, 60px);
   }
@@ -343,7 +343,7 @@ import { publishedApps, mailto, studio } from '../apps/registry';
 
   @media (min-width: 761px) and (max-width: 1160px) {
     .name { align-self: start; margin-top: 14px; }
-    .masthead { grid-template-columns: minmax(0, 1fr) 340px; min-height: max(100svh, 720px); }
+    .masthead { grid-template-columns: minmax(0, 1fr) 340px; min-height: 100svh; }
   }
 
   @media (max-width: 760px) {
