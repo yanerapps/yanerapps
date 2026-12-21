@@ -292,6 +292,7 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
       // Raise the wings into a shallow V when gliding in profile.
       clear * lerp(0.292, 0.112, env) +
       0.055 * track * Math.sin(seconds * 2.35);
+    paint.raise.value = Math.max(0, lift);
     for (const w of wings) {
       const asymmetry = bank * w.side;
       if (w.mesh.morphTargetInfluences)

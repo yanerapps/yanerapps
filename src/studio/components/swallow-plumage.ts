@@ -87,7 +87,7 @@ void main(){
 const bodyShader =
   paint +
   /* glsl */ `
-uniform float closed;
+uniform float closed, raise;
 void main(){
   vec3 n=normalize(vN);
   float x=vP.x;
@@ -112,8 +112,14 @@ void main(){
   // and nothing pale shows above a lowered wing. At rest the patch stops short of the leading edge,
   // inside the outline the folded wing covers.
   float lifted=1.-smoothstep(.3,.6,closed);
-  float armpit=smoothstep(-.34,-.26,x)*(1.-smoothstep(mix(.06,.17,lifted),mix(.15,.21,lifted),x));
-  float side=max(edge(.08-up+.26*smoothstep(.16,.49,-x)+fleck*.19),armpit*edge(.041+.075*x-vP.y+fleck*.012));
+  float lifting=smoothstep(0.,.15,raise);
+  float armpit=smoothstep(-.34-.08*lifting,-.26-.08*lifting,x)*(1.-smoothstep(mix(.06,.17,lifted),mix(.15,.21,lifted),x));
+  // The edge of the patch swings up with the wing: whatever lies under the wing's plane, out from the
+  // shoulder joint, is flank. It stops at the turn of the back, which stays indigo from above.
+  // Toward the rump the body is narrower than the joint is wide, so the plane is taken from nearer the spine.
+  float under=sin(raise)*(abs(vP.z)-.063*smoothstep(-.42,-.18,x))-cos(raise)*(vP.y-.06);
+  float flank=max(.041+.075*x-vP.y,under-.1*(1.-lifting*smoothstep(.72,.5,up)));
+  float side=max(edge(.08-up+.26*smoothstep(.16,.49,-x)+fleck*.19),armpit*edge(flank+fleck*.012));
   float cream=breast*side;
   float bib=edge(x-.332-.029*up+ruffle)*edge(-up-.21+fleck*.21);
   float blaze=edge(x-.448+.016*up+ruffle)*edge(up-.21+fleck*.09);
@@ -252,7 +258,9 @@ export function plumage(lightDirection: { value: Vector3 }) {
   const gaze = new Matrix3();
   const closed = { value: 0 };
   const splay = { value: 0 };
+  const raise = { value: 0 };
   const uniforms = {
+    raise,
     tailBend: { value: tailBend },
     splay,
     ...colors,
@@ -267,6 +275,8 @@ export function plumage(lightDirection: { value: Vector3 }) {
     gaze,
     closed,
     splay,
+    /** How far the wings are lifted above level, in radians. The flank's pale patch follows it. */
+    raise,
     body: new ShaderMaterial({
       defines: { TORSO: 1 },
       uniforms,
