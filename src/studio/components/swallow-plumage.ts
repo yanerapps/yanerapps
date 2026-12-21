@@ -5,7 +5,7 @@ import { Color, DoubleSide, ShaderMaterial, Matrix3, Vector2, Vector3 } from 'th
 const paint = /* glsl */ `
 uniform vec3 back, belly, face, gloss, sheen, rib;
 uniform vec3 lightDirection;
-uniform float relief;
+uniform float relief, unify;
 varying vec3 vN, vEye, vP;
 varying vec2 vUV, vPlume;
 float hash(vec2 point) {
@@ -23,6 +23,11 @@ float grain(vec2 p){
 float edge(float x) {
   float w=max(.0005,fwidth(x)*.68);
   return smoothstep(-w,w,x);
+}
+// The integral of smoothstep(a,b,x) from a: lets a pattern's density change along x without tearing.
+float ramp(float a,float b,float x){
+  float t=clamp((x-a)/(b-a),0.,1.);
+  return (b-a)*(t*t*t-.5*t*t*t*t)+max(0.,x-b);
 }
 // A feather is a shingle: a steep face where it lies over the one behind, then a long slope to its tip.
 float shingle(float lap){ return smoothstep(0.,.2,lap)*(1.-lap); }
@@ -117,6 +122,9 @@ void main(){
   float angle=abs(vUV.y-.5)*6.283185;
   // Staggered arcs break the bib and the flank into small contour feathers.
   vec2 p=vec2(x*19.,angle*4.3);
+  // One size curve for the whole bird: about 32 feathers to a body length on the trunk, twice as
+  // many toward the bill where they are smallest, and a few fewer over the rump.
+  if(unify>.5) p.x=(32.*x+34.*ramp(.1,.36,x)+4.*ramp(.2,.42,-x))/1.35;
   p.y+=.26*sin(x*6.+up);
   float stroke=grain(p*vec2(2.,14.));
   float mottle=grain(p*vec2(1.8,2.9));
@@ -162,13 +170,25 @@ void main(){
   float lap=fract(contour);
   float seam=(1.-smoothstep(.02,.19,lap))*scaleDetail;
   float vane=smoothstep(.2,.55,lap)*(1.-smoothstep(.6,1.,lap))*scaleDetail;
+  float rise=shingle(lap);
+  // The rump is slim: the same rows around it would be slivers. Pair them up, and blend into that.
+  float slim=unify>.5?smoothstep(-.2,-.32,x):0.;
+  if(slim>0.){
+    vec2 wide=vec2(tile.x-.5*mod(floor(tile.y),2.),p.y*.88);
+    wide.x+=.5*mod(floor(wide.y),2.);
+    float broad=wide.x-.26*pow(2.*abs(fract(wide.y)-.5),2.)+.11*stroke+.15*mottle;
+    float over=fract(broad), keep=1.-smoothstep(.26,.95,fwidth(broad));
+    seam=mix(seam,(1.-smoothstep(.02,.19,over))*keep,slim);
+    vane=mix(vane,smoothstep(.2,.55,over)*(1.-smoothstep(.6,1.,over))*keep,slim);
+    rise=mix(rise,shingle(over),slim);
+  }
   float down=grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)));
   c*=1.+fleck*.56+.135*fringe+.35*strand+.39*down-.07*tips-mix(.32,.18,cream)*seam+.08*vane;
   float shoulder=exp(-16.*(x-.063)*(x-.063))*smoothstep(.06,.15,abs(vP.z));
   c*=1.-.37*shoulder*(1.-cream)*(1.-.7*mantle);
   // The contour feathers stand proud of each other; the down of the belly lies softer, and the
   // small feathers of the head lie close.
-  n=emboss(n,(.0034*shingle(lap)*mix(1.,.55,cream)*(1.-.65*smoothstep(.2,.38,x))+.0009*down)*scaleDetail);
+  n=emboss(n,(.0034*rise*mix(1.,.55,cream)*(1.-.65*smoothstep(.2,.38,x))+.0009*down)*scaleDetail);
   gl_FragColor=vec4(lit(c,n,(1.-cream)*(1.-rust)*(.45+.55*mantle)),1.);
   #include <colorspace_fragment>
 }
@@ -302,6 +322,7 @@ export function plumage(lightDirection: { value: Vector3 }) {
     wedgeRoot: { value: 0 },
     relief: { value: 1 },
     fluff: { value: 1 },
+    unify: { value: 1 },
   };
   return {
     tailBend,
@@ -332,13 +353,20 @@ export function plumage(lightDirection: { value: Vector3 }) {
     }),
     update(
       css: (name: string) => string,
-      wing: { wedgeReach: number; wedgeRoot: number; relief: number; fluff: number },
+      wing: {
+        wedgeReach: number;
+        wedgeRoot: number;
+        relief: number;
+        fluff: number;
+        unify: boolean;
+      },
     ) {
       for (const [key, color] of Object.entries(colors)) color.value.set(css('--swallow-' + key));
       uniforms.wedgeReach.value = wing.wedgeReach;
       uniforms.wedgeRoot.value = wing.wedgeRoot;
       uniforms.relief.value = wing.relief;
       uniforms.fluff.value = wing.fluff;
+      uniforms.unify.value = wing.unify ? 1 : 0;
     },
   };
 }

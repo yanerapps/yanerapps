@@ -72,6 +72,7 @@ export const WING = {
   wedgeReach: 0.49, // covert wedge: how far out along the leading edge it reaches
   wedgeRoot: 0.61, // and the chord fraction it leaves uncovered at the root
   fluff: 1, // how far the feather tips along the back and the underside stand out of the outline; 0 removes them
+  unify: true, // one feather size curve and one set of edge, relief and grain rules; false paints each part its old way
   relief: 1, // how far the feathers stand out of the surface under the light; 0 paints them flat
   rootOffsetX: 0, // live offsets for the distributed flight-feather attachment line
   rootOffsetZ: 0,
