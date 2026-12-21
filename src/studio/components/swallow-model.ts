@@ -46,6 +46,7 @@ export const WING = {
   whipTip: 0.52,
   fold: 0.335, // a shallow hand fold on the recovery
   foldSweep: 0.14, // and a touch back
+  splay: 0, // the primaries fan apart by this much at the outermost feather through the power stroke
   tuck: 0, // how far the whole wing folds toward its perched shape in mid-recovery; 0 leaves it spread
   twistRoot: 0.04, // leading edge pitched down through the power stroke, per section
   twistMid: 0.155,
@@ -277,6 +278,8 @@ export function buildSwallow(lightDirection: { value: Vector3 }) {
     const fold = env * Math.max(0, -Math.sin(hand)) ** 2;
     // The arm draws in before the hand does, so the tuck follows the arm's phase.
     const tuck = W.tuck * env * Math.max(0, -Math.sin(arm)) ** 2;
+    // Spread widest early in the downstroke, gathered again by the middle of the recovery.
+    paint.splay.value = W.splay * env * open * (0.5 + 0.5 * Math.cos(tip - 1));
     const sweep = (p: number) => 0.5 * (1 - Math.cos(p + W.lead));
     const reach = (p: number) => Math.max(0, -Math.sin(p + (1.5 - W.reachPeak) * Math.PI)) ** 2;
     const bank = track * (0.115 * Math.sin(seconds * 1.29) + gust * 0.145 * Math.sin(t * 4.2));

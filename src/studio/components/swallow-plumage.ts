@@ -38,6 +38,7 @@ const vertexShader = /* glsl */ `
 uniform mat3 gaze;
 attribute vec2 plume;
 uniform vec2 tailBend;
+uniform float splay;
 varying vec3 vN, vEye, vP;
 varying vec2 vUV, vPlume;
 void main(){
@@ -51,6 +52,15 @@ void main(){
   #include <skinnormal_vertex>
   vN=normalMatrix*objectNormal;
   #include <begin_vertex>
+  // The primaries fan apart: each turns about its own root, the outer ones furthest. The roots follow
+  // the attachment line in wingGeometry. Done before the fold, so a closing wing gathers them again.
+  if (splay != 0. && abs(plume.x) < .5 && plume.y > 6.5) {
+    float z=.45+.028*(plume.y-7.);
+    vec2 root=vec2(.057+.068*sin(z*3.6)-.046*z*z-.084,z);
+    float turn=splay*(plume.y-7.)/9.;
+    vec2 d=transformed.xz-root;
+    transformed.xz=root+vec2(d.x*cos(turn)+d.y*sin(turn),d.y*cos(turn)-d.x*sin(turn));
+  }
   #include <morphtarget_vertex>
   #include <skinning_vertex>
   #ifdef TORSO
@@ -241,8 +251,10 @@ export function plumage(lightDirection: { value: Vector3 }) {
   const tailBend = new Vector2();
   const gaze = new Matrix3();
   const closed = { value: 0 };
+  const splay = { value: 0 };
   const uniforms = {
     tailBend: { value: tailBend },
+    splay,
     ...colors,
     closed,
     gaze: { value: gaze },
@@ -254,6 +266,7 @@ export function plumage(lightDirection: { value: Vector3 }) {
     tailBend,
     gaze,
     closed,
+    splay,
     body: new ShaderMaterial({
       defines: { TORSO: 1 },
       uniforms,

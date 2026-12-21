@@ -75,6 +75,7 @@ const GROUPS: [string, Row[]][] = [
       ['fold', 'fold up', 0, 1, 0.01],
       ['foldSweep', 'fold back', 0, 1, 0.005],
       ['tuck', '上举收翅 (0 = 关)', 0, 0.7, 0.01],
+      ['splay', '下拍飞羽张开 (0 = 关)', 0, 0.5, 0.01],
       ['twistRoot', 'twist root', 0, 0.5, 0.01],
       ['twistMid', 'twist hand', 0, 0.6, 0.005],
       ['twistTip', 'twist tip', 0, 0.5, 0.01],
@@ -104,6 +105,7 @@ const STUDY: Partial<Params> = {
   hold: 0.2,
   linger: 0.5,
   overshoot: 0.22,
+  splay: 0.14,
 };
 const FORM: Key[] = ['wedgeReach', 'wedgeRoot', 'rootOffsetX', 'rootOffsetZ'];
 
