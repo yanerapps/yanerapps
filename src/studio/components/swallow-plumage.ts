@@ -98,9 +98,12 @@ void main(){
   float tips=(1.-smoothstep(.02,.2,fract(quill)))*(1.-smoothstep(.2,.85,fwidth(quill)));
   // A deep, curving collar separates rust on the throat from warm down.
   float breast=1.-edge(x-.218+.061*up+ruffle);
-  // The pale flank rises under the wing root, so the open underwing meets cream, not indigo.
-  float armpit=smoothstep(-.13,-.03,x)*(1.-smoothstep(.13,.21,x))*(1.-closed);
-  float side=edge(.08-up+.26*smoothstep(.16,.49,-x)+.42*armpit+fleck*.19);
+  // Below the line the wing hinges on, the flank is pale: the lifted wing uncovers cream, never indigo,
+  // and nothing pale shows above a lowered wing. At rest the patch stops short of the leading edge,
+  // inside the outline the folded wing covers.
+  float lifted=1.-smoothstep(.3,.6,closed);
+  float armpit=smoothstep(-.34,-.26,x)*(1.-smoothstep(mix(.06,.17,lifted),mix(.15,.21,lifted),x));
+  float side=max(edge(.08-up+.26*smoothstep(.16,.49,-x)+fleck*.19),armpit*edge(.041+.075*x-vP.y+fleck*.012));
   float cream=breast*side;
   float bib=edge(x-.332-.029*up+ruffle)*edge(-up-.21+fleck*.21);
   float blaze=edge(x-.448+.016*up+ruffle)*edge(up-.21+fleck*.09);
@@ -157,14 +160,17 @@ void main(){
   vec3 lining=mix(belly,vec3(.89,.62,.37),.2+.12*mottle)*vec3(1.17,1.14,1.07)
     *(1.+fleck*.56+.35*grain(vec2(p.x*1.6,p.y*6.+sin(p.x)*.85))+.39*grain(vec2(p.x*4.,p.y*9.+.34*sin(5.*p.x)))-.18*seam);
   float pale=0.;
+  // The underside takes its folded colours only while the wing lies against the body, not all the way through the unfurl.
+  float shut=smoothstep(.7,1.,closed);
   vec3 c;
   if(layer>4.5) {
     // The rolled front of the arm wraps from indigo to pale underwing.
-    float shoulder=smoothstep(-.045,.018,vP.y-.028*sin(vP.z*2.45));
+    // Height above the chord line: only the face that is clearly underneath is pale, so the rims stay blue from above.
+    float shoulder=smoothstep(-.022,.004,vP.y-.044*sin(vP.z*2.45)+.025*vP.z*vP.z-.075*vP.x);
     float inner=1.-smoothstep(.08,.5,vP.z);
     c=mix(lining*.9,back*(1.+.14*inner)+gloss*.11*inner,shoulder);
     c=mix(c,back*.55,smoothstep(.73,.91,vP.z));
-    c=mix(c,back*(.73+.22*brush),closed);
+    c=mix(c,back*(.73+.22*brush),mix(shut,closed,shoulder));
     iridescence=max(shoulder,closed);
     // Small overlapping contour feathers, the same scale as the mantle beside them.
     vec2 tile=vec2(vP.x*34.,vP.z*38.);
@@ -196,10 +202,11 @@ void main(){
     float white=1.-smoothstep(wedgeReach-.1,wedgeReach+.12,vP.z/1.35+
       max(0.,-vP.x)*wedgeRoot*2.);
     white*=1.-smoothstep(.178,.29,-vP.x);
-    pale=layer>0.?0.:white*(1.-closed);
+    // Only the face turned down is pale. From above, an under covert that shows past the upper ones stays dark.
+    pale=layer>0.||gl_FrontFacing?0.:white*(1.-shut);
     c=layer>0.?mix(back*.6,back*1.18,(covert-1.)*.43):back*.76;
     c=mix(c*shadow,lining*(.9+.1*shadow),pale);
-    c=mix(c,back*(.41+.39*covert/3.)*shadow,closed);
+    c=mix(c,back*(.41+.39*covert/3.)*shadow,layer<0.?shut:closed);
     iridescence=layer>0.?1.:.07;
   }
   if(layer<4.5){
@@ -209,12 +216,13 @@ void main(){
     if(abs(layer)>.5 && abs(layer)<3.5) {
       float shoulder=1.-smoothstep(.18,.76,vP.z);
       vec3 contour=layer>0.?(back*1.12+gloss*.12)*(1.+.18*brush):lining;
-      c=mix(c,contour,shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-closed));
+      if(layer<0.&&gl_FrontFacing)contour=c;
+      c=mix(c,contour,shoulder*(1.-smoothstep(.17,.34,-vP.x))*.78*(1.-(layer<0.?shut:closed)));
     }
   }
   if (closed > 0. && abs(layer)<3.5) {
     float fringe=pow(max(0.,1.-a),3.)*.08;
-    c+=closed*(fringe+.095*brush+.17*pow(t,8.))*gloss;
+    c+=closed*(1.-pale)*(fringe+.095*brush+.17*pow(t,8.))*gloss;
   }
   gl_FragColor=vec4(lit(c*mix(variation,1.+.1*seed,pale),n,iridescence),1.);
   #include <colorspace_fragment>
