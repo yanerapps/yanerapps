@@ -32,6 +32,7 @@ Every commit passes `check`, `lint`, `format:check`, `test` and `build`. The too
 - **English only.** There are no translated pages; `public/_redirects` sends the former `/zh-hans/*` and `/zh` addresses to their English pages.
 - **Theme**: `ThemeBoot.astro` sets `data-theme` on `<html>` before first paint, and `initTheme()` in `src/lib/theme.ts` wires every `[data-theme-toggle]`. Only a choice that differs from the system theme is stored (`localStorage` key `theme`), so it carries across the studio and the app pages, and switching back to the system theme follows it again.
 - **Navigation** is plain page loads; there is no client router.
+- **Home page showcase**: the studio home page lists every app that has a `showcase` entry and a `playStoreUrl` in `src/apps/registry.ts`, in registry order; the first one gets the large tile. A new app also needs its phone capture, alt text and ground color in `tiles` in `src/studio/components/AppShowcase.astro`; the build stops with a message if that entry is missing.
 - `compressHTML` is off: Astro 7's compressor drops the space where a line break comes before an inline element.
 
 ## Deploy — Cloudflare Workers static assets

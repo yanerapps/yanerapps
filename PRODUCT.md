@@ -69,7 +69,7 @@ A small studio that builds native apps per platform and looks after each one unt
 
 1. Every claim is checkable against the app or its privacy policy.
 2. Respect attention: no dark patterns, no urgency, no tracking.
-3. Small and focused: show few apps, each well, rather than a catalogue.
+3. Small and focused: the home page shows every published app once, in one showcase section; the detail of each app lives on its own product page (founder decision, 2026-12-20).
 4. Legal and support pages are first-class; they are often the first page a visitor sees.
 5. Work without JavaScript; motion and 3D are enhancements.
 
