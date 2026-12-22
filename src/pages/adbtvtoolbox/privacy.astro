@@ -1,0 +1,188 @@
+---
+import Layout from '../../studio/layouts/Layout.astro';
+import { mailto, studio } from '../../apps/registry';
+
+const title = 'Privacy Policy — ADB TV Toolbox';
+const description = 'Privacy policy for ADB TV Toolbox: Clean & Remote (com.yanerapps.tvmanager), an Android app that turns off TV apps and works as a TV remote over your local network, by Yaner Apps.';
+---
+
+<Layout title={title} description={description}>
+  <div class="prose">
+    <nav aria-label="ADB TV Toolbox navigation" class="product-nav">
+      <a href="/privacy">Privacy by app</a> <span aria-hidden="true">/</span> ADB TV Toolbox
+    </nav>
+    <div class="prose-header">
+      <h1>Privacy Policy</h1>
+      <p class="lede">ADB TV Toolbox: Clean &amp; Remote for Android (<code>com.yanerapps.tvmanager</code>)</p>
+      <div class="meta">
+        <span>Effective: from ADB TV Toolbox&rsquo;s release on Google Play</span>
+        <span>&middot;</span>
+        <span>Updated: 22 Dec 2026</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p><strong>In short:</strong> ADB TV Toolbox has no accounts and no servers of our own. Your saved TVs, the app&rsquo;s connection key and the history of what it turned off stay on your phone. Commands, remote key presses and the text you type go straight from your phone to your TV over your local network; we never receive them, and neither does Google. The free version shows ads from Google AdMob; if you buy ADB TV Toolbox Pro, Google Play handles the payment and we never see your payment details. There are no analytics, and we never sell your personal information.</p>
+    </div>
+
+    <p>
+      ADB TV Toolbox connects your phone to an Android TV, Google TV or Fire TV on the same network through the TV&rsquo;s own network debugging (ADB). It turns off preinstalled TV apps you choose, turns them back on, and works as a remote and keyboard for the TV. It is made by Yaner Apps, an independent developer studio (&ldquo;we&rdquo;, &ldquo;us&rdquo;). This page says what the app does with your data.
+    </p>
+
+    <h2>What stays on your phone</h2>
+    <p>
+      ADB TV Toolbox keeps the following in its private storage on your phone. It is never sent to us, and we have no way to read it:
+    </p>
+    <ul>
+      <li><strong>Your saved TVs</strong>: the name you give each TV (its model by default), its model, and the last IP address and port that worked. To recognise a TV again when its address changes, the app also stores a one-way code made from the TV&rsquo;s maker, model, serial number and Android ID; the serial number and Android ID themselves are not stored.</li>
+      <li><strong>The connection key</strong>: a key pair the app creates the first time you connect a TV. Its private part never leaves your phone; the TV keeps the public part once you allow this phone (see below).</li>
+      <li><strong>Snapshots and history</strong>: for each batch of apps you turn off, the TV&rsquo;s code and model, when the batch started, and each app&rsquo;s package name with its state and how it was turned off, so Rollback can turn them back on later.</li>
+      <li><strong>Pro status</strong>: a copy of your Google Play purchase token, protected with a key that never leaves your phone.</li>
+    </ul>
+    <p>
+      The app does not store the pairing code you type, your key presses or the text you send with the phone keyboard. That text is kept only in memory while it is being sent, in a field the phone keyboard does not learn from, and is cleared once the TV has received all of it.
+    </p>
+    <p>
+      This stored data is excluded from Android cloud backup and from device-to-device transfer. Uninstalling the app removes everything it stored on your phone.
+    </p>
+    <p>
+      When an ad, the consent form or a Google Play request fails, the app writes the error code and message to Android&rsquo;s system log (logcat) on your phone. It never writes a TV address, a TV&rsquo;s app list or text you typed there, and it does not save or upload these messages.
+    </p>
+    <p>
+      <strong>The sample TV.</strong> &ldquo;Try the sample TV&rdquo; runs a pretend TV inside the app. It opens no connection, sends nothing to any TV, asks for no permission, shows no ads and is never saved.
+    </p>
+
+    <h2>What goes between your phone and your TV</h2>
+    <p>
+      Everything ADB TV Toolbox does with a TV goes directly from your phone to that TV over your local network. None of it passes through us, Google or anyone else, and we never receive it.
+    </p>
+    <ul>
+      <li><strong>Finding TVs.</strong> When you tap Scan, your phone listens on the local network for TVs that announce Wireless debugging, and the app lists the names and addresses they announce. TVs using port 5555 are added by typing their IP address.</li>
+      <li><strong>Connecting.</strong> The app sends the TV its public key with the name <code>ADBTVToolbox@</code> followed by your phone&rsquo;s model. The TV asks you to allow it, or you pair with the 6-digit code the TV shows. The code is checked by the pairing protocol and is never sent in readable form. The TV keeps this phone&rsquo;s key until you withdraw it in the TV&rsquo;s Developer options.</li>
+      <li><strong>Reading the TV.</strong> The app reads the TV&rsquo;s maker, model, serial number and Android ID (to recognise it), the list of installed apps and whether each is on, and the TV&rsquo;s free storage. While the TV&rsquo;s status card is on screen, it measures the connection delay every 10 seconds with a short test command.</li>
+      <li><strong>What you ask it to do.</strong> Turning the apps you chose off and back on, remote key presses, the text you send with the phone keyboard, and opening apps from Quick Launch.</li>
+    </ul>
+    <p>
+      <strong>Encryption on your network.</strong> Connections made through the TV&rsquo;s Wireless debugging (Android 11 and later) are encrypted with TLS, and so is pairing. Connections on port 5555 (called Network debugging or ADB debugging, as on Fire TV) use Android&rsquo;s older ADB protocol, which is not encrypted: someone who can watch the traffic on your local network could read the commands, key presses and typed text. Use port 5555 only on a network you trust, and avoid sending passwords over it on a shared network.
+    </p>
+    <p>
+      Network debugging gives any phone or computer you allow full control of the TV&rsquo;s apps and settings. Only connect TVs you own or are allowed to manage, and you can turn debugging off on the TV when you are done.
+    </p>
+
+    <h2>Local network permission</h2>
+    <p>
+      On Android 17 and later, reaching a TV needs Android&rsquo;s <strong>local network access</strong> permission. ADB TV Toolbox asks for it only when you tap Scan or Connect, and uses it only to find and talk to TVs on your network. If you refuse, the app cannot reach a TV, and you can allow it later in Android&rsquo;s settings. On Android 16 and earlier no permission is asked. The app never asks for your location.
+    </p>
+
+    <h2>Ads and consent</h2>
+    <p>The free version of ADB TV Toolbox shows ads from Google AdMob only, with no other ad network and no mediation:</p>
+    <ul>
+      <li>One banner, on the Clean up and Rollback screens only. Never on the Remote, in Settings, during setup or on the sample TV, and never while a sheet, a dialog or the keyboard covers the page.</li>
+      <li>No full-screen, app-open or rewarded ads.</li>
+    </ul>
+    <p>
+      The app asks for ad consent only after you have left setup, and the Google Mobile Ads SDK is not started while you are on the sample TV. Once you have bought ADB TV Toolbox Pro, the app shows no ads, does not ask for ad consent and does not start the SDK. If you buy Pro while the app is running, the SDK that had already started stays loaded until the app is closed, without showing ads. Ads are set as not directed at children and limited to content rated PG.
+    </p>
+    <p>
+      <strong>Consent.</strong> In the EEA, the UK, Switzerland and US states whose privacy laws require it, the app asks for your choice through Google&rsquo;s certified User Messaging Platform before ads are requested. Where Google says a choice applies to you, <strong>Settings &rarr; Privacy choices</strong> lets you change it at any time. If you decline, the app stays fully usable; Google may still show limited, non-personalised ads.
+    </p>
+    <p>
+      You can reset or delete your advertising ID at any time in Android&rsquo;s <strong>Settings &rarr; Privacy &rarr; Ads</strong> (the exact path varies by phone). Google&rsquo;s handling of ad data is governed by the
+      <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>; see also
+      <a href="https://support.google.com/admob/answer/6128543" rel="noopener" target="_blank">how Google uses data in AdMob</a>.
+    </p>
+
+    <h2>Buying ADB TV Toolbox Pro</h2>
+    <p>
+      ADB TV Toolbox Pro is a one-time purchase sold and billed entirely by Google Play. We never receive your card number, billing address or other payment details, and the app has no server that receives your purchases. Google Play gives us order records for our sales, such as the order number, product, price and date, which we use only for accounting, refunds and support.
+    </p>
+    <p>
+      The app asks Google Play whether you own Pro when you open it, when you return to it and when you tap <strong>Restore purchase</strong>. It keeps a copy of the confirmed purchase token on your phone, protected with a key that never leaves it, so Pro keeps working on a network without internet access. If Google Play reports the purchase refunded, Pro ends and the copy is deleted. Losing Pro deletes nothing else: saved TVs, snapshots and Rollback stay. Refunds and payment methods are handled by Google Play under your Google account; see the
+      <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" rel="noopener" target="_blank">Google Payments Privacy Notice</a>.
+    </p>
+
+    <h2>What Google receives</h2>
+    <ul>
+      <li><strong>Google AdMob and the User Messaging Platform</strong> (while the ads SDK runs, as described above): your advertising ID and app set ID, your IP address (from which Google may estimate a general location), device and app information, how you interact with ads, SDK diagnostics, and your consent choices. Google uses this for advertising, analytics, and fraud prevention and security, and to record your consent.</li>
+      <li><strong>Google Play Billing</strong>: the product you buy, to sell Pro and confirm that you own it.</li>
+    </ul>
+    <p>
+      Google receives this as an independent controller under its own terms. None of it includes your TVs, their addresses or app lists, your history, your key presses or the text you type.
+    </p>
+
+    <h2>Permissions</h2>
+    <p>
+      Android asks you to allow only <strong>local network access</strong>, on Android 17 and later, as described above. The others are granted at install with no prompt: normal permissions, which Android gives any app that declares them, and one signature permission, which only apps signed by us can hold.
+    </p>
+    <ul>
+      <li><strong>Internet access</strong>, to connect to your TV and, for ads and purchases, to Google.</li>
+      <li><strong>Local network access</strong>, as above.</li>
+      <li><strong>Network state</strong> (<code>ACCESS_NETWORK_STATE</code>), from the Google Mobile Ads SDK and the WorkManager library it uses, so they can tell whether your phone is online.</li>
+      <li><strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), from the Google Mobile Ads SDK, so it can read the advertising ID for ads in the free version.</li>
+      <li><strong>Google Play billing</strong> (<code>com.android.vending.BILLING</code>), from the Google Play Billing Library, to sell Pro.</li>
+      <li><strong>The app&rsquo;s own internal permission</strong> (<code>com.yanerapps.tvmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), a signature permission from AndroidX, which only lets parts of the app send messages to each other and keeps other apps out.</li>
+    </ul>
+    <p>
+      ADB TV Toolbox does not ask for your location, contacts, camera, microphone, photos, files or notifications, and it cannot see the list of apps on your phone.
+    </p>
+
+    <h2>Send feedback</h2>
+    <p>
+      <strong>Settings &rarr; Send feedback</strong> opens an email to us in your email app with a subject and a pre-filled note of the app version, the Android version and API level, and your phone&rsquo;s maker and model. If no email app is installed, the app copies our address and that text to the clipboard instead. Nothing is sent unless you send an email yourself, and it never includes a TV&rsquo;s name, address, app list or key. We keep feedback emails we receive as described below.
+    </p>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>No accounts, sign-in or profiles.</li>
+      <li>No servers of our own, so we hold no copy of your TVs, your history or anything you send to a TV.</li>
+      <li>No analytics or crash-reporting SDKs added by us. The Google Mobile Ads SDK collects its own diagnostics, which we do not receive.</li>
+      <li>No sale of personal information, and never your TVs, history, key presses or typed text to anyone.</li>
+    </ul>
+
+    <h2>Deleting your data</h2>
+    <ul>
+      <li><strong>A saved TV</strong>: remove it from the TV list. Its history is kept on your phone, so Rollback still works if that TV connects again.</li>
+      <li><strong>Everything on your phone</strong>, history included: uninstall the app, or clear its storage in Android&rsquo;s app settings. Apps you turned off stay off on the TV, so turn them back on with Rollback first if you want them back.</li>
+      <li><strong>This phone&rsquo;s access to a TV</strong>: on the TV, withdraw debugging authorisations in Developer options, and turn network debugging off.</li>
+      <li><strong>Advertising data held by Google</strong>: use Privacy choices in the app and Google&rsquo;s own controls.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>
+      ADB TV Toolbox is a tool for adults who manage their own TVs. It is not directed at children, and we do not knowingly collect data from children.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy changes, the new version will be posted on this page with a new date.
+    </p>
+
+    <h2>Additional information for the EEA, UK and Switzerland</h2>
+    <p>
+      The controller is Yaner Yang, publishing as Yaner Apps, reachable at <a href={mailto()}>{studio.email}</a>. Google acts as an independent controller for the data its SDKs and Google Play receive, under its own policies. We process personal data for these purposes:
+    </p>
+    <ul>
+      <li><strong>Providing Pro you bought</strong>: your Google Play purchase status and token, and the order records Google Play provides. Necessary to perform the contract you entered into when buying (Art. 6(1)(b) GDPR).</li>
+      <li><strong>Personalised ads, and storing or reading ad identifiers on your phone</strong>: your consent (Art. 6(1)(a)), which you can withdraw at any time in Privacy choices.</li>
+      <li><strong>Non-personalised ads, ad measurement and fraud prevention</strong>: our legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your phone.</li>
+      <li><strong>Answering email you send us</strong>: your address, your message and the app and device details it carries, based on our legitimate interest in responding (Art. 6(1)(f)). We delete it once the matter is closed, within 12 months at the latest.</li>
+    </ul>
+    <p>
+      Data that stays on your phone, and what your phone sends to your TV, is not processed by us at all. You are not required to provide any personal data; if you decline consent, you may still see limited, non-personalised ads. Google may process data in the United States and other countries, relying on the EU-U.S. Data Privacy Framework, its UK Extension and the Swiss-U.S. Data Privacy Framework, and on Standard Contractual Clauses where needed (see
+      <a href="https://policies.google.com/privacy/frameworks" rel="noopener" target="_blank">Google's data transfer frameworks</a>).
+    </p>
+    <p>
+      You have the right to access, rectify and erase your personal data, to restrict or object to its processing, to data portability, and to withdraw consent at any time without affecting the lawfulness of processing before the withdrawal, and to lodge a complaint with a data protection supervisory authority where you live or work.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Since ADB TV Toolbox keeps your TVs and history on your phone, you can rename and remove saved TVs and see your history directly in the app, and delete it as described above. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Yaner Apps &mdash; <a href={mailto()}>{studio.email}</a>
+    </p>
+  </div>
+</Layout>
