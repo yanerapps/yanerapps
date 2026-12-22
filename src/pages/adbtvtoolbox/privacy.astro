@@ -35,12 +35,12 @@ const description = 'Privacy policy for ADB TV Toolbox: Clean & Remote (com.yane
     </p>
     <ul>
       <li><strong>Your saved TVs</strong>: the name you give each TV (its model by default), its model, and the last IP address and port that worked. To recognise a TV again when its address changes, the app also stores a one-way code made from the TV&rsquo;s maker, model, serial number and Android ID; the serial number and Android ID themselves are not stored.</li>
-      <li><strong>The connection key</strong>: a key pair the app creates the first time you connect a TV. Its private part never leaves your phone; the TV keeps the public part once you allow this phone (see below).</li>
+      <li><strong>The connection key</strong>: a key pair the app creates the first time you connect a TV. Its private part never leaves your phone; the TV may keep the public part (see below).</li>
       <li><strong>Snapshots and history</strong>: for each batch of apps you turn off, the TV&rsquo;s code and model, when the batch started, and each app&rsquo;s package name with its state and how it was turned off, so Rollback can turn them back on later.</li>
       <li><strong>Pro status</strong>: a copy of your Google Play purchase token, protected with a key that never leaves your phone.</li>
     </ul>
     <p>
-      The app does not store the pairing code you type, your key presses or the text you send with the phone keyboard. That text is kept only in memory while it is being sent, in a field the phone keyboard does not learn from, and is cleared once the TV has received all of it.
+      The app does not store the pairing code you type, your key presses or the text you send with the phone keyboard. That text is typed into a field the phone keyboard does not learn from and is kept only in the app&rsquo;s memory: from when you type it until the TV has received all of it, you delete it, or the app is closed. If you tap Stop or the TV refuses part of it, it stays in the field until then.
     </p>
     <p>
       This stored data is excluded from Android cloud backup and from device-to-device transfer. Uninstalling the app removes everything it stored on your phone.
@@ -49,17 +49,20 @@ const description = 'Privacy policy for ADB TV Toolbox: Clean & Remote (com.yane
       When an ad, the consent form or a Google Play request fails, the app writes the error code and message to Android&rsquo;s system log (logcat) on your phone. It never writes a TV address, a TV&rsquo;s app list or text you typed there, and it does not save or upload these messages.
     </p>
     <p>
-      <strong>The sample TV.</strong> &ldquo;Try the sample TV&rdquo; runs a pretend TV inside the app. It opens no connection, sends nothing to any TV, asks for no permission, shows no ads and is never saved.
+      <strong>The sample TV.</strong> &ldquo;Try the sample TV&rdquo; runs a pretend TV inside the app. It opens no connection to a TV, sends nothing to any TV, asks for no TV permission, shows no ads and is never saved. The app still asks Google Play about Pro when it opens, as described below.
     </p>
 
     <h2>What goes between your phone and your TV</h2>
     <p>
       Everything ADB TV Toolbox does with a TV goes directly from your phone to that TV over your local network. None of it passes through us, Google or anyone else, and we never receive it.
     </p>
+    <p>
+      When you open the app, it connects by itself to the TV you used last, if that TV is saved, and reads the TV&rsquo;s identity and its list of apps, as described below.
+    </p>
     <ul>
       <li><strong>Finding TVs.</strong> When you tap Scan, your phone listens on the local network for TVs that announce Wireless debugging, and the app lists the names and addresses they announce. TVs using port 5555 are added by typing their IP address.</li>
-      <li><strong>Connecting.</strong> The app sends the TV its public key with the name <code>ADBTVToolbox@</code> followed by your phone&rsquo;s model. The TV asks you to allow it, or you pair with the 6-digit code the TV shows. The code is checked by the pairing protocol and is never sent in readable form. The TV keeps this phone&rsquo;s key until you withdraw it in the TV&rsquo;s Developer options.</li>
-      <li><strong>Reading the TV.</strong> The app reads the TV&rsquo;s maker, model, serial number and Android ID (to recognise it), the list of installed apps and whether each is on, and the TV&rsquo;s free storage. While the TV&rsquo;s status card is on screen, it measures the connection delay every 10 seconds with a short test command.</li>
+      <li><strong>Connecting.</strong> The app sends the TV its public key with the name <code>ADBTVToolbox@</code> followed by your phone&rsquo;s model. The TV asks you to allow it, or you pair with the 6-digit code the TV shows. The code is checked by the pairing protocol and is never sent in readable form. If you tick &ldquo;Always allow&rdquo; or pair with a code, the TV remembers this phone&rsquo;s key until you withdraw it in the TV&rsquo;s Developer options or the TV drops it after a period without use; otherwise it asks again next time.</li>
+      <li><strong>Reading the TV.</strong> The app reads the TV&rsquo;s maker, model, serial number and Android ID (to recognise it), the list of installed apps and whether each is on, and the TV&rsquo;s free storage. While the TV&rsquo;s status card is on screen, it measures the connection delay with a short test command and reads the free storage again, every 10 seconds.</li>
       <li><strong>What you ask it to do.</strong> Turning the apps you chose off and back on, remote key presses, the text you send with the phone keyboard, and opening apps from Quick Launch.</li>
     </ul>
     <p>
@@ -81,10 +84,10 @@ const description = 'Privacy policy for ADB TV Toolbox: Clean & Remote (com.yane
       <li>No full-screen, app-open or rewarded ads.</li>
     </ul>
     <p>
-      The app asks for ad consent only after you have left setup, and the Google Mobile Ads SDK is not started while you are on the sample TV. Once you have bought ADB TV Toolbox Pro, the app shows no ads, does not ask for ad consent and does not start the SDK. If you buy Pro while the app is running, the SDK that had already started stays loaded until the app is closed, without showing ads. Ads are set as not directed at children and limited to content rated PG.
+      The Google Mobile Ads SDK is not started while you are on the sample TV. Once you have bought ADB TV Toolbox Pro, the app shows no ads, does not ask for ad consent on its own and does not start the SDK. If you buy Pro while the app is running, the SDK that had already started stays loaded until the app is closed, without showing ads. On a new phone, if Google Play does not confirm your purchase within about 4 seconds of opening, the app treats you as a free user until it does, so it may ask for consent and show an ad in the meantime. Ads are set as not directed at children and limited to content rated PG.
     </p>
     <p>
-      <strong>Consent.</strong> In the EEA, the UK, Switzerland and US states whose privacy laws require it, the app asks for your choice through Google&rsquo;s certified User Messaging Platform before ads are requested. Where Google says a choice applies to you, <strong>Settings &rarr; Privacy choices</strong> lets you change it at any time. If you decline, the app stays fully usable; Google may still show limited, non-personalised ads.
+      <strong>Consent.</strong> In the EEA, the UK, Switzerland and US states whose privacy laws require it, the app asks for your choice through Google&rsquo;s certified User Messaging Platform before ads are requested. To do so, the free version contacts Google&rsquo;s consent service once each time you open the app, after you have left setup, usually before the ads SDK starts. Where Google says a choice applies to you, <strong>Settings &rarr; Privacy choices</strong> lets you change it at any time. Once you have bought Pro, Privacy choices may still be there, and you can open the consent form from it. If you decline, the app stays fully usable; Google may still show limited, non-personalised ads.
     </p>
     <p>
       You can reset or delete your advertising ID at any time in Android&rsquo;s <strong>Settings &rarr; Privacy &rarr; Ads</strong> (the exact path varies by phone). Google&rsquo;s handling of ad data is governed by the
@@ -103,7 +106,8 @@ const description = 'Privacy policy for ADB TV Toolbox: Clean & Remote (com.yane
 
     <h2>What Google receives</h2>
     <ul>
-      <li><strong>Google AdMob and the User Messaging Platform</strong> (while the ads SDK runs, as described above): your advertising ID and app set ID, your IP address (from which Google may estimate a general location), device and app information, how you interact with ads, SDK diagnostics, and your consent choices. Google uses this for advertising, analytics, and fraud prevention and security, and to record your consent.</li>
+      <li><strong>Google&rsquo;s User Messaging Platform</strong> (when the app checks your consent and when you open Privacy choices, as described above): your IP address, device and app information, and your consent choices, to show the consent form and record your choice.</li>
+      <li><strong>Google AdMob</strong> (while the ads SDK runs, as described above): your advertising ID and app set ID, your IP address (from which Google may estimate a general location), device and app information, how you interact with ads, SDK diagnostics, and your consent choices. Google uses this for advertising, analytics, and fraud prevention and security.</li>
       <li><strong>Google Play Billing</strong>: the product you buy, to sell Pro and confirm that you own it.</li>
     </ul>
     <p>
@@ -141,7 +145,7 @@ const description = 'Privacy policy for ADB TV Toolbox: Clean & Remote (com.yane
 
     <h2>Deleting your data</h2>
     <ul>
-      <li><strong>A saved TV</strong>: remove it from the TV list. Its history is kept on your phone, so Rollback still works if that TV connects again.</li>
+      <li><strong>A saved TV</strong>: remove it from the TV list. The TV you are connected to cannot be removed, and the app connects to the last used TV by itself when it opens, so first connect another TV, or remove it while it is off or out of reach. Its history is kept on your phone, so Rollback still works if that TV connects again.</li>
       <li><strong>Everything on your phone</strong>, history included: uninstall the app, or clear its storage in Android&rsquo;s app settings. Apps you turned off stay off on the TV, so turn them back on with Rollback first if you want them back.</li>
       <li><strong>This phone&rsquo;s access to a TV</strong>: on the TV, withdraw debugging authorisations in Developer options, and turn network debugging off.</li>
       <li><strong>Advertising data held by Google</strong>: use Privacy choices in the app and Google&rsquo;s own controls.</li>
@@ -177,7 +181,7 @@ const description = 'Privacy policy for ADB TV Toolbox: Clean & Remote (com.yane
 
     <h2>Your rights</h2>
     <p>
-      Since ADB TV Toolbox keeps your TVs and history on your phone, you can rename and remove saved TVs and see your history directly in the app, and delete it as described above. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
+      Since ADB TV Toolbox keeps your TVs and history on your phone, you can rename saved TVs and remove those you are not connected to, and see the history of the TV you are connected to, directly in the app. To delete history, see &ldquo;Deleting your data&rdquo; above. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
     </p>
 
     <h2>Contact</h2>
