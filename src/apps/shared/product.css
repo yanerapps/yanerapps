@@ -221,6 +221,7 @@ html:has(.technical) {
   transition: background-color 0.2s;
 }
 .product .header :is(.mobile-menu-btn, .theme-switch):hover {
+  color: inherit;
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .product .header .mobile-menu-btn > span:last-child {
