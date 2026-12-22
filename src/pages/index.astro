@@ -96,6 +96,7 @@ const jsonLd = {
         </div>
         <div class="postmark" aria-hidden="true">
           <img src="/sky/swallow-stamp.webp" width="1060" height="684" alt="" loading="lazy" />
+          <span><img src="/favicon.svg" width="34" height="34" alt="" loading="lazy" /> {studio.name}</span>
         </div>
       </div>
     </section>
@@ -359,15 +360,32 @@ const jsonLd = {
     to { transform: none; }
   }
   .seal-print img { width: 100%; }
+  /* A postcard: white paper in both themes, so its ink keeps the light theme's colors. */
   .postmark {
+    position: relative;
     border: 10px solid #fff;
+    background: #fff;
     border-radius: 2px;
     box-shadow: 0 10px 24px -14px #0004;
     justify-self: center;
     width: min(85%, 530px);
     aspect-ratio: 1.55;
+    container-type: inline-size;
+    color-scheme: light;
   }
-  .postmark img { width: 100%; height: 100%; object-fit: cover; }
+  .postmark > img { width: 100%; height: 100%; object-fit: cover; }
+  .postmark span {
+    position: absolute;
+    top: 4cqw;
+    left: 4cqw;
+    display: flex;
+    align-items: center;
+    gap: 1.4cqw;
+    color: #101214;
+    font: 510 4.8cqw/1 var(--display);
+    letter-spacing: -.04em;
+  }
+  .postmark span img { width: 7cqw; height: auto; }
   .foot { flex-wrap: wrap; padding-block: 32px; }
   .signature { gap: 8px; }
 

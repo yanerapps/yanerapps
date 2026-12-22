@@ -113,7 +113,7 @@ The bird, the eave and the sky are procedural three.js: WebGPU, with WebGL 2 as 
 
 `npm test` checks that the pose never jumps, from the perch through the loop's seam, that the camera turns gently and stays clear of raised wings, and that the wings mirror each other.
 
-The home page shows a still of the perch until the live model renders, and keeps it if JavaScript or the GPU is unavailable. Regenerate the stills (wide, medium and narrow in both themes, and the stamp in the contact section) after changing the bird, the sky or the hero's layout. The render script needs Google Chrome and `cwebp`.
+The home page shows a still of the perch until the live model renders, and keeps it if JavaScript or the GPU is unavailable. Regenerate the stills (wide, medium and narrow in both themes, and the stamp in the contact section, a glide seen from above seven seconds into the film) after changing the bird, the sky or the hero's layout. The render script needs Google Chrome and `cwebp`.
 
 1. Run `npm run build` and `npm run preview -- --port 4322`.
 2. In another terminal, run `npm run sky-poster -- http://localhost:4322`.
