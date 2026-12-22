@@ -41,7 +41,7 @@ import { LIFT, courseAt, departure, smooth } from './swallow-flight.ts';
 import { SUN, createSky, night } from './swallow-sky.ts';
 
 const EXPOSURE = 1 / 90; // seconds the shutter stays open
-const SPEED = 40; // metres per second past the clouds; faster than the bird really is, or they seem to stand still
+const SPEED = 40; // meters per second past the clouds; faster than the bird really is, or they seem to stand still
 // Pixel ratio cap and sub-frames, best first; a slow machine walks down the list.
 const QUALITY: [ratio: number, samples: number][] = [
   [2, 8],

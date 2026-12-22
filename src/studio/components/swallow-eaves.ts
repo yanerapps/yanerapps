@@ -1,4 +1,4 @@
-// The upturned corner of a tiled eave, where the film opens. Built in the bird's own centimetres.
+// The upturned corner of a tiled eave, where the film opens. Built in the bird's own centimeters.
 import {
   BufferGeometry,
   Color,
@@ -90,7 +90,7 @@ export function makeEaves() {
       span = detail === 2 ? 3 : 2;
     for (let j = 0; j < 6; j++) {
       const start = j * 0.27;
-      surface(span, arc, (i + j) % 2 === 0 ? clay : 0x394c5b, (v, u) => {
+      surface(1, arc, (i + j) % 2 === 0 ? clay : 0x394c5b, (v, u) => {
         const [px, py, pz] = origin(s, start + v * 0.286);
         const r = size * (1 - 0.052 * v);
         const a = Math.PI * u;

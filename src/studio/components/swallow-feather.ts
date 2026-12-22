@@ -253,9 +253,9 @@ export function featherMaterial({ body = false } = {}) {
     let tangent = rotate(T, q);
     let across = rotate(B.mul(side), q);
     if (body) {
-      // Contour feathers ride rigidly on the bent body.
-      const x = root.x;
-      p = bendBody(root.xyz).add(turnBody(rotate(local, q), x));
+      // Bent point by point like the skin below, so no feather dives under its neighbours when the head turns.
+      const x = p.x.toVar();
+      p = bendBody(p);
       normal = turnBody(normal, x);
       tangent = turnBody(tangent, x);
       across = turnBody(across, x);
@@ -278,12 +278,19 @@ export function featherMaterial({ body = false } = {}) {
   const upper = N0.dot(positionViewDirection).greaterThan(0).select(1, 0).toVar('featherUpper'); // 1 seen from its outer face
   const N = N0.mul(upper.mul(2).sub(1)).toVar('featherFace');
 
-  // Barbs leave the shaft at about 42 degrees.
+  // Barbs leave the shaft at about 42 degrees; the belly's are softer, and lie closer along it.
+  const pale = smoothstep(0.2, 0.6, ink.y).mul(covert).toVar('pale');
   const pitch = mix(19, 34, covert);
-  const line = s.sub(reach.mul(1.1)).toVar('barbLine');
+  const line = s.sub(reach.mul(mix(1.1, 2.6, pale))).toVar('barbLine');
   const barb = line.mul(pitch).toVar('barb');
   const crisp = fall(0.3, 1.1, barb.fwidth()).toVar('barbCrisp');
   const groove = sin(barb.mul(Math.PI * 2));
+  // Down hangs in fine strands of uneven weight.
+  const strand = Fn(() => {
+    const at = line.mul(13).add(seed.mul(83)).add(hand.mul(17)).add(200);
+    const t = smoothstep(0, 1, fract(at));
+    return mix(hash(floor(at)), hash(floor(at).add(1)), t);
+  })().toVar('strand');
 
   // Splits: here and there the barbs let go and leave a notch that opens towards the edge.
   const pace = mix(1.15, 2.4, covert);
@@ -313,6 +320,7 @@ export function featherMaterial({ body = false } = {}) {
   const soft = reach.fwidth().max(0.002);
   const rachis = fall(girth.sub(soft), girth.add(soft), reach)
     .mul(mix(1, 0.6, covert))
+    .mul(pale.mul(0.8).oneMinus())
     .toVar('rachis');
 
   // Stochastic alpha: each pass keeps a different slice, so the sum blends feathers in true order.
@@ -333,7 +341,8 @@ export function featherMaterial({ body = false } = {}) {
       ),
     ).toVar();
     // Clumps of barbs tilt together, which breaks up the sheen.
-    n.addAssign(rise.mul(lot.sub(0.5).mul(mix(0.1, 0.16, covert))));
+    n.addAssign(rise.mul(lot.sub(0.5).mul(mix(mix(0.1, 0.16, covert), 0.05, pale))));
+    n.addAssign(rise.mul(strand.sub(0.5).mul(pale).mul(0.18)));
     n.addAssign(
       vB.mul(
         rachis
@@ -378,9 +387,9 @@ export function featherMaterial({ body = false } = {}) {
       c.assign(mix(c, vec3(0.74, 0.74, 0.7), window));
     });
     // Contour feathers: a dark downy base and a hair of shade along the rim, both faint when pale.
-    const pale = smoothstep(0.08, 0.5, c.dot(vec3(0.3, 0.6, 0.1)));
-    const down = smoothstep(0.15, 0.6, u);
-    c.mulAssign(mix(1, mix(mix(0.5, 0.86, pale), 1, down), covert));
+    // On the belly the shade reaches out to where the feather ahead ends, which sets the two apart.
+    const down = smoothstep(mix(0.15, 0.5, pale), mix(0.6, 0.94, pale), u);
+    c.mulAssign(mix(1, mix(mix(vec3(0.5), vec3(0.88, 0.855, 0.83), pale), 1, down), covert));
     c.mulAssign(
       mix(
         1,
@@ -390,7 +399,13 @@ export function featherMaterial({ body = false } = {}) {
         covert,
       ),
     );
-    c.mulAssign(lot.mul(0.16).add(0.92));
+    c.mulAssign(
+      lot
+        .sub(0.5)
+        .mul(mix(0.16, 0.04, pale))
+        .add(1),
+    );
+    c.mulAssign(strand.sub(0.5).mul(pale).mul(0.15).add(1));
     c.mulAssign(groove.mul(0.08).mul(crisp).add(1));
     // Shaft: dark and horny above, pale below.
     const horn = mix(vec3(0.2, 0.17, 0.14), vec3(0.064, 0.058, 0.05), upper);
@@ -398,7 +413,7 @@ export function featherMaterial({ body = false } = {}) {
     return c;
   })().toVar('pigment');
 
-  // Structural colour: violet at a glancing angle, steel blue face on, only on the outer face.
+  // Structural color: violet at a glancing angle, steel blue face on, only on the outer face.
   const gloss = ink.w
     .mul(mix(1, smoothstep(0.35, 0.8, u), covert))
     .mul(mix(upper, 1, covert))

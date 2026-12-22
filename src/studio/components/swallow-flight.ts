@@ -21,7 +21,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 //   hand   hand above the arm's plane      roll   hand's own leading edge up
 //   splay  extra fan of the primaries      load   feather bend, up positive
 //   pitch  body nose up                    fan    tail spread
-//   heave  body lifted by the stroke, in centimetres
+//   heave  body lifted by the stroke, in centimeters
 const BEAT = {
   //       0    1    2    3    4    5    6    7    8    9    10
   flap: [-62, -46, 17, 42, 51, 62, 65, 51, 22, -9, -43],
@@ -42,7 +42,7 @@ export type Pose = Record<Channel, number> & {
   tuck: number; // wings shut against the flanks
   grip: number; // feet on the tile
   stow: number; // legs drawn up into the belly
-  surge: number; // body ahead of its place, in centimetres
+  surge: number; // body ahead of its place, in centimeters
 };
 const PLAIN = new Set<Channel>(['open', 'splay', 'heave']); // everything else is an angle
 export const CHANNELS = Object.keys(BEAT) as Channel[];
@@ -226,7 +226,7 @@ export function departure(t: number) {
   const s = Math.max(0, t - LIFT);
   return {
     track: smooth(LIFT, LIFT + 2.2, t), // the slow path and the wind of the flight set in
-    // Centimetres the bird has left the tile behind and below.
+    // Centimeters the bird has left the tile behind and below.
     advance: s * (24 + 46 * smooth(0, 1, s)),
     height: s * (38 + 6 * smooth(0, 1, s)),
   };

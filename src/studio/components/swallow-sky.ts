@@ -241,7 +241,7 @@ export function createSky(renderer: WebGPURenderer) {
     show: number;
   }
   const clouds: Cloud[] = [];
-  // Metres. Each layer repeats beyond its reach: a broken floor below, loose clouds, wisps close by,
+  // Meters. Each layer repeats beyond its reach: a broken floor below, loose clouds, wisps close by,
   // and a thin deck overhead for the shots from below.
   const layer = (
     count: number,
@@ -338,7 +338,7 @@ export function createSky(renderer: WebGPURenderer) {
 
   const wrap = (v: number, r: number) => ((((v + r) % (2 * r)) + 2 * r) % (2 * r)) - r;
   const fade = (a: number, b: number, x: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
-  /** Shifts the clouds by how far the bird has flown, in metres, and orders them back to front. */
+  /** Shifts the clouds by how far the bird has flown, in meters, and orders them back to front. */
   function drift(x: number, z: number) {
     for (const c of clouds) {
       c.at = [wrap(c.x - x, c.reach), c.y, wrap(c.z - z, c.reach)];

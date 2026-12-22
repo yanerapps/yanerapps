@@ -1,5 +1,5 @@
-// The resting body: its skin, its colours and where every contour feather sits.
-// Centimetres; x forward, y up, z to the bird's right. The wing joint is near the origin.
+// The resting body: its skin, its colors and where every contour feather sits.
+// Centimeters; x forward, y up, z to the bird's right. The wing joint is near the origin.
 import { Color, Vector3 } from 'three';
 import { at } from '../../lib/at.ts';
 
@@ -9,7 +9,7 @@ const hex = (value: number): Rgb => {
   const { r, g, b } = new Color(value);
   return [r, g, b];
 };
-// Linear working colours, sampled from the reference renders and nudged to a live barn swallow.
+// Linear working colors, sampled from the reference renders and nudged to a live barn swallow.
 export const INK = {
   blue: hex(0x262d49), // steel-blue gloss: back, crown, breast band, coverts
   dusk: hex(0x15161c), // lores, feather bases
@@ -116,7 +116,7 @@ const blend = (a: Rgb, b: Rgb, t: number): Rgb => [
 
 export const tinted = ([r, g, b]: Rgb, by: number): Rgb => [r * by, g * by, b * by];
 
-/** Plumage colour at a skin point: [r, g, b, gloss]. `jitter` ruffles the borders feather by feather. */
+/** Plumage color at a skin point: [r, g, b, gloss]. `jitter` ruffles the borders feather by feather. */
 export function plumage(p: Vector3, jitter = 0): [...Rgb, gloss: number] {
   const x = p.x + jitter * 0.09;
   const y = p.y + jitter * 0.07;
@@ -124,8 +124,8 @@ export function plumage(p: Vector3, jitter = 0): [...Rgb, gloss: number] {
   // Blue above, cream below; the line runs up into the wing root and closes in on the tail.
   const line = -0.2 + 0.35 * step(-1.7, 0, x) - 0.03 * Math.max(0, -1 - x);
   let blue = step(line - 0.05, line + 0.05, y);
-  const band = step(0.98, 1.06, x) * (1 - step(2.6, 2.7, x)); // breast band and neck
-  blue = Math.max(blue, band, step(2.6, 2.7, x));
+  blue = Math.max(blue, step(0.98, 1.06, x)); // breast band, neck and head
+  if (jitter) blue = Math.round(blue); // a feather is one or the other
   let c = blend(INK.cream, INK.blue, blue);
   let gloss = blue;
   // Rust throat, below the gape line and ahead of the band.

@@ -498,7 +498,9 @@ function placeCovert(f: Covert) {
   const front = up.x * up.x;
   if (f.t < 1) dir.lerp(c1.copy(X).negate(), (1 - f.t) * (1 - front));
   // The marginal coverts lie along the leading edge, pointing to the hand.
-  dir.lerp(pt.normalize(), max(f.outward, (1 - f.t) * front));
+  dir.lerp(pt.normalize(), max(f.outward, (1 - f.t) * front) * (1 - tuck));
+  // On a shut wing the shoulder lies sleek, every feather towards the tail.
+  if (tuck) dir.lerp(c1.copy(X).negate(), tuck * max(0, 1 - f.t / 2.5));
   dir.addScaledVector(up, -dir.dot(up)).normalize();
   // Lift the tip so each row shingles over the next.
   dir.addScaledVector(up, f.lift).normalize();
@@ -629,7 +631,7 @@ export const QUILLS = [...both(flight), ...both(tail)];
 export const COVERTS = both(covertList);
 
 /** Skin mesh: a grid of stations by angles for each wing, x y z per vertex. */
-export const SKIN = { along: 26, round: 20 };
+export const SKIN = { along: 22, round: 14 };
 const angles = Array.from({ length: SKIN.round + 1 }, (_, k) => (k / SKIN.round) * 2 * PI - PI);
 const tables = angles.map(loopTable);
 

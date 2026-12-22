@@ -68,8 +68,8 @@ function gridIndex(rows: number, columns: number, start = 0, index: number[] = [
 }
 
 function bodySkin() {
-  const rows = 72;
-  const columns = 48;
+  const rows = 48;
+  const columns = 32;
   const position: number[] = [];
   const normal: number[] = [];
   const color: number[] = [];
@@ -126,7 +126,7 @@ function contourFeathers() {
     );
     skinFrame(f.x, f.a + 0.1, p2, n2, f2);
     const bendAcross = Math.acos(Math.min(1, n2.dot(n))) / Math.max(0.02, p2.distanceTo(p));
-    // Coloured by where its visible half lies.
+    // Colored by where its visible half lies.
     const [r, g, b, gloss] = plumage(
       p2.copy(p).addScaledVector(flow, length * 0.5),
       f.seed * 2 - 1,
@@ -153,7 +153,7 @@ function contourFeathers() {
       },
     ];
   });
-  const { geometry, moving } = featherGeometry(list, 5, [-1, -0.55, 0, 0.55, 1], false);
+  const { geometry, moving } = featherGeometry(list, 4, [-1, 0, 1], false);
   const lift = new Quaternion();
   const basis = new Matrix4();
   const zAxis = new Vector3(0, 0, 1);
@@ -173,8 +173,8 @@ function contourFeathers() {
 }
 
 function billHalf(up: boolean) {
-  const rows = 18;
-  const columns = 10;
+  const rows = 10;
+  const columns = 8;
   const position: number[] = [];
   for (let i = 0; i <= rows; i++) {
     const t = i / rows;
@@ -206,7 +206,7 @@ function head() {
   horn.color = new Color(...INK.horn);
   inner.add(new Mesh(billHalf(true), horn), new Mesh(billHalf(false), horn));
 
-  const ball = new SphereGeometry(EYE.r, 40, 28);
+  const ball = new SphereGeometry(EYE.r, 24, 16);
   const wet = punch(
     new MeshPhysicalNodeMaterial({ color: 0x080504, roughness: 0.12, specularIntensity: 0.7 }),
   );
@@ -224,7 +224,7 @@ function head() {
     eye.position.set(EYE.x, EYE.y, EYE.z * side);
     eye.rotation.y = side > 0 ? 0 : PI;
     eye.scale.z = 0.86;
-    const ring = new Mesh(new TorusGeometry(EYE.r * 0.9, 0.024, 10, 44), lid);
+    const ring = new Mesh(new TorusGeometry(EYE.r * 0.9, 0.024, 6, 32), lid);
     ring.position.set(EYE.x + 0.01, EYE.y, (EYE.z + 0.085) * side);
     ring.rotation.y = 0.2 * side;
     ring.scale.set(1.04, 0.94, 1);
@@ -266,7 +266,7 @@ function makeLegs(bird: Group) {
       );
       foot.add(
         new Mesh(
-          new TubeGeometry(new CatmullRomCurve3(points), 14, i === 0 ? 0.052 : 0.044, 7),
+          new TubeGeometry(new CatmullRomCurve3(points), 9, i === 0 ? 0.052 : 0.044, 6),
           horn,
         ),
       );
@@ -307,6 +307,7 @@ const instant = () => ({
   turn: new Quaternion(),
   head: new Quaternion(),
   tail: new Quaternion(),
+  tuck: 0,
   grip: 0,
   stow: 1,
 });
@@ -321,9 +322,9 @@ export function createSwallow() {
   const body = bodySkin();
   const down = contourFeathers();
 
-  const shape = [-1, -0.5, 0, 0.3, 0.65, 1];
-  const quills = featherGeometry(QUILLS, 20, shape, true);
-  const coverts = featherGeometry(COVERTS, 6, [-1, -0.5, 0, 0.5, 1], true);
+  const shape = [-1, 0, 0.5, 1];
+  const quills = featherGeometry(QUILLS, 14, shape, true);
+  const coverts = featherGeometry(COVERTS, 5, [-1, 0, 1], true);
   const paint = featherMaterial();
   const quillMesh = new Mesh(quills.geometry, paint);
   const covertMesh = new Mesh(coverts.geometry, paint);
@@ -392,6 +393,7 @@ export function createSwallow() {
       at.head.copy(spare).multiply(look);
       at.tail.setFromAxisAngle(forward, extra.tail * 0.8);
       at.place.set(pose.surge, pose.heave, 0);
+      at.tuck = pose.tuck;
       at.grip = pose.grip;
       at.stow = pose.stow;
       for (const eye of eyes) eye.scale.y = 1 - 0.94 * blink;
@@ -410,6 +412,7 @@ export function createSwallow() {
     bird.quaternion.slerpQuaternions(a.turn, b.turn, s);
     shared.head.value.copy(skull.quaternion.slerpQuaternions(a.head, b.head, s));
     shared.tail.value.copy(spare.slerpQuaternions(a.tail, b.tail, s));
+    webMesh.visible = a.tuck < 0.02; // crumpled under the feathers of a shut wing, and in their way
     step(a.grip + (b.grip - a.grip) * s, a.stow + (b.stow - a.stow) * s);
   }
   return { bird, solveAt, setShutter };
