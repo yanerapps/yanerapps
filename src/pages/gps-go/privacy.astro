@@ -23,7 +23,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       <div class="meta">
         <span>Effective: 31 Aug 2026</span>
         <span>&middot;</span>
-        <span>Updated: 31 Oct 2026</span>
+        <span>Updated: 22 Dec 2026</span>
       </div>
     </div>
 
@@ -61,11 +61,12 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
     <p>
       GPS-Go requests location permission so it can show where you actually are on the map (the "Locate"
       button) and so it can register itself as a mock location provider. We never receive your real
-      location, and the app never sends it anywhere on its own. Two exceptions follow from how
+      location. GPS-Go asks for location for its own features, never for ads. Two exceptions follow from how
       features work: when you search for a place, the centre of the visible map is sent with the query to
       rank nearby results, except while the map is following your real position, when no position is sent with a search;
       and if you select the point where you actually are, its coordinates are sent to look up its street
-      address &mdash; see section 3.
+      address &mdash; see section 3. In the free version, Google's ads SDK may also use your approximate
+      location, but only if you have allowed location &mdash; see section 4.
     </p>
 
     <h2>3. Data sent to third parties</h2>
@@ -111,7 +112,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
           </tr>
           <tr>
             <td>Google AdMob and the Google User Messaging Platform</td>
-            <td>Your advertising ID (AAID) and app set ID, your IP address (from which Google may estimate a general location), device and app information, ad interactions, SDK diagnostics, and your consent choices</td>
+            <td>Your advertising ID (AAID) and app set ID, your device's approximate location if you have allowed location (see section 4), your IP address (from which Google may estimate a general location), device and app information, ad interactions, SDK diagnostics, and your consent choices</td>
             <td>To request and display rewarded video, interstitial, and banner ads, and to record your consent</td>
           </tr>
         </tbody>
@@ -155,6 +156,18 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       added any analytics or crash-reporting SDK of our own. The Google SDKs described in section 3 collect
       their own diagnostics, which we do not receive. We never send your location history, saved places, or routes to any advertising
       service, and we never attach location data to an ad request as a custom parameter.
+    </p>
+    <h3>Approximate location for ads</h3>
+    <p>
+      If you have allowed GPS-Go to use your location, Google's ads SDK may read your device's approximate
+      location and use it in ad requests, for advertising, analytics and fraud prevention. It asks only for
+      approximate location (Android describes it as an area of about 3 square kilometres), also when you
+      have allowed precise location, and it skips positions Android marks as simulated, so it never receives
+      a location GPS-Go simulates. Whether it does so is decided by Google. GPS-Go never passes your precise
+      location, saved places, routes or history to ads. Without location permission the ads SDK gets no
+      location from your device, though Google may still estimate a general area from your IP address.
+      While you have an active Ad-free or Pro subscription GPS-Go requests no ads, and if the subscription is
+      already active when GPS-Go opens, it does not start the ads SDK.
     </p>
 
     <h3>Consent (EEA, UK, and Switzerland)</h3>
@@ -302,12 +315,12 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
           </tr>
           <tr>
             <td>Personalised ads, and storing or reading ad identifiers on your device</td>
-            <td>Advertising ID, app set ID, IP address, ad interactions</td>
+            <td>Advertising ID, app set ID, approximate location if you have allowed location, IP address, ad interactions</td>
             <td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Privacy Options</td>
           </tr>
           <tr>
             <td>Non-personalised ads, ad measurement and fraud prevention</td>
-            <td>IP address, device and app information, ad interactions</td>
+            <td>Approximate location if you have allowed location, IP address, device and app information, ad interactions</td>
             <td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td>
           </tr>
           <tr>
