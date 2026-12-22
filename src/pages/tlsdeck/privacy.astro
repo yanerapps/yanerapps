@@ -29,7 +29,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       TLSDeck checks the TLS certificates of servers you add and reminds you before they expire. It is made by Yaner Apps, an independent developer studio ("we", "us"). This page says what the app does with your data.
     </p>
     <p>
-      The parts about ads, consent and buying TLSDeck Pro apply to versions after 0.0.2. Version 0.0.2, which testers have now, has no ads and no purchases.
+      The parts about ads, consent and buying TLSDeck Pro apply to versions after 0.0.2. Version 0.0.2, an early test version, has no ads and no purchases.
     </p>
 
     <h2>What stays on your phone</h2>
@@ -40,7 +40,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       <li><strong>Your targets</strong>: host name or IP address, port, and the optional name and group you give them.</li>
       <li><strong>Check history</strong>: what your phone saw when it checked each target, namely the server's certificate details (issuer, subject, alternative names, validity dates, SHA-256 fingerprint) and whether your phone trusted it. Each time a target is checked, entries for it older than 90 days are removed, except its latest result and the most recent check that obtained a certificate (even one your phone did not trust or that did not match the name). A target that is not being checked keeps its older history until it is checked again or deleted.</li>
       <li><strong>Reminders and settings</strong>, such as which reminders are on and when the last background check ran.</li>
-      <li><strong>Pro and trial status</strong>: a signed copy of your Google Play purchase status, the end time of a 1-hour Pro trial you earned by watching an ad, and counters that limit how often full-screen ads appear.</li>
+      <li><strong>Pro and trial status</strong>: a copy of your Google Play purchase status, protected with a key that never leaves your phone, the end time of a 1-hour Pro trial you earned by watching an ad, and counters that limit how often full-screen ads appear.</li>
     </ul>
     <p>
       This stored data is excluded from Android cloud backup and from device-to-device transfer. Deleting a target removes its history and pending reminders; uninstalling the app removes everything it stored.
@@ -71,7 +71,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       <li><strong>Rewarded ads.</strong> Optional, and only in the upgrade screen: watching one to the end unlocks TLSDeck Pro for 1 hour. During that hour no banner or full-screen ad is shown.</li>
     </ul>
     <p>
-      Once you buy TLSDeck Pro, the app shows no ads and does not start the Google Mobile Ads SDK or ask for ad consent.
+      With TLSDeck Pro bought, the app shows no ads and does not ask for ad consent on its own, though Privacy options may still be there for you to open. From the next time the app starts, it does not start the Google Mobile Ads SDK.
     </p>
     <p>
       <strong>Consent.</strong> In the EEA, the UK, Switzerland and US states whose privacy laws require it, TLSDeck asks for your choice through Google's certified User Messaging Platform before ads are requested. Where Google says a choice applies to you, <strong>Settings &rarr; Privacy options</strong> lets you change it at any time. If you decline, the app stays fully usable; Google may still show limited, non-personalised ads, and the rewarded trial is not offered while ads cannot be requested.
@@ -87,7 +87,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       TLSDeck Pro is a one-time purchase sold and billed entirely by Google Play. We never receive your card number, billing address or other payment details, and TLSDeck has no server that receives your purchases. Google Play gives us order records for our sales, such as the order number, product, price and date, which we use only for accounting, refunds and support.
     </p>
     <p>
-      TLSDeck asks Google Play whether you own Pro when you open the app, when you return to it and when you tap <strong>Restore purchase</strong>. It keeps a signed copy of the answer (the Google Play purchase token and when Google Play last confirmed it) on your phone, so Pro keeps working for up to 30 days without a connection to Google Play. If Pro ends (the 1-hour trial ends, a purchase is refunded, or Google Play cannot confirm it for 30 days), nothing is deleted. Refunds and payment methods are handled by Google Play under your Google account; see the
+      TLSDeck asks Google Play whether you own Pro when you open the app, when you return to it and when you tap <strong>Restore purchase</strong>. It keeps a copy of the answer (the Google Play purchase token and when Google Play last confirmed it) on your phone, protected with a key that never leaves it, so Pro keeps working for up to 30 days without a connection to Google Play. That offline period applies only to a copy of TLSDeck installed from Google Play; any other install needs Google Play to confirm Pro each time. If Pro ends (the 1-hour trial ends, a purchase is refunded, or Google Play cannot confirm it for 30 days), nothing is deleted. Refunds and payment methods are handled by Google Play under your Google account; see the
       <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" rel="noopener" target="_blank">Google Payments Privacy Notice</a>.
     </p>
 
@@ -114,6 +114,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       <li><strong>Internet access</strong>, to connect to the servers you add and, for ads and purchases, to Google.</li>
       <li><strong>Network state</strong>, to tell whether your phone is connected to a network, including a local-only one, before a background check.</li>
       <li><strong>Notifications</strong> and <strong>local network access</strong>, as above.</li>
+      <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), so the daily check and reminders are scheduled again after the phone restarts.</li>
     </ul>
     <p>The libraries the app uses add these when the app is built, all normal permissions except the last:</p>
     <ul>
@@ -125,7 +126,7 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       <li><strong>The app's own internal permission</strong> (<code>com.yanerapps.certmonitor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), a signature permission from AndroidX, which only lets parts of TLSDeck send messages to each other and keeps other apps out.</li>
     </ul>
     <p>
-      Version 0.0.2 does not have the first three, and has one more from WorkManager: <strong>run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), so the daily check and reminders are scheduled again after the phone restarts.
+      Version 0.0.2 does not have the advertising ID, basic phone state and Google Play billing permissions.
     </p>
     <p>TLSDeck does not ask for your location, contacts, camera, microphone, photos or files.</p>
 
