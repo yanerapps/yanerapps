@@ -38,7 +38,8 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       locations, history, saved places, tags, and routes stay on your device. A few third parties receive
       data when you use specific features: Google Maps and Google Places (map display and place search),
       Geoapify (place search), your device's built-in geocoding service (street addresses), the map service
-      behind a link you share into the app, and Google AdMob (advertising). If you buy a subscription,
+      behind a link you share into the app, and Google AdMob (advertising, which in the free version may
+      include your approximate location if you allow location). If you buy a subscription,
       Google Play processes the purchase and payment; we never see your payment details. We never sell your personal information.</p>
     </div>
 
@@ -61,18 +62,24 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
     <p>
       GPS-Go requests location permission so it can show where you actually are on the map (the "Locate"
       button) and so it can register itself as a mock location provider. We never receive your real
-      location. GPS-Go asks for location for its own features, never for ads. Two exceptions follow from how
-      features work: when you search for a place, the centre of the visible map is sent with the query to
+      location. GPS-Go asks for location for its own features, never for ads. Apart from showing the map
+      around you, which loads that area from Google Maps (section 3), GPS-Go itself sends your position off
+      the device in only two cases: when you search for a place, the centre of the visible map is sent with the query to
       rank nearby results, except while the map is following your real position, when no position is sent with a search;
       and if you select the point where you actually are, its coordinates are sent to look up its street
       address &mdash; see section 3. In the free version, Google's ads SDK may also use your approximate
       location, but only if you have allowed location &mdash; see section 4.
     </p>
+    <p>
+      With Pro you can record a track of your real location. The recording is kept in the app's private
+      storage on your device, outside Android backup, until you save it as a route, which then stays on your
+      device like your other routes.
+    </p>
 
     <h2>3. Data sent to third parties</h2>
     <p>
-      GPS-Go transmits data off your device only in the situations below. Each is tied to a feature you
-      actively use.
+      GPS-Go transmits data off your device only in the situations below. Except for advertising, each is
+      tied to a feature you actively use.
     </p>
 
     <div class="table-scroll">
@@ -163,11 +170,13 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       location and use it in ad requests, for advertising, analytics and fraud prevention. It asks only for
       approximate location (Android describes it as an area of about 3 square kilometres), also when you
       have allowed precise location, and it skips positions Android marks as simulated, as GPS-Go's
-      are. Whether it does so is decided by Google. GPS-Go never passes your precise
+      are. We keep Google's default setting; whether a request includes location is decided by Google. You
+      can stop this by removing the location permission in Android settings. GPS-Go never passes your precise
       location, saved places, routes or history to ads. Without location permission the ads SDK gets no
       location from your device, though Google may still estimate a general area from your IP address.
       While you have an active Ad-free or Pro subscription or Pro Lifetime, GPS-Go requests no ads, and if
-      you already have one when GPS-Go opens, it does not start the ads SDK.
+      GPS-Go can confirm your plan when it opens, it does not start the ads SDK. If you buy while GPS-Go is
+      open, it stops loading ads at once, but the ads SDK stays started until Android closes the app.
     </p>
 
     <h3>Consent (EEA, UK, and Switzerland)</h3>
