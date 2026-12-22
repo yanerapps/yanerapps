@@ -122,8 +122,13 @@ html:has(.technical) {
 }
 .product .header[data-scrolled] {
   --nav-ink: var(--text);
-  background: transparent;
   color: var(--text);
+}
+/* Once scrolled, one layer carries the fill: the pill here, the full-width bar on .technical. Both
+   selectors have to outweigh SiteHeader.astro's own scrolled bar, which loads later. */
+.product:not(.technical) .header[data-scrolled] {
+  background: transparent;
+  border-color: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -142,7 +147,7 @@ html:has(.technical) {
     background-color 0.25s,
     box-shadow 0.25s;
 }
-.product .header[data-scrolled] .header-inner {
+.product:not(.technical) .header[data-scrolled] .header-inner {
   background: var(--nav-bg);
   outline-color: var(--line);
   box-shadow: 0 6px 22px -9px #1014212b;
@@ -174,7 +179,7 @@ html:has(.technical) {
 .technical .header {
   border-bottom: 1px solid #ffffff1f;
 }
-.technical .header[data-scrolled] {
+.product.technical .header[data-scrolled] {
   background: var(--nav-bg);
   backdrop-filter: blur(22px);
   border-color: var(--line);
