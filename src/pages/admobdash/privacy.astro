@@ -18,7 +18,7 @@ const description = 'Privacy policy for AdDash by YanerApps (com.yanerapps.addas
       <div class="meta">
         <span>Effective: from AdDash&rsquo;s release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 18 Dec 2026</span>
+        <span>Updated: 21 Dec 2026</span>
       </div>
     </div>
 
@@ -224,11 +224,24 @@ const description = 'Privacy policy for AdDash by YanerApps (com.yanerapps.addas
     </p>
 
     <h2>Permissions</h2>
+    <p>
+      Android asks you to allow only <strong>notifications</strong>. The others are granted at install with no prompt: normal permissions, which Android gives any app that declares them, and one signature permission, which only apps signed by us can hold.
+    </p>
+    <p>AdDash itself declares these:</p>
     <ul>
       <li><strong>Internet access</strong>, to reach Google's APIs and, in the free version, to load ads.</li>
       <li><strong>Notifications</strong>, asked for only when you turn on the daily summary or anomaly alerts. They are computed on your phone from the cache.</li>
-      <li><strong>The advertising ID</strong>, for ads in the free version.</li>
-      <li><strong>Google Play's billing service</strong>, for AdDash Pro.</li>
+      <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), only to schedule background refresh, notifications and the trial end again after the phone restarts.</li>
+    </ul>
+    <p>The libraries the app uses add these when the app is built, all normal permissions except the last:</p>
+    <ul>
+      <li><strong>Network state</strong> (<code>ACCESS_NETWORK_STATE</code>), from the Google Mobile Ads SDK and from WorkManager, which runs background refresh only while your phone is connected to a network.</li>
+      <li><strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), from the Google Mobile Ads SDK, so it can read the advertising ID for ads in the free version.</li>
+      <li><strong>Basic phone state</strong> (<code>READ_BASIC_PHONE_STATE</code>), from the Google Mobile Ads SDK. It allows only basic, non-identifying information such as the type of mobile network, not your phone number or calls.</li>
+      <li><strong>Google Play billing</strong> (<code>com.android.vending.BILLING</code>), from the Google Play Billing Library, to sell AdDash Pro.</li>
+      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>), from WorkManager, which runs background refresh and notifications, so a refresh can finish once it has started.</li>
+      <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>), which WorkManager declares for work that needs it. AdDash's background refresh does not run as a foreground service.</li>
+      <li><strong>The app's own internal permission</strong> (<code>com.yanerapps.addash.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), a signature permission from AndroidX, which only lets parts of AdDash send messages to each other and keeps other apps out.</li>
     </ul>
     <p>AdDash does not ask for your location, contacts, camera, microphone, photos or files.</p>
 
