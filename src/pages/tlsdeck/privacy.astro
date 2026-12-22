@@ -17,16 +17,19 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       <div class="meta">
         <span>Effective: 14 Dec 2026</span>
         <span>&middot;</span>
-        <span>Updated: 14 Dec 2026</span>
+        <span>Updated: 21 Dec 2026</span>
       </div>
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> TLSDeck has no accounts, no servers of our own, no ads, no analytics and no crash reporting. The services you add, what the app sees when it checks them and your settings stay on your phone. The app connects only to the servers you add, to read their certificates.</p>
+      <p><strong>In short:</strong> TLSDeck has no accounts and no servers of our own. The services you add, what the app sees when it checks them and your settings stay on your phone, and are never uploaded or sent to an ad network. The free version shows ads from Google AdMob; if you buy TLSDeck Pro, Google Play handles the payment and we never see your payment details. We never sell your personal information.</p>
     </div>
 
     <p>
       TLSDeck checks the TLS certificates of servers you add and reminds you before they expire. It is made by Yaner Apps, an independent developer studio ("we", "us"). This page says what the app does with your data.
+    </p>
+    <p>
+      The parts about ads, consent and buying TLSDeck Pro apply to versions after 0.0.2. Version 0.0.2, which testers have now, has no ads and no purchases.
     </p>
 
     <h2>What stays on your phone</h2>
@@ -37,25 +40,64 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
       <li><strong>Your targets</strong>: host name or IP address, port, and the optional name and group you give them.</li>
       <li><strong>Check history</strong>: what your phone saw when it checked each target, namely the server's certificate details (issuer, subject, alternative names, validity dates, SHA-256 fingerprint) and whether your phone trusted it. Each time a target is checked, entries for it older than 90 days are removed, except its latest result and the most recent check that obtained a certificate (even one your phone did not trust or that did not match the name). A target that is not being checked keeps its older history until it is checked again or deleted.</li>
       <li><strong>Reminders and settings</strong>, such as which reminders are on and when the last background check ran.</li>
+      <li><strong>Pro and trial status</strong>: a signed copy of your Google Play purchase status, the end time of a 1-hour Pro trial you earned by watching an ad, and counters that limit how often full-screen ads appear.</li>
     </ul>
     <p>
       This stored data is excluded from Android cloud backup and from device-to-device transfer. Deleting a target removes its history and pending reminders; uninstalling the app removes everything it stored.
     </p>
     <p>
-      Background checks also write short timing messages, with no host names, to Android's system log (logcat) on your phone. The app does not save or upload them.
+      Background checks also write short timing messages, with no host names, to Android's system log (logcat) on your phone. When an ad or a Google Play request fails, the app logs the error there too, never a target. The app does not save or upload these messages.
     </p>
 
     <h2>What the app connects to</h2>
     <p>
-      TLSDeck connects only to the servers you add, when you add or recheck a target and in a background check about once a day. If a check fails because of a temporary network problem, it tries again automatically about 15 minutes and then 60 minutes later:
+      To read certificates, TLSDeck connects only to the servers you add, when you add or recheck a target and in a background check about once a day. If a check fails because of a temporary network problem, it tries again automatically about 15 minutes and then 60 minutes later:
     </p>
     <ul>
       <li><strong>DNS lookups.</strong> To reach a target given by name, your phone looks the name up through Android's normal DNS resolver, so your DNS provider (or Private DNS server) sees the name, as with any website you visit.</li>
       <li><strong>Your servers.</strong> Your phone then connects directly to that server and reads the certificate it presents in a standard TLS handshake. The server sees your IP address. For a target given by name, the name is also sent in the handshake (SNI), as with any HTTPS connection, so networks along the way can see it too.</li>
       <li><strong>Your local network.</strong> Targets on your home or office network are reached over the local network. On Android 17 and later this needs Android's local network permission, which TLSDeck uses only to reach targets you add.</li>
+      <li><strong>Google.</strong> While you use the app, the free version contacts Google AdMob and Google's User Messaging Platform for ads and consent, and the app asks Google Play whether you own TLSDeck Pro. Background checks never contact Google. See the sections below.</li>
     </ul>
     <p>
-      Apart from a target's own name going to DNS and to that target's server as described above, TLSDeck does not send your saved target list, your history or anything else to any server, to us, or to anyone else. It never asks for or stores private keys, passwords or other credentials. Only add servers you run or are allowed to check.
+      Apart from a target's own name going to DNS and to that target's server as described above, TLSDeck does not send your saved target list, your history or anything else to any server, to Google, to us, or to anyone else. It never asks for or stores private keys, passwords or other credentials. Only add servers you run or are allowed to check.
+    </p>
+
+    <h2>Ads and consent</h2>
+    <p>The free version of TLSDeck shows ads from Google AdMob only, with no other ad network and no mediation:</p>
+    <ul>
+      <li><strong>Banner.</strong> One banner at the bottom of the screen. It is not shown in Settings, the upgrade screen, the add and edit screens or Help, while you have no targets, next to a certificate that needs attention, while the keyboard is open, or in very short windows.</li>
+      <li><strong>Full-screen ads.</strong> Only when you leave a certificate's detail screen after you rechecked it there yourself and the check found it healthy. Never at launch, when you return to the app, after opening a certificate from a notification, on a timer, or for a certificate that is expiring, expired, invalid or unreachable. None in your first 24 hours with the app; after that at most 2 a day, at least 5 minutes apart, and at most 1 per visit to the app.</li>
+      <li><strong>Rewarded ads.</strong> Optional, and only in the upgrade screen: watching one to the end unlocks TLSDeck Pro for 1 hour. During that hour no banner or full-screen ad is shown.</li>
+    </ul>
+    <p>
+      Once you buy TLSDeck Pro, the app shows no ads and does not start the Google Mobile Ads SDK or ask for ad consent.
+    </p>
+    <p>
+      <strong>Consent.</strong> In the EEA, the UK, Switzerland and US states whose privacy laws require it, TLSDeck asks for your choice through Google's certified User Messaging Platform before ads are requested. Where Google says a choice applies to you, <strong>Settings &rarr; Privacy options</strong> lets you change it at any time. If you decline, the app stays fully usable; Google may still show limited, non-personalised ads, and the rewarded trial is not offered while ads cannot be requested.
+    </p>
+    <p>
+      You can reset or delete your advertising ID at any time in Android's <strong>Settings &rarr; Privacy &rarr; Ads</strong> (the exact path varies by phone). Google's handling of ad data is governed by the
+      <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>; see also
+      <a href="https://support.google.com/admob/answer/6128543" rel="noopener" target="_blank">how Google uses data in AdMob</a>.
+    </p>
+
+    <h2>Buying TLSDeck Pro</h2>
+    <p>
+      TLSDeck Pro is a one-time purchase sold and billed entirely by Google Play. We never receive your card number, billing address or other payment details, and TLSDeck has no server that receives your purchases. Google Play gives us order records for our sales, such as the order number, product, price and date, which we use only for accounting, refunds and support.
+    </p>
+    <p>
+      TLSDeck asks Google Play whether you own Pro when you open the app, when you return to it and when you tap <strong>Restore purchase</strong>. It keeps a signed copy of the answer (the Google Play purchase token and when Google Play last confirmed it) on your phone, so Pro keeps working for up to 30 days without a connection to Google Play. If Pro ends (the 1-hour trial ends, a purchase is refunded, or Google Play cannot confirm it for 30 days), nothing is deleted. Refunds and payment methods are handled by Google Play under your Google account; see the
+      <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" rel="noopener" target="_blank">Google Payments Privacy Notice</a>.
+    </p>
+
+    <h2>What Google receives</h2>
+    <ul>
+      <li><strong>Google AdMob and the User Messaging Platform</strong> (free version and trial only): your advertising ID and app set ID, your IP address (from which Google may estimate a general location), device and app information, how you interact with ads, SDK diagnostics, and your consent choices, to request and show ads and to record your consent.</li>
+      <li><strong>Google Play Billing</strong>: the product you buy and a one-way code the app derives from an ID Android gives it on your phone, which helps Google detect fraud, to sell Pro and confirm that you own it.</li>
+    </ul>
+    <p>
+      Google receives this as an independent controller under its own terms. Your targets, host names, certificates and history are never sent to Google AdMob, the User Messaging Platform or Google Play.
     </p>
 
     <h2>Notifications</h2>
@@ -69,17 +111,22 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
     </p>
     <p>TLSDeck itself declares these:</p>
     <ul>
-      <li><strong>Internet access</strong>, to connect to the servers you add.</li>
+      <li><strong>Internet access</strong>, to connect to the servers you add and, for ads and purchases, to Google.</li>
       <li><strong>Network state</strong>, to tell whether your phone is connected to a network, including a local-only one, before a background check.</li>
       <li><strong>Notifications</strong> and <strong>local network access</strong>, as above.</li>
     </ul>
-    <p>The Android libraries the app uses add these when the app is built. The first three are normal permissions from WorkManager, which runs the background checks; the last is a signature permission from AndroidX:</p>
+    <p>The libraries the app uses add these when the app is built, all normal permissions except the last:</p>
     <ul>
-      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>), so a background check can finish once it has started.</li>
+      <li><strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), from the Google Mobile Ads SDK, so it can read the advertising ID for ads in the free version.</li>
+      <li><strong>Basic phone state</strong> (<code>READ_BASIC_PHONE_STATE</code>), from the Google Mobile Ads SDK. It allows only basic, non-identifying information such as the type of mobile network, not your phone number or calls.</li>
+      <li><strong>Google Play billing</strong> (<code>com.android.vending.BILLING</code>), from the Google Play Billing Library, to sell TLSDeck Pro.</li>
+      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>), from WorkManager, which runs the background checks, so a check can finish once it has started.</li>
       <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>), which WorkManager declares for work that needs it. TLSDeck's daily check does not run as a foreground service.</li>
-      <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), so the daily check and reminders are scheduled again after the phone restarts.</li>
-      <li><strong>The app's own internal permission</strong> (<code>com.yanerapps.certmonitor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), which only lets parts of TLSDeck send messages to each other and keeps other apps out.</li>
+      <li><strong>The app's own internal permission</strong> (<code>com.yanerapps.certmonitor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), a signature permission from AndroidX, which only lets parts of TLSDeck send messages to each other and keeps other apps out.</li>
     </ul>
+    <p>
+      Version 0.0.2 does not have the first three, and has one more from WorkManager: <strong>run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), so the daily check and reminders are scheduled again after the phone restarts.
+    </p>
     <p>TLSDeck does not ask for your location, contacts, camera, microphone, photos or files.</p>
 
     <h2>Send feedback</h2>
@@ -91,8 +138,8 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
     <ul>
       <li>No accounts, sign-in or profiles.</li>
       <li>No servers of our own, so we hold no copy of your targets or history.</li>
-      <li>No ads, no analytics and no crash reporting.</li>
-      <li>No sale or sharing of personal information.</li>
+      <li>No analytics or crash-reporting SDKs added by us. In the free version the Google Mobile Ads SDK collects its own diagnostics, which we do not receive.</li>
+      <li>No sale of personal information, and never your targets, certificates or history to anyone.</li>
     </ul>
 
     <h2>Children</h2>
@@ -107,15 +154,25 @@ const description = 'Privacy policy for TLSDeck (com.yanerapps.certmonitor), a T
 
     <h2>Additional information for the EEA, UK and Switzerland</h2>
     <p>
-      The controller is Yaner Yang, publishing as Yaner Apps, reachable at <a href={mailto()}>{studio.email}</a>. The only personal data we process is email you send us: your address, your message and the app and device details it carries. We use it only to answer you, based on our legitimate interest in responding (Art. 6(1)(f) GDPR), and delete it once the matter is closed, within 12 months at the latest. Data that stays on your phone is not processed by us at all.
+      The controller is Yaner Yang, publishing as Yaner Apps, reachable at <a href={mailto()}>{studio.email}</a>. Google acts as an independent controller for the data its SDKs and Google Play receive, under its own policies. We process personal data for these purposes:
+    </p>
+    <ul>
+      <li><strong>Providing Pro you bought</strong>: your Google Play purchase status and token, the one-way code sent with a purchase, and the order records Google Play provides. Necessary to perform the contract you entered into when buying (Art. 6(1)(b) GDPR).</li>
+      <li><strong>Personalised ads, and storing or reading ad identifiers on your phone</strong>: your consent (Art. 6(1)(a)), which you can withdraw at any time in Privacy options.</li>
+      <li><strong>Non-personalised ads, ad measurement and fraud prevention</strong>: our legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your phone.</li>
+      <li><strong>Answering email you send us</strong>: your address, your message and the app and device details it carries, based on our legitimate interest in responding (Art. 6(1)(f)). We delete it once the matter is closed, within 12 months at the latest.</li>
+    </ul>
+    <p>
+      Data that stays on your phone, and what your phone sends to the servers you add, is not processed by us at all. You are not required to provide any personal data; if you decline consent you see only limited ads. Google may process data in the United States and other countries, relying on the EU-U.S. Data Privacy Framework, its UK Extension and the Swiss-U.S. Data Privacy Framework, and on Standard Contractual Clauses where needed (see
+      <a href="https://policies.google.com/privacy/frameworks" rel="noopener" target="_blank">Google's data transfer frameworks</a>).
     </p>
     <p>
-      You have the right to access, rectify and erase your personal data, to restrict or object to its processing, and to data portability, and to lodge a complaint with a data protection supervisory authority where you live or work.
+      You have the right to access, rectify and erase your personal data, to restrict or object to its processing, to data portability, and to withdraw consent at any time without affecting the lawfulness of processing before the withdrawal, and to lodge a complaint with a data protection supervisory authority where you live or work.
     </p>
 
     <h2>Your rights</h2>
     <p>
-      Since TLSDeck keeps your data on your phone, you can edit your targets, view their history, and delete a target together with its history directly in the app. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
+      Since TLSDeck keeps your data on your phone, you can edit your targets, view their history, and delete a target together with its history directly in the app. For advertising data held by Google, use Privacy options in the app and Google's own controls. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
     </p>
 
     <h2>Contact</h2>
