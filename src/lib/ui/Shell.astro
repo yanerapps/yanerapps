@@ -5,6 +5,8 @@ import '@fontsource/ibm-plex-mono/600.css';
 import './global.css';
 import SeoHead from '../SeoHead.astro';
 import ThemeBoot from '../ThemeBoot.astro';
+import { cleanPath } from '../paths';
+import { appPaths, appsWithSite } from '../../apps/registry';
 
 interface Props {
   title: string;
@@ -17,6 +19,7 @@ interface Props {
 }
 
 const { title, description, image, imageAlt, siteName, favicon, appleTouchIcon } = Astro.props;
+const linked = ['/', ...appsWithSite.map((id) => appPaths(id).home)];
 ---
 
 <!doctype html>
@@ -26,12 +29,23 @@ const { title, description, image, imageAlt, siteName, favicon, appleTouchIcon }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <ThemeBoot />
-    <script is:inline>
-      // Between the home page and an app's page, the app's launcher icon carries over. Pages opt in
-      // with @view-transition; this names the one visible icon on each side, tagged data-vt-icon with
-      // the app's path. Inline in the head: a deferred module can miss pagereveal.
+    {/* The home page and the app pages crossfade; other links load as before. Ahead of every other
+        style: Chrome drops the transition if the first sheet it reads has no opt-in. */}
+    {linked.includes(cleanPath(Astro.url.pathname)) && (
+      <style is:inline>
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+          ::view-transition-group(app-icon) { animation-duration: .45s; animation-timing-function: var(--ease); }
+        }
+      </style>
+    )}
+    <script is:inline define:vars={{ linked }}>
+      // Between the home page and an app's page, the app's launcher icon carries over. This names the
+      // one visible icon on each side, tagged data-vt-icon with the app's path. Inline in the head: a
+      // deferred module can miss pagereveal.
       (() => {
         const name = (vt, other) => {
+          vt?.ready.catch(() => {}); // Rejects when skipped or interrupted; the page still opens.
           const here = location.pathname;
           const key = here === '/' ? other : other === '/' ? here : null;
           if (!vt || !key) return;
@@ -47,7 +61,12 @@ const { title, description, image, imageAlt, siteName, favicon, appleTouchIcon }
           vt.finished.finally(() => (el.style.viewTransitionName = ''));
         };
         const path = (url) => url && new URL(url).pathname;
-        addEventListener('pageswap', (e) => name(e.viewTransition, path(e.activation?.entry?.url)));
+        addEventListener('pageswap', (e) => {
+          const to = path(e.activation?.entry?.url);
+          // A page that has not opted in would log the transition it refuses as an uncaught error.
+          name(e.viewTransition, to);
+          if (!linked.includes(to)) e.viewTransition?.skipTransition();
+        });
         addEventListener('pagereveal', (e) => name(e.viewTransition, path(window.navigation?.activation?.from?.url)));
       })();
     </script>

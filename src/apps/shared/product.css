@@ -795,15 +795,3 @@ html:not(.js) .product .opening {
     grid-area: auto;
   }
 }
-
-/* The home page and the app pages carry the app's launcher icon across (named in Shell.astro);
-   the rest of the page crossfades. Both ends opt in, so other links load as before. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-group(app-icon) {
-    animation-duration: 0.45s;
-    animation-timing-function: var(--ease);
-  }
-}

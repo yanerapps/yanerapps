@@ -121,14 +121,6 @@ const jsonLd = {
   import '../lib/ui/theme-ui';
 </script>
 
-<style is:global>
-  /* The launcher icon carries over to the app's page and back (Shell.astro; product.css opts in the other end). */
-  @media (prefers-reduced-motion: no-preference) {
-    @view-transition { navigation: auto; }
-    ::view-transition-group(app-icon) { animation-duration: .45s; animation-timing-function: var(--ease); }
-  }
-</style>
-
 <style>
   :global(html:has(.masthead)) {
     --sans: 'Figtree', system-ui, sans-serif;
