@@ -64,14 +64,16 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       button) and so it can register itself as a mock location provider. We never receive your real
       location. GPS-Go asks for location for its own features, never for ads. Apart from showing the map
       around you, which loads that area from Google Maps (section 3), GPS-Go itself sends your position off
-      the device in only two cases: when you search for a place, the centre of the visible map is sent with the query to
+      the device in only three cases: when you search for a place, the centre of the visible map is sent with the query to
       rank nearby results, except while the map is following your real position, when no position is sent with a search;
-      and if you select the point where you actually are, its coordinates are sent to look up its street
-      address &mdash; see section 3. In the free version, Google's ads SDK may also use your approximate
+      if you select the point where you actually are, its coordinates are sent to look up its street
+      address; and when you open the save screen for a track you recorded, its starting point is sent to look
+      up a suggested name &mdash; see section 3. In the free version, Google's ads SDK may also use your approximate
       location, but only if you have allowed location &mdash; see section 4.
     </p>
     <p>
-      With Pro you can record a track of your real location. The recording is kept in the app's private
+      With Pro you can record a track of your real location. When you open the save screen, only its starting
+      point is sent to your device's geocoding service, to suggest a name (section 3). The recording is kept in the app's private
       storage on your device, outside Android backup, until you save it as a route, which then stays on your
       device like your other routes.
     </p>
@@ -109,7 +111,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
           </tr>
           <tr>
             <td>Your device's geocoding service (operated by Google on most Android devices)</td>
-            <td>The coordinates of a point you select on the map, of a saved place when you open it, and of the start of a route when you save it; the place name in a shared link that carries no coordinates</td>
+            <td>The coordinates of a point you select on the map, of a saved place when you open it, and of the start of a route when you open its save screen; the place name in a shared link that carries no coordinates</td>
             <td>To show a street address for that point, suggest a name, or find the coordinates of a shared place</td>
           </tr>
           <tr>
