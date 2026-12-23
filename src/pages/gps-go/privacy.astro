@@ -63,13 +63,14 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       GPS-Go requests location permission so it can show where you actually are on the map (the "Locate"
       button) and so it can register itself as a mock location provider. We never receive your real
       location. GPS-Go asks for location for its own features, never for ads. Apart from showing the map
-      around you, which loads that area from Google Maps (section 3), and from replayed tracks and versions 1.5.0
-      and 1.5.1 (next paragraph), GPS-Go itself sends your position off the device in only three cases: when you search for a place, the centre of the visible map is sent with the query to
+      around you, which loads that area from Google Maps (section 3), GPS-Go itself sends your position off
+      the device in three cases: when you search for a place, the centre of the visible map is sent with the query to
       rank nearby results, except while the map is following your real position, when no position is sent with a search;
       if you select the point where you actually are, its coordinates are sent to look up its street
       address; and when you tap the address icon in the save screen of a track you recorded, its starting point is
       sent to look up its address &mdash; see section 3. In the free version, Google's ads SDK may also use your approximate
-      location, but only if you have allowed location &mdash; see section 4.
+      location, but only if you have allowed location &mdash; see section 4. The next paragraph covers replayed tracks and
+      versions 1.5.0 and 1.5.1.
     </p>
     <p>
       With Pro you can record a track of your real location. When you save a track you recorded, its starting
@@ -113,7 +114,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
           </tr>
           <tr>
             <td>Your device's geocoding service (operated by Google on most Android devices)</td>
-            <td>The coordinates of a point you select on the map, of a saved place when you open it, of the start of a route when you open its save screen (for a track you have just recorded, only when you tap the address icon there), and of the start of an imported route when neither the file name nor the route gives it a name; the place name in a shared link that carries no coordinates</td>
+            <td>The coordinates of a point you select on the map, of a saved place when you open it, of the start of a route when you open its save screen, or, for a track you have just recorded, only when you tap the address icon there (versions 1.5.0 and 1.5.1: when the save screen opens), and of the start of an imported route when neither the file name nor the route gives it a name; the place name in a shared link that carries no coordinates</td>
             <td>To show a street address for that point, suggest a name, or find the coordinates of a shared place</td>
           </tr>
           <tr>
