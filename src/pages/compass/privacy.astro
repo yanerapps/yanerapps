@@ -23,7 +23,7 @@ const description = 'Privacy policy for Compass (com.yanerapps.compass), a compa
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> Compass has no analytics, no crash reporting and no account. The free version shows ads from Google AdMob, which receives device data to serve them. Your waypoints and settings stay on your phone. Compass uses your location for its own features; if you allow location, Google&rsquo;s ads SDK in the free version may also use your approximate location for ads.</p>
+      <p><strong>In short:</strong> Compass has no account, and we have added no analytics or crash reporting of our own. The free version shows ads from Google AdMob, whose SDK collects device data, including app activity and crash diagnostics, to serve and measure ads and prevent fraud. Your waypoints and settings stay on your phone. Compass uses your location for its own features; if you allow location, Google&rsquo;s ads SDK in the free version may also use your approximate location for ads.</p>
     </div>
 
     <p>
@@ -32,7 +32,7 @@ const description = 'Privacy policy for Compass (com.yanerapps.compass), a compa
     <h2>What stays on your phone</h2>
     <ul>
       <li><strong>Sensor readings.</strong> Compass reads the magnetometer, accelerometer and gyroscope to show your heading. Readings are used on the spot and are not stored, except the last heading, which is kept so the Quick Settings tile can show it.</li>
-      <li><strong>Location.</strong> If you allow it, Compass uses your location to work out true north, show coordinates, elevation and nearby place names, and to save and navigate to waypoints. Your last location is kept on your phone so true north still works when the app opens without a fresh fix. Compass never asks for background location, never sends your location to us, and never passes your precise location or waypoints to ads. In the free version, Google&rsquo;s ads SDK may read your approximate location (see Advertising).</li>
+      <li><strong>Location.</strong> If you allow it, Compass uses your location to work out true north, show coordinates, elevation and nearby place names (looked up in place data stored on your phone), and to save and navigate to waypoints. Your last location is kept on your phone so true north still works when the app opens without a fresh fix. Compass never asks for background location, never sends your location to us, and never passes your precise location or waypoints to ads. In the free version, Google&rsquo;s ads SDK may read your approximate location (see Advertising).</li>
       <li><strong>Waypoints and settings</strong> are stored on your phone.</li>
     </ul>
     <h2>Advertising</h2>
@@ -40,7 +40,7 @@ const description = 'Privacy policy for Compass (com.yanerapps.compass), a compa
       The free version shows ads supplied by Google AdMob: a banner, a full-screen ad at most after a navigation of a minute or more ends (at most four a day, at least three minutes apart), and a rewarded ad that plays only when you tap &ldquo;Watch an ad for 30 minutes of Pro&rdquo;. No ad is shown on a timer, when the app opens, during calibration or navigation, while live heading runs, or in the tile, the notification or the floating compass. With Compass Pro or during a rewarded trial no ad is shown, and if Compass can confirm your Pro when it opens, it does not start the ad SDK. Opening the Pro page may still load a rewarded ad when the ad SDK is already running, for example during a trial or after you buy Pro while Compass is open. If you buy Pro while Compass is open, ads stop at once, but the ad SDK stays started until Android closes the app.
     </p>
     <p>
-      To serve and measure ads and prevent fraud, Google AdMob collects your device&rsquo;s advertising ID, your IP address (from which it can estimate an approximate location), device and app information, ad interactions and diagnostics. We use AdMob only, with no other ad network or mediation, and we receive none of this data.
+      To serve and measure ads and prevent fraud, Google&rsquo;s ads SDK automatically collects and shares with Google your device&rsquo;s advertising ID and app set ID, where applicable other identifiers related to accounts signed in on your phone, your IP address (from which it can estimate an approximate location), device and app information, app launches, ad taps, views and other interactions, and diagnostics such as crash logs, app launch time and hang rate. Data is sent over encrypted connections. We use AdMob only, with no other ad network or mediation, and we receive none of this data.
     </p>
     <p>
       If you have allowed Compass to use your location, Google&rsquo;s ads SDK may also read your phone&rsquo;s approximate location and use it in ad requests, for advertising, analytics and fraud prevention. It asks only for approximate location (Android describes it as an area of about 3 square kilometres), also when you have allowed precise location, and it skips positions Android marks as simulated. We keep Google&rsquo;s default setting; whether a request includes location is decided by Google. You can stop this by removing the location permission in Android settings. Compass asks for location for its own features, never for ads. Without location permission the ads SDK gets no location from your phone. If Compass can confirm your Pro when it opens, the ads SDK is not started at all.
@@ -82,6 +82,17 @@ const description = 'Privacy policy for Compass (com.yanerapps.compass), a compa
     <p>
       Compass is meant for people aged 13 and over. It is not directed at children under 13, and we do not knowingly collect data from them. Ads are limited to content rated PG.
     </p>
+    <h2>Data retention and deletion</h2>
+    <p>
+      Data on your phone stays until you delete it or uninstall Compass. You can delete waypoints in the app; uninstalling Compass, or clearing its storage in Android settings, removes all of it. Your last location and last heading are replaced by newer ones. The purchase copy is updated when Google Play confirms a purchase, and removed when Google Play no longer reports one or when a subscription has not been confirmed for 7 days; a note that you have had Pro is kept so waypoint export keeps working. The rewarded trial end time and the ad counters are replaced as they change.
+    </p>
+    <p>
+      The data we hold about you is the order records for your purchases and the emails you send us. Order records stay in Google Play under Google&rsquo;s retention practices, and we keep any copy only as long as accounting and tax law require. Emails are deleted once the matter is closed, and within 12 months at the latest. Google Play also shows us the public reviews you post, and crash reports and usage statistics that do not tell us who you are; Google keeps these under its own policies. Data Google receives through the ads SDK, Google Play or Android backup is kept under Google&rsquo;s own policies; you can reset or delete your advertising ID in Android settings.
+    </p>
+    <h2>Security</h2>
+    <p>
+      Compass has no server and sends nothing to us. Google states that its ads SDK encrypts the data it sends with TLS and that place downloads are encrypted. Purchases are handled by Google Play. Your data is kept in Compass&rsquo;s private storage, which other apps cannot read on a non-rooted phone, and the purchase copy is signed with a key kept in Android&rsquo;s keystore so that a changed copy is not accepted.
+    </p>
     <h2>Changes</h2>
     <p>
       If this policy changes, the new version will be posted at this address with a new date.
@@ -112,19 +123,29 @@ const description = 'Privacy policy for Compass (com.yanerapps.compass), a compa
         </thead>
         <tbody>
           <tr>
-            <td>Providing Pro you bought or subscribed to</td>
-            <td>Your Google Play purchase status and the order records Google Play provides</td>
+            <td>Providing Pro you bought or subscribed to, and place name downloads you ask for</td>
+            <td>Your Google Play purchase status and the order records Google Play provides; for a download, the device information and app version Google Play receives</td>
             <td>Necessary to perform the contract you entered into when buying Pro (Art. 6(1)(b) GDPR)</td>
           </tr>
           <tr>
+            <td>Keeping sales records</td>
+            <td>The order records Google Play provides</td>
+            <td>Legitimate interests in keeping the accounting and tax records that the law where we are based requires (Art. 6(1)(f))</td>
+          </tr>
+          <tr>
             <td>Personalized ads, and storing or reading ad identifiers on your device</td>
-            <td>Advertising ID, app set ID, approximate location if you have allowed location, IP address, ad interactions</td>
+            <td>Advertising ID, app set ID, identifiers related to signed-in accounts where applicable, approximate location if you have allowed location, IP address, app launches and ad interactions</td>
             <td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Ad privacy choices</td>
           </tr>
           <tr>
-            <td>Non-personalized ads, ad measurement and fraud prevention</td>
-            <td>Approximate location if you have allowed location, IP address, device and app information, ad interactions</td>
+            <td>Non-personalized ads, ad measurement and analytics, and fraud prevention</td>
+            <td>Approximate location if you have allowed location, IP address, device and app information, app launches and ad interactions, diagnostics such as crash logs</td>
             <td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td>
+          </tr>
+          <tr>
+            <td>Keeping ads working and secure</td>
+            <td>Diagnostics collected by the ads SDK, such as crash logs, app launch time and hang rate</td>
+            <td>Legitimate interests in a working, secure app (Art. 6(1)(f))</td>
           </tr>
           <tr>
             <td>Answering your emails</td>
@@ -161,8 +182,8 @@ const description = 'Privacy policy for Compass (com.yanerapps.compass), a compa
     <h2>Your rights</h2>
     <p>
       Depending on where you live, you may have rights to access, correct, delete, or port your personal data.
-      Since Compass keeps your data on your device, you can exercise these rights directly in the app. If you need
-      help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
+      Since Compass keeps your data on your device, you can exercise these rights directly in the app. For the
+      order records and emails we hold, or if you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
     </p>
 
     <h2>Contact</h2>

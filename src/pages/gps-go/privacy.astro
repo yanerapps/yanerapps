@@ -39,7 +39,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       data when you use specific features: Google Maps and Google Places (map display and place search),
       Geoapify (place search), your device's built-in geocoding service (street addresses), the map service
       behind a link you share into the app, and Google AdMob (advertising, which in the free version may
-      include your approximate location if you allow location). If you buy a subscription,
+      include your approximate location if you allow location). If you buy a plan,
       Google Play processes the purchase and payment; we never see your payment details. We never sell your personal information.</p>
     </div>
 
@@ -121,7 +121,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
           </tr>
           <tr>
             <td>Google AdMob and the Google User Messaging Platform</td>
-            <td>Your advertising ID (AAID) and app set ID, your device's approximate location if you have allowed location (see section 4), your IP address (from which Google may estimate a general location), device and app information, ad interactions, SDK diagnostics, and your consent choices</td>
+            <td>Your advertising ID (AAID) and app set ID, where applicable other identifiers related to accounts signed in on your device, your device's approximate location if you have allowed location (see section 4), your IP address (from which Google may estimate a general location), device and app information, app launches, ad taps, views and other interactions, SDK diagnostics such as crash logs, app launch time and hang rate, and your consent choices</td>
             <td>To request and display rewarded video, interstitial, and banner ads, and to record your consent</td>
           </tr>
         </tbody>
@@ -158,12 +158,13 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
     <p>
       No ads are ever shown in the floating joystick overlay or in the ongoing notification, and a running
       simulation is never interrupted by an ad. No ads are shown while you have an active Ad-free or Pro
-      subscription.
+      subscription or Pro Lifetime.
     </p>
     <p>
       We use Google AdMob only. We do not use any other ad network or mediation layer, and we have not
       added any analytics or crash-reporting SDK of our own. The Google SDKs described in section 3 collect
-      their own diagnostics, which we do not receive. We never send your location history, saved places, or routes to any advertising
+      their own diagnostics, including crash logs, and the ads SDK shares them with Google for advertising,
+      analytics and fraud prevention; we do not receive them. We never send your location history, saved places, or routes to any advertising
       service, and we never attach location data to an ad request as a custom parameter.
     </p>
     <h3>Approximate location for ads</h3>
@@ -214,7 +215,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
 
     <h2>5. Purchases and subscriptions</h2>
     <p>
-      GPS-Go offers optional subscriptions. They are sold and billed entirely by Google Play: Google Play
+      GPS-Go offers optional subscriptions (Ad-free and Pro) and a one-time Pro Lifetime purchase. They are sold and billed entirely by Google Play: Google Play
       takes the payment, and your payment method and billing details stay with Google. We never receive
       your card number, billing address or other payment information, and GPS-Go has no server that
       receives your purchases.
@@ -226,11 +227,9 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
       and date, which we use only for accounting, refunds and support.
     </p>
     <p>
-      To unlock what you paid for, the app asks Google Play which subscriptions you own and keeps a copy of
-      the active one (its Google Play purchase token, plan, and when it was last confirmed) in private
-      storage on your device, so paid features keep working for a while when you are offline. This copy is
-      excluded from Android cloud backup and device-to-device transfer, and is removed once Google Play no
-      longer reports an active subscription. After a reinstall or on a new device, the app checks with
+      To unlock what you paid for, the app asks Google Play what you own and keeps a copy of the answer
+      (the Google Play purchase token, plan, and when it was last confirmed) in private storage on your
+      device, so paid features keep working when you are offline: Pro Lifetime for 30 days and a subscription for 7 days after Google Play last confirmed it. This copy is excluded from Android cloud backup and device-to-device transfer, and is removed once Google Play no longer reports the purchase or that time has passed. After a reinstall or on a new device, the app checks with
       Google Play again; you can also tap <strong>Restore purchases</strong>.
     </p>
     <p>
@@ -254,7 +253,7 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
     <h2>7. What we do not do</h2>
     <ul>
       <li>No user accounts, sign-in, or profiles</li>
-      <li>No servers operated by us, and therefore no copy of your data held by us</li>
+      <li>No servers operated by us, and no copy of your app data held by us; what we do hold, such as order records and emails you send us, is described in section 9</li>
       <li>No analytics or crash-reporting SDKs added by us</li>
       <li>No sale of personal information</li>
       <li>No tracking of other people &mdash; GPS-Go simulates only your own device's location</li>
@@ -270,8 +269,10 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
     <p>
       Because your data lives on your device, you control its lifetime. The app deletes history older than
       its retention window: 30 days on the free plan, or the window you choose with Pro, including keeping
-      it indefinitely. Every record can be deleted individually or in bulk from within the app. Uninstalling removes everything. There is nothing for us to delete on our side, since
-      we hold nothing.
+      it indefinitely. Every record can be deleted individually or in bulk from within the app. Uninstalling removes everything from your device; files you exported and any Android backup in your Google account are yours to delete.
+    </p>
+    <p>
+      The data we hold about you is the order records for your purchases and the emails you send us. Order records stay in Google Play under Google's retention practices, and we keep any copy only as long as accounting and tax law require. Emails are deleted once the matter is closed, and within 12 months at the latest. Google Play also shows us the public reviews you post, and crash reports and usage statistics that do not tell us who you are; Google keeps these under its own policies.
     </p>
     <p>
       Data held by Google, Geoapify or a shared-link map service as a result of the requests described in
@@ -280,8 +281,9 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
 
     <h2>10. Security</h2>
     <p>
-      All network requests made by the app use HTTPS. Local data is kept in the app's private storage,
-      which other apps cannot read on a non-rooted device.
+      All requests GPS-Go itself makes use HTTPS, and Google states that its ads and Places SDKs encrypt data in transit. Local data is kept in the app's private storage, which other apps
+      cannot read on a non-rooted device, and the copy of your purchases is signed so that a changed copy
+      is not accepted.
     </p>
 
     <h2>11. Additional information for the EEA, UK and Switzerland</h2>
@@ -315,23 +317,28 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
             <td>Necessary to provide the service you ask for (Art. 6(1)(b) GDPR)</td>
           </tr>
           <tr>
-            <td>Providing a subscription you bought</td>
+            <td>Providing a subscription or Pro Lifetime you bought</td>
             <td>Your Google Play purchase status and purchase token, the hashed identifier sent with a purchase, and the order records Google Play provides</td>
-            <td>Necessary to perform the contract you entered into when subscribing (Art. 6(1)(b))</td>
+            <td>Necessary to perform the contract you entered into when buying (Art. 6(1)(b))</td>
           </tr>
           <tr>
-            <td>Keeping the map and search services reliable</td>
-            <td>SDK crash and usage diagnostics, pseudonymous SDK identifier</td>
+            <td>Keeping sales records</td>
+            <td>The order records Google Play provides</td>
+            <td>Legitimate interests in keeping the accounting and tax records that the law where we are based requires (Art. 6(1)(f))</td>
+          </tr>
+          <tr>
+            <td>Keeping the map, search and ad services reliable and secure</td>
+            <td>SDK crash logs and usage diagnostics (from the Maps, Places and ads SDKs), pseudonymous SDK identifier</td>
             <td>Legitimate interests in a working, secure app (Art. 6(1)(f))</td>
           </tr>
           <tr>
             <td>Personalised ads, and storing or reading ad identifiers on your device</td>
-            <td>Advertising ID, app set ID, approximate location if you have allowed location, IP address, ad interactions</td>
+            <td>Advertising ID, app set ID, identifiers related to signed-in accounts where applicable, approximate location if you have allowed location, IP address, app launches and ad interactions</td>
             <td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Privacy Options</td>
           </tr>
           <tr>
-            <td>Non-personalised ads, ad measurement and fraud prevention</td>
-            <td>Approximate location if you have allowed location, IP address, device and app information, ad interactions</td>
+            <td>Non-personalised ads, ad measurement and analytics, and fraud prevention</td>
+            <td>Approximate location if you have allowed location, IP address, device and app information, app launches and ad interactions, diagnostics such as crash logs</td>
             <td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td>
           </tr>
           <tr>
@@ -375,7 +382,8 @@ const description = 'Privacy policy for GPS-Go (com.yanerapps.gpsgo), a no-root 
     <p>
       Depending on where you live, you may have rights to access, correct, delete, or port your personal
       data, or to object to certain processing. Since GPS-Go stores your data only on your device, you can
-      exercise these rights directly in the app. For anything related to advertising data held by Google,
+      exercise these rights directly in the app. For the order records and emails we hold, write to us.
+      For anything related to advertising data held by Google,
       use the Privacy Options screen in the app and Google's own controls. If you need help, write to
       <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
     </p>
