@@ -3,6 +3,7 @@ import Layout from '../../studio/layouts/Layout.astro';
 import { mailto, studio } from '../../apps/registry';
 
 const title = 'Privacy Policy — TrailFold';
+const UPDATED: string = '22 Dec 2026';
 const description = 'Privacy policy for TrailFold (com.yanerapps.trailfile), a GPX, KML and KMZ viewer for Android by Yaner Apps.';
 ---
 
@@ -17,24 +18,26 @@ const description = 'Privacy policy for TrailFold (com.yanerapps.trailfile), a G
       <div class="meta">
         <span>Effective: from TrailFold&rsquo;s release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 16 Nov 2026</span>
+        <span>Updated: {UPDATED}</span>
       </div>
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> TrailFold has no accounts, ads or analytics. Your files, their contents and your location stay on your phone. The app goes online only for map and elevation tiles, for web images you choose to load, and for Google Play.</p>
+      <p><strong>In short:</strong> TrailFold has no accounts, and we add no analytics or crash reporting of our own. Your files, their names and the places in them stay on your phone and are never passed to ads; the exceptions are map tile requests, which show the area on screen or being downloaded, and web images you turn on. The free version shows ads from Google AdMob; Pro has no ads. In the free version, Google may also collect your approximate location for ads, analytics and fraud prevention.</p>
     </div>
 
     <p>
       TrailFold is a viewer for GPX, KML and KMZ files, made by Yaner Apps. This page says what the app sends over the internet and what stays on your phone.
     </p>
+
     <h2>Your files stay on your device</h2>
     <p>
-      Files you open are copied into the app's private storage on your phone so they stay available. Their contents, their names, the places in them and your location are never sent to us or to anyone else.
+      Files you open are copied into the app's private storage on your phone so they stay available. Their contents, their names and the places in them are never sent to us or to anyone else, and are never passed to ads. There are two exceptions: map tile requests show the tile server the area on screen or being downloaded, and, if you turn on web images for a file, each image is requested from the address in that file (see below).
     </p>
     <p>
-      There are no accounts, no ads, no analytics and no crash reporting in the app.
+      No accounts, and we add no analytics or crash reporting of our own. The free version shows ads from Google AdMob. Your files, their names and the places in them are never passed to ads. In the free version, Google may also collect your approximate location for ads, analytics and fraud prevention. Google's ads SDK also collects its own crash logs and diagnostics in the free version; we do not receive them.
     </p>
+
     <h2>What the app connects to</h2>
     <p>
       TrailFold connects to the internet only for these:
@@ -44,6 +47,7 @@ const description = 'Privacy policy for TrailFold (com.yanerapps.trailfile), a G
       <li><strong>Elevation tiles</strong> from Terrain Tiles on AWS (<code>s3.amazonaws.com</code>), for hill shading in the same places.</li>
       <li><strong>Images on the web</strong> that a file's descriptions point to, only for files where you turn on "Load images from the web". It is off for every file until you turn it on.</li>
       <li><strong>Google Play</strong>, through the Play Store app, for buying TrailFold Pro and for the occasional rating prompt.</li>
+      <li><strong>Google AdMob and Google's User Messaging Platform</strong>, in the free version only, for ads and for asking and storing your consent choices. They receive your IP address (from which Google can estimate a general area), your advertising ID and app set ID, device and app information, your interactions with ads and app launches, where applicable identifiers related to signed-in accounts on the device, the ads SDK's own crash logs and diagnostics (we do not receive them), your consent choices and, only if you have allowed TrailFold to use your location, your approximate location. Once Google Play confirms that you own Pro, TrailFold requests no ads and does not start the ads SDK.</li>
     </ul>
     <p>
       These requests contain which tiles or images are needed and, like any internet request, your IP address. A tile server can tell which area of the map you are looking at from the tiles requested. The operators of these services handle that information under their own policies.
@@ -51,22 +55,66 @@ const description = 'Privacy policy for TrailFold (com.yanerapps.trailfile), a G
     <p>
       Links in a file's descriptions open in your browser only after you tap them and confirm the full address.
     </p>
+
     <h2>Your location</h2>
     <p>
-      The app asks for your location only when you tap the location button on the map. It uses it to show where you are while the app is on screen, and it does not store it or send it anywhere. You can say no, or give only an approximate location.
+      The app asks for your location only when you tap the location button on the map. It uses it to show where you are while the map is on screen. TrailFold keeps no location history, and does not send your location to us or pass it to ads. In the free version, Google may also collect your approximate location for ads, analytics and fraud prevention. If you allow location access, the Google AdMob SDK may read it from Android and send it to Google. Even without that access, Google can estimate a general area from your IP address. Once Google Play confirms that you own Pro, TrailFold requests no ads and does not start the ads SDK. You can say no, give only an approximate location, or turn access off in Android settings.
     </p>
+    <p>
+      In the free version, the app says this before it asks for location. If you had already allowed location, it shows a notice first, and no ads are requested until you tap Continue.
+      Google explains how it uses location data in <a href="https://policies.google.com/technologies/location-data" rel="noopener" target="_blank">Google's location data policy</a>.
+    </p>
+
+    <h2>Advertising</h2>
+    <p>
+      The free version shows ads from Google AdMob in two places only: one banner at the bottom of your file library, and, on the Pro page, an ad you choose to watch for one hour of several files on one map and export. There are never ads on the map, and no full-screen ads appear on their own. Your files, their names and the places in them are never passed to ads. Once Google Play confirms that you own Pro, TrailFold shows no ads and does not start the ads SDK. If you buy Pro while TrailFold is open, ads stop at once, but the ads SDK stays started until Android closes the app.
+    </p>
+
+    <h3>Consent (EEA, UK and Switzerland)</h3>
+    <p>
+      If you are in the European Economic Area, the United Kingdom or Switzerland, TrailFold asks for your consent before ads are requested, using Google's certified User Messaging Platform, and only from the file library, never while you open a file. If you decline, the app works the same; Google may still show limited, non-personalised ads.
+    </p>
+
+    <h3>US state privacy laws</h3>
+    <p>
+      We do not sell your personal information, and we do not share it for cross-context behavioural advertising in exchange for money. If you live in a US state with applicable privacy laws, you can opt out under Settings &rarr; Privacy options.
+    </p>
+
+    <h3>Changing your choice</h3>
+    <p>
+      Where these choices apply to you, you can review or change them at any time under Settings &rarr; Privacy options. Android lets you reset or delete your advertising ID under Settings &rarr; Privacy &rarr; Ads (the path varies by device). Google's handling of ad data is described in the
+      <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a> and in
+      <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">how Google uses information from sites or apps that use its services</a>.
+    </p>
+
     <h2>Backups</h2>
     <p>
-      Your settings (theme, units and similar) are included in Android's backup to your Google account. Your files and offline maps are not included in that backup; they move to a new phone only with a phone-to-phone transfer.
+      Your settings (theme, units and similar) are included in Android's backup to your Google account. Your Pro status is included too. Your files and offline maps are not included in that backup; they move to a new phone only with a phone-to-phone transfer.
     </p>
+
     <h2>Purchases</h2>
     <p>
-      TrailFold Pro is a one-time purchase through Google Play. Google handles the payment; the app only learns whether you own Pro.
+      TrailFold Pro is a one-time purchase through Google Play. Google handles the payment; the app only learns whether you own Pro. Google Play gives us order records for our sales, which we use only for accounting, refunds and support.
     </p>
+
     <h2>Children</h2>
     <p>
-      TrailFold is not directed at children and does not knowingly collect information from anyone.
+      TrailFold is not directed at children, and we do not knowingly collect data from children. Its ads are not directed at children either: every ad request is marked as not child-directed and limited to content rated PG.
     </p>
+
+    <h2>Data retention and deletion</h2>
+    <p>
+      Your files, offline maps and settings live on your phone, so you control their lifetime. Removing a file from the Library deletes TrailFold's copy, deleting an offline map removes it, and uninstalling the app removes everything from your phone; a copy of your settings and Pro status may remain in your Android backup, which you manage in your Google account. The end time of a rewarded hour, Google Play's last answer about Pro and your answer to the location notice are kept on your phone and excluded from Android backup. We have no server that stores your app data. We hold only the emails you send us, which we delete within 12 months at the latest, and the order records Google Play gives us for accounting, refunds and support.
+    </p>
+    <p>
+      Data that Google, OpenFreeMap or AWS receive through the requests described above is subject to their own retention practices and policies.
+    </p>
+
+    <h2>Security</h2>
+    <p>
+      The app's connections use HTTPS. Your files, offline maps and settings are kept in the app's private storage, which other apps cannot read on a non-rooted device.
+    </p>
+
     <h2>Changes</h2>
     <p>
       If this policy changes, the new version will be posted on this page with a new date.
@@ -97,9 +145,24 @@ const description = 'Privacy policy for TrailFold (com.yanerapps.trailfile), a G
         </thead>
         <tbody>
           <tr>
+            <td>Showing the map and hill shading, and images on the web you turn on for a file</td>
+            <td>The map area on screen or being downloaded (from the tiles requested), the addresses of the images, and your IP address</td>
+            <td>Necessary to provide the service you ask for (Art. 6(1)(b) GDPR)</td>
+          </tr>
+          <tr>
             <td>Providing Pro you bought</td>
             <td>Your Google Play purchase status and the order records Google Play provides</td>
-            <td>Necessary to perform the contract you entered into when buying Pro (Art. 6(1)(b) GDPR)</td>
+            <td>Necessary to perform the contract you entered into when buying Pro (Art. 6(1)(b))</td>
+          </tr>
+          <tr>
+            <td>Personalized ads, and storing or reading ad identifiers on your device</td>
+            <td>Advertising ID, app set ID, approximate location if you have allowed location, IP address, ad interactions</td>
+            <td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Privacy options</td>
+          </tr>
+          <tr>
+            <td>Non-personalized ads, ad measurement, analytics and fraud prevention</td>
+            <td>Approximate location if you have allowed location, IP address, device and app information, ad interactions and app launches, the ads SDK's crash logs and diagnostics</td>
+            <td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td>
           </tr>
           <tr>
             <td>Answering your emails</td>
@@ -111,12 +174,14 @@ const description = 'Privacy policy for TrailFold (com.yanerapps.trailfile), a G
     </div>
     <p>
       Data that stays on your device is not processed by us at all. You are not required to
-      provide any personal data. We make no decisions based solely on automated processing.
+      provide any personal data; if you decline consent you see only limited ads. We make no decisions based
+      solely on automated processing that have legal or similarly significant effects on you; with your consent,
+      Google may use ad data to personalize the ads you see.
     </p>
 
     <h3>International transfers</h3>
     <p>
-      Google may process purchase data in the United States and other countries, relying on the EU-U.S. Data
+      Google may process purchase and ad data in the United States and other countries, relying on the EU-U.S. Data
       Privacy Framework, its UK Extension and the Swiss-U.S. Data Privacy Framework, and on Standard
       Contractual Clauses where needed (see
       <a href="https://policies.google.com/privacy/frameworks" rel="noopener" target="_blank">Google's data transfer frameworks</a>).
@@ -134,7 +199,8 @@ const description = 'Privacy policy for TrailFold (com.yanerapps.trailfile), a G
     <h2>Your rights</h2>
     <p>
       Depending on where you live, you may have rights to access, correct, delete, or port your personal data.
-      Since TrailFold keeps your data on your device, you can exercise these rights directly in the app. If you need
+      Since TrailFold keeps your data on your device, you can exercise these rights directly in the app. For data
+      Google receives through ads, use Privacy options in the app and Google's controls linked above. If you need
       help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
     </p>
 
