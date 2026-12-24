@@ -17,7 +17,7 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
       <div class="meta">
         <span>Effective: from Phrasedot&rsquo;s release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 2 Dec 2026</span>
+        <span>Updated: 24 Dec 2026</span>
       </div>
     </div>
 
@@ -26,13 +26,20 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
       developer studio ("we", "us"). It applies to the Phrasedot Android application and to this website.
     </p>
 
+    <p>
+      The parts about ads, consent and Phrasedot Pro apply to versions that have <strong>Phrasedot Pro</strong> in
+      Settings. Test versions up to 0.0.8 have no ads and no purchases.
+    </p>
+
     <div class="card">
-      <p><strong>In short:</strong> Phrasedot has no user accounts and no ads. Your audio, transcripts, recordings,
-      saved words and progress stay on your device; speech recognition runs on the device and nothing you add or
-      say is uploaded. The app goes online only to download files: the speech model, Explore episodes and their
-      catalog from our download server, and translation language packs from Google. If you use sentence
-      translation, Google's ML Kit sends Google technical diagnostics about the translation feature (section 3).
-      We never sell your personal information.</p>
+      <p><strong>In short:</strong> Phrasedot has no user accounts. Your audio, transcripts, recordings, saved words
+      and progress stay on your device unless you save or share a copy, or Android backs them up for you (section 6);
+      speech recognition runs on the device, and we receive nothing you add or say. The app goes online to download
+      the speech model, Explore episodes and their catalog, and translation language packs, and for Google Play
+      purchases. The free version also shows ads from <strong>Google AdMob</strong>, which collects data such as
+      your advertising ID and IP address (section 3). With Phrasedot Pro there are no ads. If you use sentence
+      translation, Google's ML Kit sends Google technical diagnostics (section 5). Google Play handles payments, and
+      we never see your payment details. We never sell your personal information for money.</p>
     </div>
 
     <h2>1. Data that stays on your device</h2>
@@ -46,11 +53,14 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
       <li>Your practice: flagged sentences, dictation attempts and scores, saved words, and practice time</li>
       <li>Your latest Shadow recording (each new recording replaces the last one)</li>
       <li>Your settings, including the language you chose for translations</li>
+      <li>Your Pro status: a copy of your latest Google Play purchase (its token, its kind, whether it renews and when Google Play last confirmed it), signed with a key that stays in your device's secure keystore</li>
+      <li>For ads: when an hour of Pro from an ad ends, when the last full-screen ads were shown, and whether your first session is over</li>
     </ul>
     <p>
       Transcription runs entirely on your device with the downloaded speech model; your audio never leaves the
       device for it. You can delete episodes, saved words and the speech model at any time, and uninstalling
-      Phrasedot removes everything stored on the device.
+      Phrasedot removes everything in its private storage. Files you saved elsewhere, and an Android backup in your
+      Google account, are not removed with it.
     </p>
 
     <h2>2. Permissions</h2>
@@ -65,7 +75,7 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
         <tbody>
           <tr>
             <td>Internet and network state</td>
-            <td>Downloads the speech model, the Explore catalog and episodes, and translation language packs, on Wi-Fi only unless you change that in Settings</td>
+            <td>Downloads the speech model, Explore episodes and translation language packs, on Wi-Fi only unless you change that in Settings. Also loads the Explore catalog, contacts Google Play for purchases and, in the free version, Google for ads and consent, over any connection</td>
           </tr>
           <tr>
             <td>Microphone (optional)</td>
@@ -83,15 +93,95 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
             <td>Run at startup</td>
             <td>Resumes transcription or downloads that were interrupted by a restart</td>
           </tr>
+          <tr>
+            <td>Advertising ID</td>
+            <td>Added by the Google Mobile Ads SDK, so it can read your advertising ID for ads in the free version</td>
+          </tr>
+          <tr>
+            <td>Basic phone state</td>
+            <td>Added by the Google Mobile Ads SDK. It allows only basic, non-identifying information such as the type of mobile network, not your phone number or calls</td>
+          </tr>
+          <tr>
+            <td>Google Play billing</td>
+            <td>Added by the Google Play Billing Library, to sell Phrasedot Pro and check that you have it</td>
+          </tr>
+          <tr>
+            <td>The app's own internal permission (<code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>)</td>
+            <td>Added by Android's AndroidX library. It only lets parts of Phrasedot send messages to each other and keeps other apps out</td>
+          </tr>
         </tbody>
       </table>
     </div>
     <p>
+      Android asks you only about the microphone and notifications; the others are granted when you install the app.
       Phrasedot does not ask for your location, contacts, camera, calendar or health data. It reads only the
       audio files and folders you pick, or audio you share to it.
     </p>
 
-    <h2>3. Data sent to third parties</h2>
+    <h2>3. Ads and consent</h2>
+    <p>The free version of Phrasedot shows ads from Google AdMob only, with no other ad network and no mediation:</p>
+    <ul>
+      <li><strong>Banner.</strong> One banner at the bottom of Library, Explore, the Words list and Progress.</li>
+      <li><strong>Full-screen ads.</strong> Only when you leave an episode after at least 3 minutes of practice, or after checking at least 3 different sentences in Dictate, with nothing playing or recording. At most 4 a day, at least 3 minutes apart, and none in your first session.</li>
+      <li><strong>Rewarded ads.</strong> Optional, and only when you tap to watch one: a full ad gives you 1 hour of Pro, without adding several files at once or whole folders. During that hour no banner or other full-screen ad is shown.</li>
+    </ul>
+    <p>
+      <strong>What Google collects.</strong> While it runs, the Google Mobile Ads SDK automatically collects the
+      following and shares it with Google, for advertising, analytics and fraud prevention:
+    </p>
+    <ul>
+      <li>Your IP address, which may be used to estimate your general location. Phrasedot has no location permission, so the SDK gets no location from your device</li>
+      <li>How you use the app and its ads, including app launches, taps and video views</li>
+      <li>Diagnostics about the app and the SDK: crash logs, app launch time, hang rate and energy usage</li>
+      <li>Your advertising ID and app set ID and, where applicable, other identifiers related to accounts signed in on your device</li>
+    </ul>
+    <p>
+      Google says all of it is encrypted in transit; we do not receive it. Phrasedot does not give the ads SDK your
+      audio, transcripts, recordings, saved words or progress. See also
+      <a href="https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure" rel="noopener" target="_blank">Google's list for this SDK</a>,
+      <a href="https://support.google.com/admob/answer/6128543" rel="noopener" target="_blank">how Google uses data in AdMob</a>
+      and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>.
+    </p>
+    <p>
+      <strong>Your choice.</strong> In the EEA, the UK and Switzerland, Phrasedot asks for your choice through
+      Google's User Messaging Platform before it requests ads. If you live in a US state with applicable privacy
+      laws, you can opt out. Where Google says a choice applies to you, <strong>Settings &rarr; Ad privacy
+      choices</strong> lets you change it at any time.
+    </p>
+    <p>
+      <strong>If you refuse, you can still see ads.</strong> The app stays fully usable, and Google may show
+      <a href="https://support.google.com/admob/answer/10105530" rel="noopener" target="_blank">limited ads</a>,
+      which are not personalized. Your IP address is still used to deliver them, and Google may still use
+      storage on your device, only to detect invalid traffic and defend against fraud and abuse.
+    </p>
+    <p>
+      You can also reset or delete your advertising ID in Android's privacy settings, under Ads (the exact path
+      varies by device).
+    </p>
+    <p>
+      <strong>With Phrasedot Pro.</strong> Once the app knows that you have Pro, it shows no ads, does not
+      ask for ad consent on its own, and does not start the ads SDK. If you buy Pro while the SDK is already running,
+      ads stop at once, but the SDK stays loaded until the app's process ends. During an hour of Pro from an ad, the SDK keeps running, so that you
+      can watch another ad.
+    </p>
+
+    <h2>4. Purchases: Phrasedot Pro</h2>
+    <p>
+      Phrasedot Pro is a monthly or yearly subscription or a one-time Lifetime purchase, sold and billed entirely by
+      Google Play. We never receive your card number, billing address or other payment details, and Phrasedot has no
+      server that receives your purchases. Google Play gives us order records for our sales in the Play Console, such
+      as the order number, plan, price and date, which we use only for accounting, refunds and support.
+    </p>
+    <p>
+      Phrasedot asks Google Play what you own when you open or return to the app, when you restore a purchase, and
+      when it needs to confirm one. It keeps a signed copy of the answer on your device, so that Pro keeps working
+      without an answer from Google Play: a subscription for up to 7 days, Lifetime for up to 30 days. If Pro ends,
+      nothing you have is deleted or locked. You can cancel a subscription at any time in Google Play. Google's
+      handling of payment data is governed by the
+      <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" rel="noopener" target="_blank">Google Payments Privacy Notice</a>.
+    </p>
+
+    <h2>5. Data sent to third parties</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -113,68 +203,89 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
             <td>Backup download address for the speech model files</td>
           </tr>
           <tr>
-            <td>Google (ML Kit), only if you set a language for translations</td>
+            <td>Google (ML Kit), if you use sentence translation or have chosen a language for it</td>
             <td>Language pack downloads; and technical diagnostics: device model and Android version, app name and version, a per-installation identifier, the languages you translate between, and performance and error figures</td>
             <td>Translation itself runs on your device and the sentences are never sent. Google uses the diagnostics to run and improve ML Kit, under the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a></td>
+          </tr>
+          <tr>
+            <td>Google (AdMob and the User Messaging Platform), free version only</td>
+            <td>The data listed in section 3, and your consent choices</td>
+            <td>To show and measure ads, for analytics and fraud prevention, and to ask for and apply your choice</td>
+          </tr>
+          <tr>
+            <td>Google Play Billing</td>
+            <td>Requests for prices and for what you own, the plan you buy and its purchase token; and technical logs from Google's billing library, such as whether its requests succeed and connection problems</td>
+            <td>To sell Pro and confirm that you have it. Google uses the logs to improve the library and its error support</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p>
-      Your audio, transcripts, recordings, saved words and progress are never sent to us, to Google or to anyone
-      else. Phrasedot shows no ads and contains no advertising, crash-reporting or analytics SDK of our own, and it
-      does not use your advertising ID.
-    </p>
-
-    <h2>4. Backups and packs</h2>
-    <p>
-      In Settings you can save a Backup file with your episodes and practice data, or export episodes as a pack,
-      to a place you choose. Once a file leaves Phrasedot, it is yours to protect.
+      Phrasedot never sends your audio, transcripts, recordings, saved words or progress to us or to any of these
+      recipients; Android's own backup is described in section 6. Apart from the Google libraries named here, the app
+      contains no advertising, crash-reporting or analytics SDK.
     </p>
     <p>
-      Android's own cloud backup may include your practice data and settings (not your audio) if you have
-      enabled it on your device; a device-to-device transfer may also include your episodes. These are managed by
-      Google under your Google account, not by us.
+      When you have a word read aloud, your device's text-to-speech engine receives that word, and when you look a word
+      up in another app, the app you pick receives it. Those apps follow their own privacy policies and may use the
+      internet.
     </p>
 
-    <h2>5. Explore content and copyright</h2>
+    <h2>6. Backups, packs and a new phone</h2>
+    <p>
+      In Settings you can save a Backup file with your episodes and practice data to a place you choose. Your Shadow
+      recording is not in it. Once a file leaves Phrasedot, it is yours to protect.
+    </p>
+    <p>
+      If Android backup is on, it can also copy your practice, your settings and your saved words, each with the
+      sentence it came from, to your Google account. Your audio and full transcripts are not part of it. If you use
+      Android to move to a new phone, your whole Library can be copied there too, audio and transcripts included.
+      Your Shadow recording, the copy of your purchase and what the app remembers for ads are left out of both; Google
+      Play tells the new phone what you own. Android backup is managed by Google under your Google account, not by us.
+    </p>
+
+    <h2>7. Explore content and copyright</h2>
     <p>
       Explore lists public-domain recordings from VOA Learning English and LibriVox. Downloading an episode sends
-      nothing about you beyond the download request in section 3. To report a copyright problem with an Explore
+      nothing about you beyond the download request in section 5. To report a copyright problem with an Explore
       episode, write to <a href={mailto()}>{studio.email}</a>.
     </p>
 
-    <h2>6. What we do not do</h2>
+    <h2>8. What we do not do</h2>
     <ul>
       <li>No user accounts, sign-in, or profiles</li>
       <li>No upload of your audio, transcripts or recordings, and no cloud speech recognition</li>
-      <li>No ads, and no analytics or crash-reporting SDK of our own</li>
+      <li>No ads with Phrasedot Pro, and none on the practice, review and settings screens in the free version</li>
+      <li>No analytics or crash-reporting SDK of our own. Google's ads, translation and billing libraries collect their own diagnostics, as described above</li>
       <li>No location, contacts or health data</li>
-      <li>No sale of personal information</li>
+      <li>No sale of personal information for money. Some US state laws also count sharing data for personalized ads as a sale or as sharing; section 3 says how to opt out</li>
     </ul>
 
-    <h2>7. Children</h2>
+    <h2>9. Children</h2>
     <p>
-      Phrasedot is meant for teenagers and adults learning to listen, and is not directed to children under 13.
-      We do not knowingly collect data from children; since the app sends us nothing about its user, a child's
-      practice would stay on their device like anyone else's.
+      Phrasedot is meant for teenagers and adults learning to listen, and is not directed to children under 13. We do
+      not knowingly collect data from children. In the free version, Google collects the data in section 3 from whoever
+      uses the app; we limit those ads to content rated PG or lower. A parent who believes that a child
+      under 13 uses Phrasedot can delete the app with its data, or write to
+      <a href={mailto()}>{studio.email}</a>.
     </p>
 
-    <h2>8. Data retention and deletion</h2>
+    <h2>10. Data retention and deletion</h2>
     <p>
-      Because your data lives on your device, you control its lifetime: it stays until you delete it or uninstall
-      the app. We hold no copy, so there is nothing for us to delete on our side. Diagnostics received by Google
-      through ML Kit are retained under Google's own practices.
+      Because your episodes and practice live on your device, you control their lifetime: they stay until you delete
+      them or uninstall the app. We hold no copy of them. What we can hold is the order records of your purchases, which
+      stay in Google Play under Google's retention practices, and emails you send us (section 12). Data that Google
+      receives through AdMob, ML Kit and Google Play is retained under Google's own practices.
     </p>
 
-    <h2>9. Security</h2>
+    <h2>11. Security</h2>
     <p>
       Your data is kept in the app's private storage, which other apps cannot read on a non-rooted device.
       Downloads use HTTPS, and every speech model file and Explore episode is checked against a SHA-256 checksum
       before it is used. Backup and pack files are not encrypted, so keep them somewhere safe.
     </p>
 
-    <h2>10. Additional information for the EEA, UK and Switzerland</h2>
+    <h2>12. Additional information for the EEA, UK and Switzerland</h2>
     <p>
       This section gives the information required by the EU and UK General Data Protection Regulation and
       the Swiss Federal Act on Data Protection.
@@ -184,7 +295,8 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
     <p>
       The controller for the processing described in this policy is Yaner Yang, publishing as Yaner Apps,
       reachable at <a href={mailto()}>{studio.email}</a>. Cloudflare processes download requests on our behalf;
-      Google acts as an independent controller for the ML Kit diagnostics it receives.
+      Google acts as an independent controller for the data it receives through AdMob, ML Kit and Google Play, under
+      its own policies.
     </p>
 
     <h3>Purposes and legal bases</h3>
@@ -205,12 +317,27 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
           </tr>
           <tr>
             <td>Sentence translation</td>
-            <td>ML Kit diagnostics described in section 3</td>
-            <td>Legitimate interests in offering on-device translation through Google's ML Kit (Art. 6(1)(f)); you can avoid it by not setting a translation language</td>
+            <td>ML Kit diagnostics described in section 5</td>
+            <td>Legitimate interests in offering on-device translation through Google's ML Kit (Art. 6(1)(f)); you can avoid it by not using sentence translation</td>
+          </tr>
+          <tr>
+            <td>Providing Pro you bought or subscribed to</td>
+            <td>Your Google Play purchase status and token, and the order records Google Play provides</td>
+            <td>Necessary to perform the contract you entered into when buying (Art. 6(1)(b))</td>
+          </tr>
+          <tr>
+            <td>Personalized ads, and storing or reading ad identifiers on your device</td>
+            <td>The ad data described in section 3</td>
+            <td>Your consent (Art. 6(1)(a)), which you can withdraw at any time in Ad privacy choices</td>
+          </tr>
+          <tr>
+            <td>Non-personalized and limited ads, ad measurement and fraud prevention</td>
+            <td>The ad data described in section 3, as far as your choice allows</td>
+            <td>Legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your device</td>
           </tr>
           <tr>
             <td>Answering your emails</td>
-            <td>Your email address and your message</td>
+            <td>Your email address and your message, with the device model, Android version and app version that Send feedback fills in</td>
             <td>Legitimate interests in responding to you (Art. 6(1)(f)); we delete the correspondence once the matter is closed, and within 12 months at the latest</td>
           </tr>
         </tbody>
@@ -218,7 +345,8 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
     </div>
     <p>
       Data that stays on your device (section 1) is not processed by us at all. You are not required to
-      provide any personal data. We make no decisions based solely on automated processing.
+      provide any personal data; if you refuse consent, you may still see limited ads. We make no decisions based
+      solely on automated processing; with your consent, Google may use ad data to personalize the ads you see.
     </p>
 
     <h3>International transfers</h3>
@@ -234,23 +362,24 @@ const description = 'Privacy policy for Phrasedot (com.yanerapps.phrasedot), an 
       processing, and to data portability. You also have the right to lodge a complaint with a data
       protection supervisory authority, in particular in the country where you live or work; in the UK this
       is the Information Commissioner's Office, and in Switzerland the Federal Data Protection and
-      Information Commissioner. Section 11 explains how to exercise these rights.
+      Information Commissioner. You can withdraw consent at any time, without affecting what was lawful before.
+      Section 13 explains how to exercise these rights.
     </p>
 
-    <h2>11. Your rights</h2>
+    <h2>13. Your rights</h2>
     <p>
       Depending on where you live, you may have rights to access, correct, delete, or port your personal data.
-      Since Phrasedot stores your data only on your device, you can exercise these rights directly in the app:
-      edit or delete episodes and saved words, and save a Backup file to take your data elsewhere. If you need
-      help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
+      You can exercise them for your episodes and practice directly in the app: edit or delete episodes, delete saved
+      words, and save a Backup file to take your data elsewhere. For advertising data held by Google, use Ad privacy
+      choices in Settings and Google's own controls. If you need help, write to <a href={mailto()}>{studio.email}</a> and we will respond within 30 days.
     </p>
 
-    <h2>12. Changes to this policy</h2>
+    <h2>14. Changes to this policy</h2>
     <p>
       If this policy changes, the updated version is published on this page with a new "updated" date.
     </p>
 
-    <h2>13. Contact</h2>
+    <h2>15. Contact</h2>
     <p>
       Yaner Apps &mdash; <a href={mailto()}>{studio.email}</a>
     </p>
