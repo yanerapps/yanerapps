@@ -17,16 +17,19 @@ const description = 'Privacy policy for SodaHabit: Daily Habit Tracker (com.yane
       <div class="meta">
         <span>Effective: 23 Dec 2026</span>
         <span>&middot;</span>
-        <span>Updated: 23 Dec 2026</span>
+        <span>Updated: 25 Dec 2026</span>
       </div>
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> SodaHabit has no account, no ads, no purchases, no analytics and no crash reporting. Your habits, tasks and settings are stored on your phone, and the app sends nothing to us. Android's own backup may copy them to your Google account if it is on, and you can turn it off.</p>
+      <p><strong>In short:</strong> SodaHabit has no account and no servers of our own, and we have not added any analytics or crash-reporting SDK. Your habits, tasks, notes and settings are stored on your phone. We never receive them, and they are never sent to Google for ads. The free version shows ads from Google AdMob, which receives data such as your IP address and advertising ID. If you buy SodaHabit Pro, there are no ads; Google Play handles the payment, and we never see your payment details. Android's own backup may copy your habits, tasks and settings to your Google account if it is on, and you can turn it off. We never sell your personal information.</p>
     </div>
 
     <p>
-      SodaHabit is a habit tracker with tasks, reminders and a timer. It is made by Yaner Apps, an independent developer studio ("we", "us"). This page says what the test version of the app on Google Play does with your data.
+      SodaHabit is a habit tracker with tasks, reminders and a timer. It is made by Yaner Apps, an independent developer studio ("we", "us"). This page says what the app does with your data.
+    </p>
+    <p>
+      What this page says about ads, purchases, internet access and the permissions for them, widgets, shared pictures, backup files, exports and <strong>Delete all data</strong> holds from version 0.1.1; the test version 0.1.0 has none of them.
     </p>
 
     <h2>What is stored on your phone</h2>
@@ -37,16 +40,101 @@ const description = 'Privacy policy for SodaHabit: Daily Habit Tracker (com.yane
       <li><strong>Your habits</strong>: name, note, icon, color, goal, schedule and reminder times.</li>
       <li><strong>Your entries</strong>: the day, the amount and any note you add, and the days you skip. A check-in you make for today is stored with its time and the time zone, and a timed session with its start, end, pauses and time zone. You can also add a time to an entry yourself.</li>
       <li><strong>Your tasks</strong>: title, note, dates and repeat, when you created and completed them, and your lists with their names, icons and colors.</li>
-      <li><strong>Your settings</strong>, such as light or dark, and your name if you enter one. The name is optional and is used only in the greeting.</li>
-      <li><strong>The running timer</strong> and a few working files, for example for reminders.</li>
+      <li><strong>Your settings</strong>, such as light or dark, the color theme and the bottle, and your name if you enter one. The name is optional and is used only in the greeting.</li>
+      <li><strong>The running timer</strong> and a few working files, for example for reminders and for which habit a widget shows.</li>
+      <li><strong>A safety copy</strong> of your data and settings from before you last restored a backup, and data the app could not open, if there is any. The safety copy stays until a newer one replaces it, unopened data until you bring it back, and both until you tap <strong>Delete all data</strong>.</li>
+      <li><strong>Your Pro status</strong>, described under <a href="#buying-pro">Buying SodaHabit Pro</a>. If you watched an ad for an hour of Pro, also when that hour ends.</li>
+      <li><strong>When the last full-screen ads were shown</strong> (at most four times), to limit how often they appear.</li>
     </ul>
     <p>
-      SodaHabit does not have Android's internet permission, so the app itself cannot send any of this over the internet.
+      Google's ads and consent software in the app also stores its own data on your phone, such as your consent choice.
+    </p>
+
+    <h2>Ads in the free version</h2>
+    <p>
+      SodaHabit shows ads from Google AdMob only, with no other ad network and no mediation. They begin once your habits have entries on three different days. Before that, the app does not start Google's ads SDK and does not ask Google about consent. There are three kinds:
+    </p>
+    <ul>
+      <li><strong>Banner.</strong> One banner at the bottom of Stats.</li>
+      <li><strong>Full-screen ads.</strong> Only after you tap <strong>Done</strong> on a finished timer that ran for at least a minute. At most four a day, at least three minutes apart, and never in a visit you began from a notification.</li>
+      <li><strong>Rewarded ads.</strong> Never forced on you. One plays only after you tap <strong>Watch an ad for 1 hour of Pro</strong> on the Pro page. During that hour no banner or full-screen ad is shown.</li>
+    </ul>
+    <p>
+      Widgets and notifications never show ads. Once you buy Pro, SodaHabit shows no ads, and if it can confirm your Pro when it opens, it does not start the ads SDK. If you buy Pro while SodaHabit is open, or Google Play confirms it only later, ads stop at once, but an ads SDK that has already started stays loaded until Android closes the app.
+    </p>
+
+    <h3>What Google receives for ads</h3>
+    <p>
+      While the free version uses ads, Google AdMob and Google's User Messaging Platform may receive:
+    </p>
+    <ul>
+      <li>your IP address, from which Google may estimate the rough area you are in;</li>
+      <li>your advertising ID and app set ID and, where applicable, other identifiers related to accounts signed in on your device;</li>
+      <li>your interactions with the app and its ads, such as app launches, taps and video views;</li>
+      <li>diagnostics, such as crash logs, app launch time, hang rate and energy use, and information about your device and the app;</li>
+      <li>your consent choices.</li>
+    </ul>
+    <p>
+      Google uses this for advertising, analytics and fraud prevention, and to record your consent. We keep the default data collection of Google's ads SDK. We do not receive its diagnostics.
+    </p>
+    <p>
+      SodaHabit never sends your habits, entries, tasks, notes or name to Google for ads: an ad request from the app names only the ad space and, for the banner, its size. The app has no location permission, so Google's ads SDK gets no location from your phone's location services.
+    </p>
+
+    <h3>Consent (EEA, UK and Switzerland)</h3>
+    <p>
+      If you are in the European Economic Area, the United Kingdom or Switzerland, SodaHabit asks for your consent before ads are requested, using Google's certified User Messaging Platform. You can review or change your choice at any time under <strong>Settings &rarr; Ad privacy options</strong>, which is there whenever Google says that a choice applies to you. If you decline, the app remains fully usable; Google may still show limited, non-personalised ads, and the hour of Pro from an ad is not offered while ads cannot be requested.
+    </p>
+
+    <h3>US state privacy laws</h3>
+    <p>
+      We do not sell your personal information, and we do not share it for cross-context behavioural advertising in exchange for money. If you live in a US state with applicable privacy laws, you can opt out under <strong>Settings &rarr; Ad privacy options</strong>.
+    </p>
+
+    <h3>Controlling the advertising ID</h3>
+    <p>
+      Android lets you reset or delete your advertising ID at any time under <strong>Settings &rarr; Privacy &rarr; Ads</strong> (the exact path varies by phone). Deleting it stops personalised advertising system-wide.
+    </p>
+    <p>
+      Google's handling of ad data is governed by the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>; see also <a href="https://support.google.com/admob/answer/6128543" rel="noopener" target="_blank">how Google uses data in AdMob</a>.
+    </p>
+
+    <h2 id="buying-pro">Buying SodaHabit Pro</h2>
+    <p>
+      SodaHabit Pro is a one-time purchase sold and billed entirely by Google Play. Your payment method and billing details stay with Google. We never receive your card number, billing address or other payment information, and SodaHabit has no server that receives your purchases. Google Play gives us order records for our sales, such as the order number, product, price and date, which we use only for accounting, refunds and support.
+    </p>
+    <p>
+      SodaHabit asks Google Play whether you own Pro when you open the app or return to it, and when you tap <strong>Restore purchase</strong>. It also asks in the background, about once a day and when Android starts the app for a widget, in two cases: while a Glass or Bottle widget, which are part of Pro, is on your home screen, and while any SodaHabit widget there uses a color theme from the Pro you bought. That way the widgets keep Pro even if you never open the app, and they notice a refund. When the last such widget is gone, these questions stop.
+    </p>
+    <p>
+      The app keeps a signed copy of the answer on your phone: the Google Play purchase token and when Google Play last confirmed it, whether a payment is still open, and whether a purchase or payment has ended. So Pro keeps working for up to 30 days without a connection to Google Play. This copy is not part of Android's backup, of a copy to a new phone or of your backup files. After a reinstall or on a new phone, the app asks Google Play again.
+    </p>
+    <p>
+      Google's billing software in the app can also send Google technical information about how it works. Refunds and payment methods are handled by Google Play under your Google account; see the <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" rel="noopener" target="_blank">Google Payments Privacy Notice</a>.
+    </p>
+
+    <h2>Files and pictures you save or share</h2>
+    <p>
+      SodaHabit writes these only when you ask for them. You choose where they go, for example a folder on your phone or a cloud storage app. We do not receive them. They are not encrypted, and once they leave the app they are yours to protect.
+    </p>
+    <ul>
+      <li><strong>Back up</strong> saves one file with all your habits, entries, tasks, lists, notes and settings, including your name if you entered one. It does not hold the running timer or anything about ads or your purchase.</li>
+      <li><strong>Export for spreadsheets</strong> saves a ZIP file with three tables: your habits, entries and tasks, with their notes, times and time zones.</li>
+      <li><strong>Save a copy</strong>, offered only if the app could not open your data, saves the unopened data as a ZIP file.</li>
+      <li><strong>Share picture</strong> in Stats makes a picture of a month's bottle, with the month, how many times you did your habits, and the app's name. Habit names are in it, each with its number, only if you turn on <strong>Show habit names</strong>. The picture goes to the app you pick. SodaHabit keeps its own copy in its cache. Copies older than a day are removed the next time you share one.</li>
+    </ul>
+    <p>
+      When you restore a backup, the app reads only the file you pick.
+    </p>
+
+    <h2>Home screen widgets</h2>
+    <p>
+      Widgets show your habits outside the app. The Today widget shows the names of the habits due today and how far you are, the Glass widget does so for one habit you choose, and the Bottle widget shows this month's bottle, with the names of your habits and how many times you did each if there is room. Anyone who can see your screen can read them. Your home screen app displays them, and SodaHabit sends nothing over the internet to draw them.
     </p>
 
     <h2>Android backup and moving to a new phone</h2>
     <p>
-      Android can back up the data of your apps to your Google account, and it can copy that data to a new phone when you set one up. SodaHabit allows both, so that you don't lose your habits. A copy holds your habits, entries, tasks, notes, reminder times and settings, including your name if you entered one. The running timer is not copied.
+      Android can back up the data of your apps to your Google account, and it can copy that data to a new phone when you set one up. SodaHabit allows both, so that you don't lose your habits. A copy holds your habits, entries, tasks, notes, reminder times and settings, including your name if you entered one. The running timer, the safety copy, your Pro status and what the app stores about ads are not copied.
     </p>
     <p>
       Google or the maker of your phone provides these functions, not us. We cannot see the copies.
@@ -57,34 +145,46 @@ const description = 'Privacy policy for SodaHabit: Daily Habit Tracker (com.yane
     </ul>
 
     <h2>Permissions</h2>
+    <p>You decide about these two:</p>
     <ul>
-      <li><strong>Notifications</strong> (optional), for your reminders, for the running timer and to tell you when the timer ends. Android 13 and later ask you when you set your first reminder or start your first timer. These notifications show the name of the habit, so anyone who can see your screen can read it.</li>
-      <li><strong>Alarms &amp; reminders</strong> (optional, Android 12 and later), so that reminders and the end of the timer come on time. Without it, Android may delay them. You can change it in Android's settings.</li>
-      <li><strong>Run at startup</strong>, so that your reminders and a running timer are set again after the phone restarts.</li>
+      <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>, optional), for your reminders, for the running timer and to tell you when the timer ends. Android 13 and later ask you when you set your first reminder or start your first timer. These notifications show the name of the habit, so anyone who can see your screen can read it.</li>
+      <li><strong>Alarms &amp; reminders</strong> (<code>SCHEDULE_EXACT_ALARM</code>, optional, Android 12 and later), so that reminders and the end of the timer come on time. Without it, Android may delay them. You can change it in Android's settings.</li>
+    </ul>
+    <p>Android grants the others at install without asking:</p>
+    <ul>
+      <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), so that your reminders and a running timer are set again after the phone restarts.</li>
+      <li><strong>Internet access</strong> (<code>INTERNET</code>) and <strong>network state</strong> (<code>ACCESS_NETWORK_STATE</code>), for ads in the free version and for purchases. Network state also lets the daily question to Google Play wait for a connection.</li>
+      <li><strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), from Google's ads SDK, for ads in the free version.</li>
+      <li><strong>Basic phone state</strong> (<code>READ_BASIC_PHONE_STATE</code>), from Google's ads SDK. It allows only basic, non-identifying information such as the type of mobile network, not your phone number or calls.</li>
+      <li><strong>Google Play billing</strong> (<code>com.android.vending.BILLING</code>), to sell SodaHabit Pro.</li>
+      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>), from Android's WorkManager library, so that background work, such as updating a widget or the daily question to Google Play, can finish once it has started.</li>
+      <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>), which WorkManager declares for work that needs it. SodaHabit does not run one.</li>
       <li><strong>The app's own internal permission</strong> (<code>com.yanerapps.habits.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), added by Android's AndroidX libraries. It only keeps other apps from sending messages to parts of SodaHabit.</li>
     </ul>
-    <p>SodaHabit does not ask for your location, contacts, camera, microphone, photos or files.</p>
+    <p>SodaHabit does not ask for your location, contacts, camera, microphone, photos or files. It opens only a file you pick yourself.</p>
 
     <h2>Send feedback</h2>
     <p>
-      <strong>Settings &rarr; Send feedback</strong> opens your email app with a message to us. The app fills in only its own version, your Android version and your device model, and you can see and change this text. Nothing is sent until you send the email yourself. We then receive your email address and what is in the email, including these details if you leave them in. We use them only to answer you and to fix problems, and delete them once the matter is closed, within 12 months at the latest.
+      <strong>Settings &rarr; Send feedback</strong> opens your email app with a message to us. The app fills in only its name and version, your Android version and your device model, and you can see and change this text. Nothing is sent until you send the email yourself. We then receive your email address and what is in the email, including these details if you leave them in. We use them only to answer you and to fix problems, and delete them once the matter is closed, within 12 months at the latest.
     </p>
 
-    <h2>What Google Play collects</h2>
+    <h2>What Google Play collects as the store</h2>
     <p>
       You install SodaHabit from Google Play. As the store, Google may collect data about your Google account, your device, and the apps you install and update, under the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. Google Play shows us the reviews and feedback you write there, and install numbers, usage statistics and crash reports that do not tell us who you are. The crash reports come from Android, not from SodaHabit, and only from people who share usage and diagnostics data with Google. You can turn that off in Android's settings, under <strong>Google &rarr; Usage &amp; diagnostics</strong> (the exact path varies by phone).
     </p>
 
     <h2>How to delete everything</h2>
     <p>
-      You can delete single habits, entries and tasks in the app. To delete everything:
+      You can delete single habits, entries and tasks in the app. <strong>Settings &rarr; Delete all data</strong> removes all habits, entries, tasks, lists and settings, the safety copy, data the app could not open, and its copies of shared pictures. It keeps your Pro status, the hour of Pro from an ad, when the last full-screen ads were shown, and what Google's software stores in the app, such as your consent choice. Android's own backup changes the next time it runs.
     </p>
+    <p>To delete everything:</p>
     <ol>
       <li>If Android's backup is on, turn it off first, as described above. Otherwise a copy stays in your Google account, and Android may put it back when you install SodaHabit again.</li>
-      <li>Uninstall SodaHabit, or clear its storage in Android's settings. This removes everything the app stored on your phone.</li>
+      <li>Uninstall SodaHabit, or clear its storage in Android's settings. This removes everything the app stored on your phone, including your Pro status. A purchase stays with your Google account, and the app finds it there again.</li>
+      <li>Delete the backup files, exports and pictures you saved or shared. The app cannot reach them.</li>
     </ol>
     <p>
-      The app sends us nothing, so there is no copy of your habits or tasks for us to delete. To have an email you sent us deleted sooner, write to <a href={mailto()}>{studio.email}</a>.
+      We have no copy of your habits or tasks to delete. What we do hold is the emails you send us and the order records of purchases. To have an email deleted sooner, write to <a href={mailto()}>{studio.email}</a>. Order records stay in Google Play under Google's rules, and we keep any copy only as long as accounting and tax law require. For data Google received for ads, use <strong>Ad privacy options</strong>, Android's advertising ID settings and Google's own controls; Google keeps it under its own policies.
     </p>
 
     <h2>Children</h2>
@@ -99,10 +199,23 @@ const description = 'Privacy policy for SodaHabit: Daily Habit Tracker (com.yane
 
     <h2>Additional information for the EEA, UK and Switzerland</h2>
     <p>
-      The controller is Yaner Yang, publishing as Yaner Apps, reachable at <a href={mailto()}>{studio.email}</a>. Google acts as an independent controller for the data it receives, under its own policies. We process your email address and your message to answer the emails you send us and to fix the problems you report, based on our legitimate interest in doing so (Art. 6(1)(f) GDPR). We do not process the data that stays on your phone. You are not required to give us any personal data.
+      The controller is Yaner Yang, publishing as Yaner Apps, reachable at <a href={mailto()}>{studio.email}</a>. Google acts as an independent controller for the data its ads SDK, its consent form and Google Play receive, under its own policies. The purposes and legal bases are:
+    </p>
+    <ul>
+      <li><strong>Personalised ads, and storing or reading ad identifiers on your phone</strong> (advertising ID, app set ID, other identifiers where applicable, IP address, app and ad interactions): your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time in <strong>Settings &rarr; Ad privacy options</strong>.</li>
+      <li><strong>Non-personalised ads, ad measurement and analytics, and fraud prevention</strong> (IP address, device and app information, app and ad interactions, diagnostics): our legitimate interests in funding a free app and preventing ad fraud (Art. 6(1)(f)), and your consent where the law requires it for storage on your phone.</li>
+      <li><strong>Providing Pro you bought</strong> (your Google Play purchase status and purchase token, and the order records Google Play provides): necessary to perform the contract you entered into when buying (Art. 6(1)(b)).</li>
+      <li><strong>Keeping sales records</strong> (the order records): our legitimate interests in keeping the accounting and tax records that the law where we are based requires (Art. 6(1)(f)).</li>
+      <li><strong>Answering the emails you send us</strong> and fixing the problems you report (your email address, your message and the details it carries): our legitimate interest in doing so (Art. 6(1)(f)).</li>
+    </ul>
+    <p>
+      We do not process the data that stays on your phone. You are not required to give us any personal data. If you decline consent, you see only limited ads. We make no decisions based solely on automated processing that have legal or similarly significant effects on you; with your consent, Google may use ad data to personalise the ads you see.
     </p>
     <p>
-      You have the right to access, rectify and erase your personal data, to restrict or object to its processing, and to data portability. You can also lodge a complaint with a data protection supervisory authority where you live or work.
+      Google may process data in the United States and other countries, relying on the EU-U.S. Data Privacy Framework, its UK Extension and the Swiss-U.S. Data Privacy Framework, and on Standard Contractual Clauses where needed (see <a href="https://policies.google.com/privacy/frameworks" rel="noopener" target="_blank">Google's data transfer frameworks</a>).
+    </p>
+    <p>
+      You have the right to access, rectify and erase your personal data, to restrict or object to its processing, to data portability, and to withdraw consent at any time without affecting the lawfulness of processing before the withdrawal. You can also lodge a complaint with a data protection supervisory authority where you live or work.
     </p>
 
     <h2>Contact</h2>
