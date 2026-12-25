@@ -17,12 +17,12 @@ const description = 'Privacy policy for ADB TV Toolbox: Apps & Remote (com.yaner
       <div class="meta">
         <span>Effective: from ADB TV Toolbox&rsquo;s release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 23 Dec 2026</span>
+        <span>Updated: 24 Dec 2026</span>
       </div>
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> ADB TV Toolbox has no accounts and no servers of our own. Your saved TVs, the app&rsquo;s connection key and the history of what it turned off stay on your phone. Commands, remote key presses and the text you type go straight from your phone to your TV over your local network; we never receive them, and neither does Google. The free version shows ads from Google AdMob; if you buy ADB TV Toolbox Pro, Google Play handles the payment and we never see your payment details. There are no analytics, and we never sell your personal information.</p>
+      <p><strong>In short:</strong> ADB TV Toolbox has no accounts and no servers of our own. Your saved TVs, the app&rsquo;s connection key and the history of what it turned off stay on your phone. Commands, remote key presses and the text you type go straight from your phone to your TV over your local network; we never receive them, and neither does Google. The free version shows ads from Google AdMob; if you buy ADB TV Toolbox Pro, Google Play handles the payment and we never see your payment details. We have added no analytics of our own, and we never sell your personal information.</p>
     </div>
 
     <p>
@@ -38,6 +38,7 @@ const description = 'Privacy policy for ADB TV Toolbox: Apps & Remote (com.yaner
       <li><strong>The connection key</strong>: a key pair the app creates the first time you connect a TV. Its private part never leaves your phone; the TV may keep the public part (see below).</li>
       <li><strong>Snapshots and history</strong>: for each batch of apps you turn off, the TV&rsquo;s code and model, when the batch started, and each app&rsquo;s package name with its state and how it was turned off, so Rollback can turn them back on later.</li>
       <li><strong>Pro status</strong>: a copy of your Google Play purchase token, protected with a key that never leaves your phone.</li>
+      <li><strong>Ad records</strong> (versions after 0.1.1): when an hour of Pro from an ad ends, how many full-screen ads were shown on the last day that had one, and when the last one was shown.</li>
     </ul>
     <p>
       The app does not store the pairing code you type, your key presses or the text you send with the phone keyboard. That text is typed into a field the phone keyboard does not learn from and is kept only in the app&rsquo;s memory: from when you type it until the TV has received all of it, you delete it, or the app is closed. If you tap Stop or the TV refuses part of it, it stays in the field until then.
@@ -80,8 +81,10 @@ const description = 'Privacy policy for ADB TV Toolbox: Apps & Remote (com.yaner
     <h2>Ads and consent</h2>
     <p>The free version of ADB TV Toolbox shows ads from Google AdMob only, with no other ad network and no mediation:</p>
     <ul>
-      <li>One banner, on the Clean up and Rollback screens only. Never on the Remote, in Settings, during setup or on the sample TV, and never while a sheet, a dialog or the keyboard covers the page.</li>
-      <li>No full-screen, app-open or rewarded ads.</li>
+      <li>One banner, on the Clean up and Rollback screens only. Never on the Remote, in Settings, during setup or on the sample TV, and never while a sheet, a dialog or the keyboard covers the page. In versions after 0.1.1, also never while apps are being turned off.</li>
+      <li>Versions after 0.1.1: a full-screen ad may appear when you return to the list after a clean-up that turned off at least three apps without a problem, at most four times a day and at least three minutes apart.</li>
+      <li>Versions after 0.1.1: a rewarded ad plays only if you tap &ldquo;Watch an ad for 1 hour of Pro&rdquo;. For one hour it opens the Pro features, except saving more than one TV. During that hour there is no banner and no other full-screen ad, unless you choose to watch another rewarded ad. The ads SDK keeps running.</li>
+      <li>No app-open ads.</li>
     </ul>
     <p>
       The Google Mobile Ads SDK is not started while you are on the sample TV. Once you have bought ADB TV Toolbox Pro, the app shows no ads, does not ask for ad consent on its own and does not start the SDK. If you buy Pro while the app is running, the SDK that had already started stays loaded until the app is closed, without showing ads. On a new phone, if Google Play does not confirm your purchase within about 4 seconds of opening, the app treats you as a free user until it does, so it may ask for consent and show an ad in the meantime. Ads are set as not directed at children and limited to content rated PG.
@@ -107,7 +110,7 @@ const description = 'Privacy policy for ADB TV Toolbox: Apps & Remote (com.yaner
     <h2>What Google receives</h2>
     <ul>
       <li><strong>Google&rsquo;s User Messaging Platform</strong> (when the app checks your consent and when you open Privacy choices, as described above): your IP address, device and app information, and your consent choices, to show the consent form and record your choice.</li>
-      <li><strong>Google AdMob</strong> (while the ads SDK runs, as described above): your advertising ID and app set ID, your IP address (from which Google may estimate a general location), device and app information, how you interact with ads, SDK diagnostics, and your consent choices. Google uses this for advertising, analytics, and fraud prevention and security.</li>
+      <li><strong>Google AdMob</strong> (while the ads SDK runs, as described above): your advertising ID and app set ID, where applicable other identifiers related to accounts signed in on your phone, your IP address (from which Google may estimate a general location), device and app information (in versions after 0.1.1 this can include the type of mobile network), app launches, ad taps, views and other interactions, diagnostics such as crash logs, app launch time and hang rate, and your consent choices. Google uses this for advertising, analytics, and fraud prevention and security.</li>
       <li><strong>Google Play Billing</strong>: the product you buy, to sell Pro and confirm that you own it.</li>
     </ul>
     <p>
@@ -123,6 +126,7 @@ const description = 'Privacy policy for ADB TV Toolbox: Apps & Remote (com.yaner
       <li><strong>Local network access</strong>, as above.</li>
       <li><strong>Network state</strong> (<code>ACCESS_NETWORK_STATE</code>), from the Google Mobile Ads SDK and the WorkManager library it uses, so they can tell whether your phone is online.</li>
       <li><strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>), from the Google Mobile Ads SDK, so it can read the advertising ID for ads in the free version.</li>
+      <li><strong>Basic phone state</strong> (<code>READ_BASIC_PHONE_STATE</code>, versions after 0.1.1), from the Google Mobile Ads SDK. It allows only basic, non-identifying information such as the type of mobile network, not your phone number or calls.</li>
       <li><strong>Google Play billing</strong> (<code>com.android.vending.BILLING</code>), from the Google Play Billing Library, to sell Pro.</li>
       <li><strong>The app&rsquo;s own internal permission</strong> (<code>com.yanerapps.tvmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), a signature permission from AndroidX, which only lets parts of the app send messages to each other and keeps other apps out.</li>
     </ul>
