@@ -18,7 +18,7 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), a music
       <div class="meta">
         <span>Effective: from Tunedot&rsquo;s release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 23 Dec 2026</span>
+        <span>Updated: 25 Dec 2026</span>
       </div>
     </div>
 
@@ -54,7 +54,7 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), a music
         <tbody>
           <tr>
             <td>Google AdMob and the Google User Messaging Platform (free version only)</td>
-            <td>Your advertising ID (AAID) and app set ID, your IP address (from which Google may estimate a general location), device and app information, ad interactions, SDK diagnostics, and your consent choices</td>
+            <td>Your advertising ID (AAID) and app set ID, your IP address (from which Google may estimate a general location), device and app information (in versions after 0.1.7 this can include the type of mobile network), ad interactions, SDK diagnostics, and your consent choices</td>
             <td>To request and display banner and rewarded ads, and to record your consent</td>
           </tr>
           <tr>
@@ -108,6 +108,7 @@ const description = 'Privacy policy for Tunedot (com.yanerapps.tunedot), a music
       <li><strong>Notifications</strong>, for the playback controls. Refusing it never stops playback.</li>
       <li><strong>Foreground service for media playback and keeping the phone awake</strong>, so music keeps playing with the screen off. Both are used only while something plays.</li>
       <li><strong>Internet access and the advertising ID</strong>, for ads in the free version.</li>
+      <li><strong>Basic phone state</strong> (<code>READ_BASIC_PHONE_STATE</code>, versions after 0.1.7), from the Google Mobile Ads SDK. It allows only basic, non-identifying information such as the type of mobile network, not your phone number or calls. Android grants it without asking.</li>
       <li><strong>Google Play's billing service</strong>, for Tunedot Pro.</li>
     </ul>
     <p>
