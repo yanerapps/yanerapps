@@ -9,6 +9,7 @@ import {
   DynamicDrawUsage,
   Euler,
   Group,
+  LatheGeometry,
   Matrix4,
   Mesh,
   MeshPhysicalNodeMaterial,
@@ -18,6 +19,7 @@ import {
   TorusGeometry,
   TubeGeometry,
   CatmullRomCurve3,
+  Vector2,
   Vector3,
 } from 'three/webgpu';
 import {
@@ -51,7 +53,7 @@ import {
   turnBody,
 } from './swallow-feather.ts';
 import { courseAt, filmAt, makePose, smooth } from './swallow-flight.ts';
-import { PERCH_X, SCALE, tileHeight } from './swallow-perch.ts';
+import { PERCH_X, SCALE, SHIN, TARSUS, foldLeg, makeLeg, tileHeight } from './swallow-perch.ts';
 import { COVERTS, QUILLS, SKIN, solve, type Extra, type Feather } from './swallow-rig.ts';
 
 const { PI, sin, cos } = Math;
@@ -233,63 +235,95 @@ function head() {
   return { skull: pivot, eyes };
 }
 
+/** A toe and its claw, thinning to a point: gripping as built, morphing into a closed foot. */
+function toe(grip: Vector3[], shut: Vector3[], radius: number) {
+  const rings = 16;
+  const sides = 6;
+  const [open, closed] = [grip, shut].map((points) => {
+    const curve = new CatmullRomCurve3(points);
+    const tube = new TubeGeometry(curve, rings, radius, sides);
+    const position = tube.getAttribute('position');
+    const p = new Vector3();
+    for (let i = 0; i < position.count; i++) {
+      const u = Math.floor(i / (sides + 1)) / rings;
+      p.fromBufferAttribute(position, i);
+      p.lerp(curve.getPointAt(u), 0.85 * smooth(0.6, 1, u));
+      position.setXYZ(i, p.x, p.y, p.z);
+    }
+    return tube;
+  }) as [TubeGeometry, TubeGeometry];
+  open.morphAttributes.position = [closed.getAttribute('position')];
+  open.morphAttributes.normal = [closed.getAttribute('normal')];
+  return open;
+}
+
 /** Legs that stand on the tile, push off and fold away. `step` places them for the bird's pose. */
 function makeLegs(bird: Group) {
   const horn = punch(new MeshStandardNodeMaterial({ roughness: 0.6 }));
   horn.color = new Color(...INK.foot);
+  const fluff = punch(new MeshStandardNodeMaterial({ roughness: 0.9 }));
+  fluff.color = new Color(...INK.cream).multiply(new Color(0.85, 0.77, 0.66));
   const legs = new Group();
   const upright = new Vector3(0, 1, 0);
   const span = new Vector3();
-  const link = (bone: Mesh, from: Vector3, to: Vector3) => {
-    span.subVectors(to, from);
-    bone.scale.y = span.length();
-    bone.position.lerpVectors(from, to, 0.5);
-    bone.quaternion.setFromUnitVectors(upright, span.normalize());
+  const aim = (bone: Mesh, from: Vector3, to: Vector3) => {
+    bone.position.copy(from);
+    bone.quaternion.setFromUnitVectors(upright, span.subVectors(to, from).normalize());
   };
+  // Feathered down to the ankle, bare from there on.
+  const trousers = [0, 0.2, 0.4, 0.6, 0.8, 0.95, 0.96].map(
+    (u) => new Vector2(u > 0.95 ? 0.05 : 0.085 + 0.24 * (1 - u) ** 2, u * SHIN),
+  );
   const pairs = [1, -1].map((side) => {
-    const thigh = new Mesh(new CylinderGeometry(0.075, 0.062, 1, 9), horn);
-    const shank = new Mesh(new CylinderGeometry(0.06, 0.052, 1, 9), horn);
+    const shin = new Mesh(
+      new CylinderGeometry(0.056, 0.062, SHIN, 9).translate(0, SHIN / 2, 0),
+      horn,
+    );
+    shin.add(new Mesh(new LatheGeometry(trousers, 12), fluff));
+    const tarsus = new Mesh(
+      new CylinderGeometry(0.052, 0.06, TARSUS, 9).translate(0, TARSUS / 2, 0),
+      horn,
+    );
     const foot = new Group();
-    legs.add(thigh, shank, foot);
-    // Toes bent over the tile's crown, three ahead and one behind, each ending in a claw.
+    legs.add(shin, tarsus, foot);
+    // Toes bent over the tile's crown, three ahead and one behind.
     const x = SCALE * PERCH_X + 0.28 * side;
     const ground = tileHeight(x);
     for (const i of [-1, 0, 1, 2]) {
-      const long = i === 2 ? -0.7 : i === 0 ? 1.05 : 0.85;
-      const points = [0, 0.4, 0.77, 0.94, 1].map(
-        (u, k) =>
-          new Vector3(
-            u * long,
-            tileHeight(x + u * long) - ground + (k === 4 ? -0.05 : 0.09 * sin(u * PI)),
-            (i === 2 ? 0 : i * 0.4) * u,
-          ),
-      );
-      foot.add(
-        new Mesh(
-          new TubeGeometry(new CatmullRomCurve3(points), 9, i === 0 ? 0.052 : 0.044, 6),
-          horn,
-        ),
-      );
+      const hind = i === 2;
+      const long = hind ? 0.85 : i === 0 ? 1.2 : 1;
+      const way = hind ? -1 : 1;
+      const spread = hind ? 0 : i * 0.4;
+      const grip: Vector3[] = [];
+      const shut: Vector3[] = [];
+      const curl = new Vector3();
+      const steps = 10;
+      for (let k = 0; k <= steps; k++) {
+        const u = k / steps;
+        const along = way * u * long;
+        const knuckle = 0.09 * sin(u * PI) - (k === steps ? 0.05 : 0);
+        grip.push(new Vector3(along, tileHeight(x + along) - ground + knuckle, spread * u));
+        shut.push(curl.clone());
+        const bend = hind ? -0.4 - 0.5 * u : 1.6 * u * u; // the hind toe lies back, into the feathers
+        curl.x += (way * cos(bend) * long) / steps;
+        curl.y -= (sin(bend) * long) / steps;
+        curl.z += (spread * 0.2) / steps;
+      }
+      foot.add(new Mesh(toe(grip, shut, i === 0 ? 0.052 : 0.044), horn));
     }
-    const stand = new Vector3(x, ground + 0.05, 0.56 * side);
-    const hip = new Vector3(-0.95, -1.42, 0.58 * side);
-    const dangling = new Vector3(-2.1, -3.2, 0.5 * side);
-    const stowed = new Vector3(-2.65, -1.52, 0.42 * side);
-    const knee = new Vector3();
+    const spot = new Vector3(x, ground + 0.05, 0.56 * side);
+    const stand = new Vector3();
+    const leg = makeLeg();
     return (grip: number, stow: number) => {
-      foot.position.copy(stand).sub(bird.position).applyQuaternion(inverse);
-      foot.position.lerp(dangling, 1 - grip).lerp(stowed, stow);
-      swing.setFromAxisAngle(forward, -1.1 * (1 - grip) - 1.95 * stow);
+      stand.copy(spot).sub(bird.position).applyQuaternion(inverse);
+      foldLeg(leg, stand, side, grip, stow);
+      aim(shin, leg.knee, leg.ankle);
+      aim(tarsus, leg.ankle, leg.foot);
+      foot.position.copy(leg.foot);
+      swing.setFromAxisAngle(forward, -0.5 + 0.2 * stow);
       foot.quaternion.copy(inverse).slerp(swing, 1 - grip);
-      foot.scale.set(1 - 0.25 * stow, 1, 1 - 0.7 * stow); // the toes close
-      const reach = span.subVectors(foot.position, hip).length();
-      const bend = Math.sqrt(Math.max(0, 1.12 ** 2 - reach * reach * 0.25)) * (1 - 0.7 * stow);
-      span.normalize();
-      knee.lerpVectors(hip, foot.position, 0.5);
-      knee.x += span.y * bend;
-      knee.y -= span.x * bend + 0.12 * stow;
-      link(thigh, hip, knee);
-      link(shank, knee, foot.position);
+      const curl = Math.max(0.5 * (1 - grip), stow);
+      for (const digit of foot.children) (digit as Mesh).morphTargetInfluences?.fill(curl);
     };
   });
   const inverse = new Quaternion();

@@ -185,8 +185,8 @@ export function filmAt(t: number, out: Pose) {
     0.16 * smooth(0, 0.35, seconds) * (1 - smooth(0.5, 1.9, seconds));
   out.heave = mix(out.heave, 0.05 * breath - 0.72 * crouch + 0.5 * push, rest);
   out.surge = 0.45 * crouch + 0.7 * push;
-  out.grip = 1 - smooth(0, 0.1, seconds);
-  out.stow = smooth(0.1, 0.7, seconds);
+  out.grip = 1 - smooth(0, 0.18, seconds);
+  out.stow = smooth(0.1, 0.5, seconds);
   return out;
 }
 

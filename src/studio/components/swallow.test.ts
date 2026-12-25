@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Euler, Quaternion, Vector3 } from 'three';
 import { shotAt } from './swallow-camera.ts';
-import { CHANNELS, FRAMES, LIFT, filmAt, makePose, poseAt } from './swallow-flight.ts';
+import { CHANNELS, FRAMES, LIFT, courseAt, filmAt, makePose, poseAt } from './swallow-flight.ts';
+import { PERCH_X, SCALE, SHIN, TARSUS, foldLeg, makeLeg, tileHeight } from './swallow-perch.ts';
 import { COVERTS, QUILLS, SKIN, solve } from './swallow-rig.ts';
 
 test('the flight never jumps, the loop seam included', () => {
@@ -31,6 +33,30 @@ test('the take-off runs from the perch into the loop without a jump', () => {
   assert.deepEqual([a.tuck, a.grip, a.stow], [1, 1, 0], 'starts shut, standing on the tile');
   filmAt(LIFT + 1, a);
   assert.deepEqual([a.tuck, a.grip, a.stow], [0, 0, 1], 'ends open, legs away');
+});
+
+test('the legs fold without stretching a bone or jumping', () => {
+  const pose = makePose();
+  const leg = makeLeg();
+  const last = new Vector3();
+  const turn = new Quaternion();
+  for (const side of [1, -1])
+    for (let t = 0; t < LIFT + 1; t += 1 / 240) {
+      const x = SCALE * PERCH_X + 0.28 * side;
+      filmAt(t, pose);
+      const { bank, yaw, climb } = courseAt(t);
+      turn.setFromEuler(new Euler(bank, yaw, pose.pitch + climb, 'YZX')).invert();
+      const stand = new Vector3(x - pose.surge, tileHeight(x) + 0.05 - pose.heave, 0.56 * side);
+      foldLeg(leg, stand.applyQuaternion(turn), side, pose.grip, pose.stow);
+      const when = `at ${t.toFixed(3)} s, side ${side}`;
+      assert.ok(Math.abs(leg.knee.distanceTo(leg.ankle) - SHIN) < 0.01, `shin stretches ${when}`);
+      assert.ok(
+        Math.abs(leg.ankle.distanceTo(leg.foot) - TARSUS) < 0.01,
+        `tarsus stretches ${when}`,
+      );
+      if (t) assert.ok(leg.ankle.distanceTo(last) < 0.2, `ankle jumps ${when}`);
+      last.copy(leg.ankle);
+    }
 });
 
 test('the camera moves gently and keeps its distance from beating wings', () => {
