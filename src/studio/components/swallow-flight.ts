@@ -157,7 +157,7 @@ const PERCHED: Record<Channel, number> = {
   load: 0,
   pitch: 24 * rad,
   fan: 5 * rad,
-  heave: 0,
+  heave: -0.34, // sitting low on its feet
 };
 
 /** Pose at `t` seconds into the film. */
@@ -183,7 +183,7 @@ export function filmAt(t: number, out: Pose) {
   out.pitch =
     mix(out.pitch, PERCHED.pitch + 0.01 * breath - 0.17 * crouch + 0.12 * push, rest) +
     0.16 * smooth(0, 0.35, seconds) * (1 - smooth(0.5, 1.9, seconds));
-  out.heave = mix(out.heave, 0.05 * breath - 0.72 * crouch + 0.5 * push, rest);
+  out.heave = mix(out.heave, PERCHED.heave + 0.05 * breath - 0.72 * crouch + 0.5 * push, rest);
   out.surge = 0.45 * crouch + 0.7 * push;
   out.grip = 1 - smooth(0, 0.18, seconds);
   out.stow = smooth(0.1, 0.5, seconds);

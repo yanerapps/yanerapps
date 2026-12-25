@@ -3,7 +3,7 @@
 // that lies on the body, so the wing always grows out of the shoulder without a seam.
 import { Quaternion, Vector3 } from 'three';
 import { at as item } from '../../lib/at.ts';
-import { INK, random, skin, tinted, type Rgb } from './swallow-anatomy.ts';
+import { INK, blend, random, skin, tinted, type Rgb } from './swallow-anatomy.ts';
 import type { Pose } from './swallow-flight.ts';
 
 const { cos, sin, PI, max, min } = Math;
@@ -13,7 +13,7 @@ const X = new Vector3(1, 0, 0);
 const Y = new Vector3(0, 1, 0);
 const Z = new Vector3(0, 0, 1);
 
-const SHOULDER = new Vector3(0.62, 0.58, 0.92);
+const SHOULDER = new Vector3(0.62, 0.55, 0.74);
 const shoulder = SHOULDER.clone(); // where the current pose has it
 const HUMERUS = 1.6;
 const ULNA = 2.45;
@@ -100,7 +100,7 @@ PRIMARY.length.forEach((length, i) => {
       length,
       lead: item(PRIMARY.lead, i),
       trail: item(PRIMARY.trail, i),
-      tip: 0.76 - i * 0.02,
+      tip: 0.66 - i * 0.02,
       bow: 0.05 + i * 0.022,
       curl: 0.13 + i * 0.012 + 0.02 * max(0, 3 - i),
       camber: 0.06,
@@ -614,7 +614,11 @@ for (const r of coverts) {
         curl: edge ? 0.04 : (r.greater ? 0.1 : 0.24) * (r.top ? 1 : -0.4),
         // Bent round the thin leading edge, but nearly flat where the shoulder is broad.
         camber: edge ? mix(0.3, 0.1, root) : r.top ? 0.16 : 0.1,
-        ink: tinted(r.top ? INK.blue : INK.cream, pale),
+        // White where the wing leaves the flank, buff further out.
+        ink: tinted(
+          r.top ? INK.blue : blend(INK.cream, INK.buff, min(1, max(0, t - 0.6))),
+          r.a === -40 ? pale * mix(1, 0.4 + 0.5 * rand(), 1 - root) : pale,
+        ),
         gloss: r.top ? (r.greater ? 0.8 : 1) : 0,
         thin: r.top ? 0 : 0.35,
         flex: (r.greater ? 0.05 : 0) * (r.top ? 1 : -1),

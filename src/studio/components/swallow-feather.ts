@@ -229,7 +229,7 @@ export function featherMaterial({ body = false } = {}) {
     const close = u.sub(form.w).max(0).div(form.w.oneMinus());
     const tip = close.pow(2.3).oneMinus().max(0).pow(0.62);
     const base = smoothstep(-0.04, 0.2, u).mul(0.9).add(0.1);
-    const wire = mix(1, 0.17, lookIn.w.mul(smoothstep(0.3, 0.6, u)));
+    const wire = mix(1, 0.26, lookIn.w.mul(smoothstep(0.3, 0.6, u)));
     const wide = mix(size.y, size.z, v.greaterThan(0).select(1, 0))
       .mul(tip)
       .mul(base)
@@ -280,7 +280,7 @@ export function featherMaterial({ body = false } = {}) {
 
   // Barbs leave the shaft at about 42 degrees; the belly's are softer, and lie closer along it.
   const pale = smoothstep(0.2, 0.6, ink.y).mul(covert).toVar('pale');
-  const pitch = mix(19, 34, covert);
+  const pitch = mix(30, 42, covert);
   const line = s.sub(reach.mul(mix(1.1, 2.6, pale))).toVar('barbLine');
   const barb = line.mul(pitch).toVar('barb');
   const crisp = fall(0.3, 1.1, barb.fwidth()).toVar('barbCrisp');
@@ -310,7 +310,7 @@ export function featherMaterial({ body = false } = {}) {
     .select(smoothstep(notch.sub(gap.fwidth()), notch.add(0.02), gap), 1);
   // The outermost barbs fray; contour feathers dissolve over most of the tip.
   const outer = max(v.abs(), smoothstep(0.5, 1, u).mul(covert).mul(0.98));
-  const rim = smoothstep(mix(0.9, 0.5, covert), 1, outer);
+  const rim = smoothstep(mix(0.9, mix(0.7, 0.5, pale), covert), 1, outer);
   const loose = rim.mul(mix(0.45, 0.85, covert)).oneMinus();
   const comb = smoothstep(rim.sub(0.35), rim.add(0.05), groove.mul(0.5).add(0.5));
   const fray = mix(loose, comb.mul(0.4).add(loose.mul(0.6)), crisp);
@@ -360,10 +360,11 @@ export function featherMaterial({ body = false } = {}) {
   const paint = Fn(() => {
     const c = ink.xyz.toVar();
     const quill = covert.oneMinus();
-    // Flight feathers: brown-black above with a paler inner web, silvery brown underneath.
+    // Flight feathers: brown-black above with a paler inner web. Underneath, silvery brown, the inner
+    // web pale as far as the next feather's edge shows through it.
     const under = mix(
-      vec3(0.185, 0.17, 0.155),
-      vec3(0.034, 0.031, 0.029),
+      vec3(0.17, 0.148, 0.13),
+      mix(vec3(0.042, 0.036, 0.032), vec3(0.125, 0.1, 0.079), fall(0.4, 0.58, v)),
       smoothstep(0.05, 0.8, u),
     );
     // A worn, paler hem along both edges tells one dark feather from the next.
@@ -414,13 +415,15 @@ export function featherMaterial({ body = false } = {}) {
   })().toVar('pigment');
 
   // Structural color: violet at a glancing angle, steel blue face on, only on the outer face.
+  // On the body it is a sheen over black: strongest along the hem, and no two feathers alike.
+  const sheen = smoothstep(0.35, 0.85, u).mul(hash(seed.mul(9973)).mul(0.6).add(0.4));
   const gloss = ink.w
-    .mul(mix(1, smoothstep(0.35, 0.8, u), covert))
+    .mul(mix(1, sheen, covert))
     .mul(mix(upper, 1, covert))
     .toVar('gloss');
   const steel = mix(
-    vec3(0.062, 0.06, 0.12),
-    vec3(0.044, 0.063, 0.115),
+    vec3(0.062, 0.06, 0.1),
+    vec3(0.044, 0.066, 0.108),
     smoothstep(0.15, 0.8, facing),
   );
   const flash = mix(steel, vec3(0.018, 0.045, 0.062), covert.oneMinus().mul(0.7)); // greener on the quills
@@ -445,8 +448,9 @@ export function featherMaterial({ body = false } = {}) {
   material.aoNode = occlusion;
 
   // Light through the vane: one layer near the tips and edges, several near the base.
-  const layers = smoothstep(0.12, 0.75, u).mul(fall(0.1, 0.95, v).mul(0.6).add(0.4));
-  const amber = mix(vec3(0.15, 0.122, 0.098), vec3(0.95, 0.85, 0.7), smoothstep(0.1, 0.5, paint.g));
+  // The inner web glows as far as the next feather's edge behind it.
+  const layers = smoothstep(0.12, 0.75, u).mul(fall(0.4, 0.58, v).mul(0.8).add(0.2));
+  const amber = mix(vec3(0.3, 0.225, 0.155), vec3(0.95, 0.85, 0.7), smoothstep(0.1, 0.5, paint.g));
   material.throughNode = amber
     .mul(look.y)
     .mul(mix(layers, 0.4, covert))

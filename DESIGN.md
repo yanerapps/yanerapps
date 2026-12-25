@@ -196,7 +196,7 @@ A cool, almost colourless workshop with a single signed accent per site.
 
 ### Tertiary
 
-- **The swallow's sky**: a clear morning blue with sunlit clouds, paling into the page behind the words; dark mode turns it to a moonlit night. The bird is steel blue above with a cream belly and a rust throat and forehead; the eave is slate tile over a red fascia. These colors live in the 3D scene (`src/studio/components/swallow-*.ts`), not in the tokens, and belong to the studio's sky only.
+- **The swallow's sky**: a clear morning blue with sunlit clouds, paling into the page behind the words; dark mode turns it to a moonlit night. The bird is steel blue above with a cream belly, a buff wing lining and a rust throat and forehead; the eave is slate tile over a red fascia. These colors live in the 3D scene (`src/studio/components/swallow-*.ts`), not in the tokens, and belong to the studio's sky only.
 
 ### Named Rules
 

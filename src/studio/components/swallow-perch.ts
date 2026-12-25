@@ -16,10 +16,10 @@ export function tileHeight(x: number) {
 export const SHIN = 1.32;
 export const TARSUS = 1.08;
 
-const STANDING = new Vector3(-0.95, -1.42, 0.58);
-const DRAWN = new Vector3(-2, -0.55, 0.5);
-const DANGLING = new Vector3(-1.3, -2.5, 0.5);
-const STOWED = new Vector3(-2.75, -1.27, 0.42);
+const STANDING = new Vector3(-0.95, -0.98, 0.48);
+const DRAWN = new Vector3(-2, -0.28, 0.42);
+const DANGLING = new Vector3(-1.3, -2.2, 0.45);
+const STOWED = new Vector3(-2.8, -0.81, 0.35);
 const reach = new Vector3();
 const target = new Vector3();
 

@@ -180,12 +180,10 @@ function billHalf(up: boolean) {
   const position: number[] = [];
   for (let i = 0; i <= rows; i++) {
     const t = i / rows;
-    const x = 3.2 + (up ? 0.92 : 0.87) * t;
-    const wide = 0.37 * (1 - t) ** 1.3 + 0.05 * (1 - t) + 0.006;
+    const x = 2.94 + (up ? 0.86 : 0.81) * t;
+    const wide = 0.32 * (1 - t) ** 1.7 + 0.05 * (1 - t) + 0.006;
     const mouth = -0.075 + 0.055 * t - 0.05 * t * t;
-    const ridge = up
-      ? mouth + 0.25 * (1 - t ** 1.6) + 0.012
-      : mouth - 0.12 * (1 - t) ** 0.8 - 0.006;
+    const ridge = up ? mouth + 0.18 * (1 - t ** 1.2) + 0.012 : mouth - 0.1 * (1 - t) - 0.006;
     for (let k = 0; k <= columns; k++) {
       const a = (k / columns) * PI;
       position.push(x, mouth + (ridge - mouth) * sin(a) ** 0.85, wide * cos(a));
