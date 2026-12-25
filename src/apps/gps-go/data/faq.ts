@@ -34,7 +34,7 @@ export const faqs: readonly Faq[] = [
   },
   {
     q: 'Is GPS-Go free?',
-    a: 'Yes. The free plan gives you 1 session start and 3 place searches a day, and watching an optional ad adds more; typing coordinates never uses a search. Two optional subscriptions, Ad-free and Pro, remove ads, and Pro also raises or removes the limits.',
+    a: 'Yes. The free plan gives you 1 session start and 3 place searches a day, and watching an optional ad adds more; typing coordinates never uses a search. Two optional plans remove ads: the Ad-free subscription raises the daily limits, and Pro, a subscription or a one-time purchase, removes them, with fair use for place searches.',
   },
   {
     q: 'Which phones does it run on?',
