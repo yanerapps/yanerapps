@@ -17,16 +17,16 @@ const description = 'Privacy policy for ClosetDeck (com.yanerapps.wardrobe), a w
       <div class="meta">
         <span>Effective: from ClosetDeck's release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 23 Dec 2026</span>
+        <span>Updated: 24 Dec 2026</span>
       </div>
     </div>
 
     <div class="card">
-      <p><strong>In short:</strong> ClosetDeck has no accounts, no servers of our own, no ads, and no analytics or crash-reporting SDKs. Your closets, garments, photos, and wear and wash history are stored on your phone and are never sent to us. If you use Android's backup or device transfer, Android can copy them as described below; photos are never included in the cloud backup. Background removal is optional and runs on your device using Google ML Kit Subject Segmentation: your photos are never sent to Google. Google ML Kit starts only when you use Remove background; if you never use it, ML Kit does not start. Once you use Remove background, ML Kit may send technical usage data, diagnostics, and device and per-installation identifiers to Google at that time and later in the background. We never sell your personal information.</p>
+      <p><strong>In short:</strong> ClosetDeck has no accounts, no servers of our own, no ads, and no analytics or crash-reporting SDKs. Your closets, garments, photos, notes, and wear and wash history are stored on your phone and are never sent to us. If you use Android's backup or device transfer, Android can copy them as described below; photos are never included in the cloud backup. Background removal is optional and runs on your device using Google ML Kit Subject Segmentation: your photos are never sent to Google. Google ML Kit starts only when you use Remove background; if you never use it, ML Kit does not start. Once you use Remove background, ML Kit may send technical usage data, diagnostics, and device and per-installation identifiers to Google at that time and later in the background. We never sell your personal information.</p>
     </div>
 
     <p>
-      ClosetDeck helps you organize your clothes by physical closet and compartment, track wears and washes, and manage laundry. It is made by Yaner Apps, an independent developer studio ("we", "us"). This page explains what the app does with your data.
+      ClosetDeck helps you organize your clothes by physical closet and compartment, track wears and washes, and manage laundry. It is made by Yaner Apps, an independent developer studio ("we", "us"). This page explains what the app does with your data. Version 0.0.1 has no calendar, laundry reminder, or sort order, so what this page says about them does not apply to it.
     </p>
 
     <h2>What is stored on your phone</h2>
@@ -34,9 +34,10 @@ const description = 'Privacy policy for ClosetDeck (com.yanerapps.wardrobe), a w
       ClosetDeck stores the following in its private storage on your phone. It is never sent to us, and we have no way to read it:
     </p>
     <ul>
-      <li><strong>Your wardrobe database:</strong> your closets (including closet notes) and compartments, garment details (names, categories, wash limits, colors, seasons, sizes, brands, materials, prices, purchase dates, purchase links, tags, care notes, notes, and starting wear/wash numbers), details about each photo (file name, crop, rotation, and whether it is the cover or care label), wear and wash history, whereabouts (In place, In laundry with the date it went there, or Away with reason, note, the date it went there, and expected return date), archived garments and archive reasons, and unfinished garment drafts (kept for 30 days after their last change).</li>
-      <li><strong>Your garment photos:</strong> the photos you add to garments and any cut-outs created by background removal.</li>
+      <li><strong>Your wardrobe database:</strong> your closets (including closet notes) and compartments, garment details (names, categories, wash limits, colors, seasons, sizes, brands, materials, prices, purchase dates, purchase links, tags, care notes, notes, and starting wear/wash numbers), details about each photo (file name, crop, rotation, and whether it is the cover or care label), wear and wash history, the notes you write for a day in the calendar, whereabouts (In place, In laundry with the date it went there, or Away with reason, note, the date it went there, and expected return date), archived garments and archive reasons, and unfinished garment drafts (kept for 30 days after their last change).</li>
+      <li><strong>Your photos:</strong> the photos you add to garments and to days in the calendar, and any cut-outs created by background removal.</li>
       <li><strong>Cached thumbnails:</strong> smaller copies created on your phone to display grids quickly.</li>
+      <li><strong>App settings:</strong> the sort order you choose and, for the laundry reminder, whether it is on, its days and time, and when it last ran or was changed. While the reminder is on, AndroidX WorkManager, a library in the app, also stores when it is due next. The backups and transfers described below do not include these settings.</li>
       <li><strong>Local device identifier:</strong> a random ID created on your phone to keep changes in order. It is not taken from your phone's hardware or your Google account. Each record you add or change carries this ID and the time of the change, so both are part of the backups and transfers described below. The separate file that holds the ID is not copied.</li>
     </ul>
     <p>
@@ -98,12 +99,17 @@ const description = 'Privacy policy for ClosetDeck (com.yanerapps.wardrobe), a w
       Google encrypts this data in transit using HTTPS and states that ML Kit does not transfer it to third parties. Google receives this data as an independent controller under the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. None of this data includes your photos, garment names, notes, or wardrobe history.
     </p>
 
+    <h2>Laundry reminder</h2>
+    <p>
+      The laundry reminder is off until you turn it on in <strong>Settings → Laundry reminder</strong>. On the days and at the time you choose, ClosetDeck counts on your phone which garments are due or in the laundry. If there are any, it shows one notification with only the numbers, such as "6 garments due, 4 in laundry", and no garment names. The reminder sends nothing to us or to Google.
+    </p>
+
     <h2>Android backup and device-to-device transfer</h2>
     <p>
       ClosetDeck tells Android what to include in backups and device transfers:
     </p>
     <ul>
-      <li><strong>Android cloud backup (to your Google account, if enabled on your phone):</strong> includes only your wardrobe database (which holds your closets, garments, details, history, categories, and unfinished drafts). <strong>Your photos are excluded</strong> from cloud backup because of Android's 25 MB cloud backup limit. Cached thumbnails and temporary photo files are also excluded.</li>
+      <li><strong>Android cloud backup (to your Google account, if enabled on your phone):</strong> includes only your wardrobe database (which holds your closets, garments, details, history, categories, calendar notes, and unfinished drafts). <strong>Your photos are excluded</strong> from cloud backup because of Android's 25 MB cloud backup limit. Cached thumbnails and temporary photo files are also excluded.</li>
       <li><strong>Direct device-to-device transfer (Android 9 and later):</strong> includes your wardrobe database <strong>and</strong> your stored photos and cut-outs. Cached thumbnails and temporary photo files are excluded.</li>
       <li><strong>Android 8.0 and 8.1:</strong> Android 8 cannot separate cloud backup from device-to-device transfer, so only your wardrobe database is included in either, and your photos are excluded from both.</li>
     </ul>
@@ -123,17 +129,24 @@ const description = 'Privacy policy for ClosetDeck (com.yanerapps.wardrobe), a w
 
     <h2>Permissions</h2>
     <p>
-      ClosetDeck asks for <strong>no runtime permissions</strong> (no camera, photo library, storage, location, contacts, microphone, or notification permission prompts).
+      Android asks you to allow only <strong>notifications</strong> (<code>POST_NOTIFICATIONS</code>), on Android 13 and later, and only when you turn on the laundry reminder. If you say no, the reminder stays off and the rest of the app works as before. ClosetDeck never asks for the camera, photo library, storage, location, contacts, or microphone.
     </p>
     <p>
-      The libraries built into ClosetDeck add these install-time permissions:
+      The libraries built into ClosetDeck add these permissions, which are granted at install with no prompt:
     </p>
     <ul>
-      <li><strong>Internet access</strong> (<code>INTERNET</code>) and <strong>Network state</strong> (<code>ACCESS_NETWORK_STATE</code>), added by Google's data transport library, which ML Kit uses to send its technical usage metrics and diagnostics to Google. Google Play services downloads the model.</li>
+      <li><strong>Internet access</strong> (<code>INTERNET</code>), added by Google's data transport library, which ML Kit uses to send its technical usage metrics and diagnostics to Google. Google Play services downloads the model.</li>
+      <li><strong>Network state</strong> (<code>ACCESS_NETWORK_STATE</code>), added by the same library, which sends its data only when there is a network, and by WorkManager. ClosetDeck itself uses it only after you tap <strong>Remove background</strong>, to tell you when the model cannot be downloaded because the phone is offline.</li>
+      <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>), from WorkManager, which runs the laundry reminder, so the reminder is scheduled again after the phone restarts.</li>
+      <li><strong>Keep the phone awake</strong> (<code>WAKE_LOCK</code>), from WorkManager, so the reminder can finish once it has started.</li>
+      <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>), which WorkManager declares for work that needs it. ClosetDeck's reminder does not run as a foreground service.</li>
       <li><strong>Internal app permission</strong> (<code>com.yanerapps.wardrobe.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), a signature permission added by AndroidX so internal app components can communicate privately without exposing receivers to other apps.</li>
     </ul>
     <p>
-      ClosetDeck does not declare the Advertising ID (<code>AD_ID</code>), camera, photo/video library, storage, location, notification, exact alarm, or foreground service permissions.
+      Version 0.0.1 does not have the notifications, run at startup, keep the phone awake, and foreground service permissions, and does not check for a network itself.
+    </p>
+    <p>
+      ClosetDeck does not declare the Advertising ID (<code>AD_ID</code>), camera, photo/video library, storage, location, or exact alarm permissions.
     </p>
 
     <h2>What we do not do</h2>
@@ -150,7 +163,8 @@ const description = 'Privacy policy for ClosetDeck (com.yanerapps.wardrobe), a w
     <ul>
       <li><strong>Delete a garment:</strong> open the garment's page (or <strong>Archived garments</strong>), open the menu, and tap <strong>Delete</strong>. This permanently removes the garment's details, notes, and history from the app, and its stored photos and cut-outs unless a duplicate still uses them. Until you clear the app's storage or uninstall, the database keeps deletion marks for the garment, its photos, and its history. These marks no longer contain names, notes, prices, or pictures. They do contain random IDs, dates, the kind of entry, where the garment was when you deleted it (its place, in laundry, or away with the reason and return date), and technical details of its photos, such as file names and crop.</li>
       <li><strong>Delete a photo:</strong> open the garment in <strong>Edit</strong>, open the photo's menu, and tap <strong>Remove</strong> (the file is kept for undo and is removed when the app next starts, once the file is at least a day old, or when you delete the garment). Removing a single photo or a wear or wash entry leaves the same kind of deletion mark.</li>
-      <li><strong>Delete everything on your phone:</strong> open Android's <strong>Settings → Apps → ClosetDeck → Storage &amp; cache → Clear storage</strong>, or <strong>uninstall</strong> ClosetDeck. This removes the database, unfinished drafts, photos, cut-outs, thumbnails, and local device ID from your phone.</li>
+      <li><strong>Delete a day's note or photo:</strong> open the day in <strong>Calendar</strong>. Tap the note, clear its text, and tap <strong>Save</strong>, or tap the photo, open its menu, and tap <strong>Remove</strong>. The file of a removed photo is kept for undo and is removed when the app next starts, once the file is at least a day old. The database keeps the same kind of deletion mark, with the date of the day. Deleting a garment does not delete the notes and photos of a day.</li>
+      <li><strong>Delete everything on your phone:</strong> open Android's <strong>Settings → Apps → ClosetDeck → Storage &amp; cache → Clear storage</strong>, or <strong>uninstall</strong> ClosetDeck. This removes the database, unfinished drafts, photos, cut-outs, thumbnails, app settings, and local device ID from your phone.</li>
       <li><strong>Delete Android cloud backups:</strong> if Android's cloud backup is enabled on your phone, a copy of your wardrobe database may remain in your Google account backup until you delete it in your Google account or Android Backup settings (your photos are never uploaded to Android cloud backup). If you reinstall ClosetDeck, Android may restore this copy.</li>
       <li><strong>Data collected by Google ML Kit:</strong> managed by Google under the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. Yaner Apps does not receive or store it.</li>
     </ul>
