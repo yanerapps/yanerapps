@@ -42,7 +42,7 @@ const description = 'Privacy policy for SodaHabit: Daily Habit Tracker (com.yane
       <li><strong>Your tasks</strong>: title, note, dates and repeat, when you created and completed them, and your lists with their names, icons and colors.</li>
       <li><strong>Your settings</strong>, such as light or dark, the color theme and the bottle, and your name if you enter one. The name is optional and is used only in the greeting.</li>
       <li><strong>The running timer</strong> and a few working files, for example for reminders and for which habit a widget shows.</li>
-      <li><strong>A safety copy</strong> of your data and settings from before you last restored a backup, and data the app could not open, if there is any. The safety copy stays until a newer one replaces it, unopened data until you bring it back, and both until you tap <strong>Delete all data</strong>.</li>
+      <li><strong>A safety copy</strong> of your data and settings from before you last replaced your data, for example by restoring a backup, and data the app could not open, if there is any. The safety copy stays until a newer one replaces it, unopened data until you bring it back, and both until you tap <strong>Delete all data</strong>.</li>
       <li><strong>Your Pro status</strong>, described under <a href="#buying-pro">Buying SodaHabit Pro</a>. If you watched an ad for an hour of Pro, also when that hour ends.</li>
       <li><strong>When the last full-screen ads were shown</strong> (at most four times), to limit how often they appear.</li>
     </ul>
@@ -104,7 +104,17 @@ const description = 'Privacy policy for SodaHabit: Daily Habit Tracker (com.yane
       SodaHabit Pro is a one-time purchase sold and billed entirely by Google Play. Your payment method and billing details stay with Google. We never receive your card number, billing address or other payment information, and SodaHabit has no server that receives your purchases. Google Play gives us order records for our sales, such as the order number, product, price and date, which we use only for accounting, refunds and support.
     </p>
     <p>
-      SodaHabit asks Google Play whether you own Pro when you open the app or return to it, and when you tap <strong>Restore purchase</strong>. It also asks in the background, about once a day and when Android starts the app for a widget, in two cases: while a Glass or Bottle widget, which are part of Pro, is on your home screen, and while any SodaHabit widget there uses a color theme from the Pro you bought. That way the widgets keep Pro even if you never open the app, and they notice a refund. When the last such widget is gone, these questions stop.
+      SodaHabit asks Google Play whether you own Pro when you open the app or return to it, when you tap <strong>Restore purchase</strong>, and after you try to buy Pro, for example if the purchase fails. When you open the Pro page, it also asks Google Play for the price.
+    </p>
+    <p>
+      SodaHabit also asks in the background whether you own Pro, so that your widgets keep Pro even if you never open the app, and notice a refund. It does this in two cases:
+    </p>
+    <ul>
+      <li>a Glass or Bottle widget, which are part of Pro, is on your home screen, even if you don't have Pro;</li>
+      <li>any SodaHabit widget is on your home screen, and a color theme that is part of Pro is still selected after you bought Pro, even if Pro has ended since.</li>
+    </ul>
+    <p>
+      It then asks about once a day, and also when Android starts the app in the background, for example for a widget, a reminder or an alarm. This stops when neither case applies any more: you have removed the widgets, or, with only the free Today widget left, you have gone back to the free theme, Seltzer.
     </p>
     <p>
       The app keeps a signed copy of the answer on your phone: the Google Play purchase token and when Google Play last confirmed it, whether a payment is still open, and whether a purchase or payment has ended. So Pro keeps working for up to 30 days without a connection to Google Play. This copy is not part of Android's backup, of a copy to a new phone or of your backup files. After a reinstall or on a new phone, the app asks Google Play again.
@@ -175,7 +185,7 @@ const description = 'Privacy policy for SodaHabit: Daily Habit Tracker (com.yane
 
     <h2>How to delete everything</h2>
     <p>
-      You can delete single habits, entries and tasks in the app. <strong>Settings &rarr; Delete all data</strong> removes all habits, entries, tasks, lists and settings, the safety copy, data the app could not open, and its copies of shared pictures. It keeps your Pro status, the hour of Pro from an ad, when the last full-screen ads were shown, and what Google's software stores in the app, such as your consent choice. Android's own backup changes the next time it runs.
+      You can delete single habits, entries and tasks in the app. <strong>Settings &rarr; Delete all data</strong> removes all habits, entries, tasks, lists and settings, the safety copy, data the app could not open, and its copies of shared pictures. It keeps your Pro status, the hour of Pro from an ad, when the last full-screen ads were shown, the widget settings (such as which habit a Glass widget shows, stored as an internal ID without its name), and what Google's software stores in the app, such as your consent choice. Android's own backup changes the next time it runs.
     </p>
     <p>To delete everything:</p>
     <ol>
