@@ -138,10 +138,11 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
       subscribe, the app sends the purchase's token to our server, which asks Google Play for the purchase's
       status and links the purchase to your user ID. Google Play also notifies our server when a subscription
       renews, is cancelled, expires or is refunded. We store, for each Sync purchase: the purchase token, the
-      product, its status (also whether it was refunded, was replaced by a newer purchase, or was a test), when it
-      ends, when we last asked Google Play, and the user ID it belongs to. We keep this record, with the user ID, after the subscription has ended and
-      after you delete your account, so that a subscription you keep paying for can follow you to a new account. There is
-      no fixed date on which it is deleted.
+      product, its status (also whether it was refunded or was a test), when it ends, when we last asked Google Play,
+      a one-way fingerprint of the purchase it replaced and of the one that replaced it, if there are any, and the user
+      ID it belongs to. We keep this record, with the user ID, after the subscription has ended and after you delete your
+      account, so that a subscription you keep paying for can follow you to a new account. There is no fixed date on which
+      it is deleted.
     </p>
     <p>
       You can cancel either subscription at any time in Google Play; Lifetime Pro is paid once and never renews. When Pro or Sync ends, nothing in your journal is
@@ -322,7 +323,7 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
         <tbody>
           <tr>
             <td>Providing Pro or Sync you bought</td>
-            <td>Your Google Play purchase status and token, the hashed identifier sent with a purchase, and the order records Google Play provides</td>
+            <td>What Google Play says about your purchase, the hashed identifier sent with it, the Sync purchase record in section 3, and the order records Google Play provides</td>
             <td>Necessary to perform the contract you entered into when buying (Art. 6(1)(b) GDPR)</td>
           </tr>
           <tr>
