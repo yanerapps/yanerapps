@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <title>Yaner Apps</title>
-  <!-- Selected identity: Modern seal. Editable source: docs/design/logo-exploration-v1/modern-seal.svg. -->
+  <!-- Selected identity: Modern seal. Editable source: doc/design/logo-exploration-v1/modern-seal.svg. -->
   <style>
     svg { color: #c23b22; }
     @media (prefers-color-scheme: dark) {
