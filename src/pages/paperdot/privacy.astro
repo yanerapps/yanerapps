@@ -70,6 +70,16 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
       keeps the IP addresses of sign-ins for a few weeks, to prevent abuse (see
       <a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Privacy and Security in Firebase</a>).
     </p>
+    <p>
+      With Sync, Paperdot also uses Firebase App Check with Google's Play Integrity. It lets our service tell whether a
+      request comes from the genuine app, installed from Google Play, on a genuine Android device, and so helps to protect
+      the service from abuse. Google says that Play Integrity collects for this: information about the request, the
+      app's package name, version and signing certificate, whether the Google accounts on the device have a Google Play
+      license for the app, and device information with a certificate and a token that vouch for the device. Google says
+      that this data is encrypted, is not passed to third parties, and is deleted after a fixed period (see
+      <a href="https://developer.android.com/google/play/integrity/terms#data-safety" rel="noopener" target="_blank">how Play Integrity handles data</a>).
+      Nothing of your journal is part of it.
+    </p>
     <h3>What is uploaded, and what we can see</h3>
     <p>
       Before anything leaves your device, Paperdot encrypts each entry, collection, tracker and synced setting
@@ -200,6 +210,11 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
             <td>Your Google account's name, email and profile picture; your encrypted records and key document; your Sync purchase; your IP address and basic information about the app and Android</td>
             <td>To run your account and store your encrypted journal; Google acts as our processor for Firebase</td>
           </tr>
+          <tr>
+            <td>Google Play Integrity, through Firebase App Check (only with Sync)</td>
+            <td>Information about the request, the app and its Google Play license, and the device, as described in section 2</td>
+            <td>To tell the genuine app from others and protect the service from abuse</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -317,7 +332,7 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
           </tr>
           <tr>
             <td>Keeping the service running and secure</td>
-            <td>Server logs with your user ID, kept 30 days; the IP addresses of sign-ins, which Google keeps for a few weeks</td>
+            <td>Server logs with your user ID, kept 30 days; the IP addresses of sign-ins, which Google keeps for a few weeks; the Play Integrity check in section 2</td>
             <td>Legitimate interests in operating a reliable, secure service (Art. 6(1)(f))</td>
           </tr>
           <tr>
