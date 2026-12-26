@@ -29,7 +29,7 @@ const request =
       <h1>Delete your Paperdot account</h1>
       <p class="lede">Paperdot for Android (<code>com.yanerapps.paperdot</code>) by Yaner Apps</p>
       <div class="meta">
-        <span>Updated: 22 Nov 2026</span>
+        <span>Updated: 26 Dec 2026</span>
       </div>
     </div>
 
@@ -63,12 +63,18 @@ const request =
     <h2>What is kept, and for how long</h2>
     <ul>
       <li>
-        <strong>Your Paperdot Sync purchase record</strong> (purchase token, product, status and dates): kept while
-        the subscription exists and as Google Play's records require, so a subscription you keep paying for can
-        follow you to a new account. It no longer points to an account once yours is deleted.
+        <strong>Your Paperdot Sync purchase record</strong> (purchase token, product, status, dates and the
+        user ID of the deleted account): kept also after the subscription has ended, so that a subscription you keep
+        paying for can follow you to a new account. The user ID is a random one and no longer opens an account. There is
+        no fixed date on which the record is deleted.
       </li>
       <li><strong>Server logs</strong>: deleted after 30 days.</li>
       <li><strong>Database backups</strong>, if any: roll over within 7 days.</li>
+      <li>
+        <strong>Google's own systems and backups</strong>: Google says that sign-in data of a deleted account can take up to 180
+        days to leave them, and that it keeps the IP addresses of sign-ins for a few weeks (see
+        <a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Privacy and Security in Firebase</a>).
+      </li>
       <li><strong>Order records in Google Play</strong>: kept by Google under its own policies.</li>
     </ul>
 

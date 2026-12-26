@@ -18,7 +18,7 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
       <div class="meta">
         <span>Effective: from Paperdot&rsquo;s release on Google Play</span>
         <span>&middot;</span>
-        <span>Updated: 25 Dec 2026</span>
+        <span>Updated: 26 Dec 2026</span>
       </div>
     </div>
 
@@ -65,6 +65,11 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
       from other people's, to show you which account you are signed in with, and to answer you if you write
       to us.
     </p>
+    <p>
+      Google's servers also receive your IP address and basic information about the app and Android. Google says that it
+      keeps the IP addresses of sign-ins for a few weeks, to prevent abuse (see
+      <a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Privacy and Security in Firebase</a>).
+    </p>
     <h3>What is uploaded, and what we can see</h3>
     <p>
       Before anything leaves your device, Paperdot encrypts each entry, collection, tracker and synced setting
@@ -73,15 +78,24 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
       We cannot read your journal, and neither can Google. What we store, under your user ID, is:
     </p>
     <ul>
-      <li>Your encrypted records, each with a random record ID, its kind (for example "entry"), a timestamp
+      <li>Your encrypted records, each with a record ID, its kind (for example "entry"), a timestamp
       used to merge changes, a deleted flag, a format version and the time it reached the server</li>
       <li>Your encrypted key document: your data key, locked by your passphrase and by your recovery key</li>
       <li>Your subscription status: whether Sync is active and when it ends</li>
     </ul>
     <p>
-      The kinds, timestamps and counts are visible to us, so we can see roughly how much you write and when,
-      but never what. If you forget your sync passphrase and lose your recovery key, we cannot recover your
-      synced journal; the copy on your devices is not affected.
+      Some of what stands beside an encrypted record says more than its kind and its time:
+    </p>
+    <ul>
+      <li>The timestamp also holds a random ID that Paperdot makes for its installation on a device, so we can see which changes come from the same device</li>
+      <li>Most record IDs are random, but the ID of a mark in a tracker is not. It holds the random IDs of the tracker and the habit, and the day of the mark. For a mood it holds the word "mood" instead of a habit</li>
+      <li>The record with your synced settings has the ID "settings"</li>
+    </ul>
+    <p>
+      So we can see roughly how much you write and when, and on which days you marked something in a tracker. We cannot
+      see what you wrote, the name of a tracker or habit, or which mood you chose. If you forget your sync
+      passphrase and lose your recovery key, we cannot recover your synced journal; the copy on your devices is not
+      affected.
     </p>
     <h3>Where it is stored</h3>
     <p>
@@ -104,7 +118,9 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
     </p>
     <p>
       <strong>Pro</strong> is checked on your device: the app asks Google Play whether you have it and keeps a
-      signed copy of the answer, so Pro keeps working for up to 7 days offline. This copy is excluded from
+      signed copy of the answer, so Pro
+      keeps working offline after Google Play last confirmed it: a subscription for up to 7 days, Lifetime for up to 30
+      days. This copy is excluded from
       Android cloud backup and device-to-device transfer.
     </p>
     <p>
@@ -112,9 +128,10 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
       subscribe, the app sends the purchase's token to our server, which asks Google Play for the purchase's
       status and links the purchase to your user ID. Google Play also notifies our server when a subscription
       renews, is cancelled, expires or is refunded. We store, for each Sync purchase: the purchase token, the
-      product, its status, when it ends, and the user ID it belongs to. We keep this for as long as the
-      subscription exists and as Google Play's records require, including after you delete your account, so
-      that a subscription you keep paying for can follow you to a new account.
+      product, its status (also whether it was refunded, was replaced by a newer purchase, or was a test), when it
+      ends, when we last asked Google Play, and the user ID it belongs to. We keep this record, with the user ID, after the subscription has ended and
+      after you delete your account, so that a subscription you keep paying for can follow you to a new account. There is
+      no fixed date on which it is deleted.
     </p>
     <p>
       You can cancel either subscription at any time in Google Play; Lifetime Pro is paid once and never renews. When Pro or Sync ends, nothing in your journal is
@@ -180,16 +197,24 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
           </tr>
           <tr>
             <td>Google Sign-In and Firebase (only with Sync)</td>
-            <td>Your Google account's name, email and profile picture; your encrypted records and key document; your Sync purchase</td>
+            <td>Your Google account's name, email and profile picture; your encrypted records and key document; your Sync purchase; your IP address and basic information about the app and Android</td>
             <td>To run your account and store your encrypted journal; Google acts as our processor for Firebase</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p>
-      Your journal, reminders, calendar events and settings are never sent anywhere in readable form. Paperdot
-      shows no ads, starts no advertising, analytics or crash-reporting SDK, and does not use your advertising
+      Your journal, reminders, calendar events and settings are never sent anywhere in readable form;
+      section 2 says what stands beside your encrypted records. Paperdot shows no ads, starts no advertising, analytics or crash-reporting SDK, and does not use your advertising
       ID.
+    </p>
+    <p>
+      You install Paperdot from Google Play. Google Play shows us the reviews and feedback you write there, and install
+      numbers, usage statistics and crash reports that do not tell us who you are. A crash report names the device model,
+      the Android version and the app version. The crash reports come from Android, not from Paperdot, and only from
+      people who share usage and diagnostics data with Google. You can
+      <a href="https://support.google.com/accounts/answer/6078260" rel="noopener" target="_blank">turn that off</a> in
+      Android's settings.
     </p>
 
     <h2>6. Backups and exports</h2>
@@ -239,7 +264,10 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
       <li><strong>Deleting your account:</strong> in the app, open Profile &rsaquo; Sync &rsaquo; Delete account.
       This deletes your encrypted records, your key document, your subscription status and your account right
       away. If you no longer have the app, see <a href="/paperdot/delete-account">how to delete your Paperdot
-      account</a>. Deleting your account does not cancel a subscription: cancel it in Google Play.</li>
+      account</a>. Google says that sign-in data of a deleted account can take up to 180 days to leave its own live and
+      backup systems (see
+      <a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Privacy and Security in Firebase</a>).
+      Deleting your account does not cancel a subscription: cancel it in Google Play.</li>
       <li><strong>Purchase records</strong> are kept as described in section 3. Server logs are deleted after 30
       days. Backups of our database, if any, roll over within 7 days.</li>
     </ul>
@@ -284,17 +312,17 @@ const description = 'Privacy policy for Paperdot (com.yanerapps.paperdot), a dai
           </tr>
           <tr>
             <td>Running your Sync account and storing your encrypted journal</td>
-            <td>Your name, email, profile picture and user ID; your encrypted records and key document; their timestamps</td>
+            <td>Your name, email, profile picture and user ID; your encrypted records and key document; the record IDs, kinds and timestamps</td>
             <td>Necessary to perform the contract (Art. 6(1)(b))</td>
           </tr>
           <tr>
             <td>Keeping the service running and secure</td>
-            <td>Server logs with your user ID, kept 30 days</td>
+            <td>Server logs with your user ID, kept 30 days; the IP addresses of sign-ins, which Google keeps for a few weeks</td>
             <td>Legitimate interests in operating a reliable, secure service (Art. 6(1)(f))</td>
           </tr>
           <tr>
             <td>Answering your emails</td>
-            <td>Your email address and your message</td>
+            <td>Your email address and your message; from the feedback link in the app also the app version, Android version and device model, which it fills in and you can remove</td>
             <td>Legitimate interests in responding to you (Art. 6(1)(f)); we delete the correspondence once the matter is closed, and within 12 months at the latest</td>
           </tr>
         </tbody>
