@@ -29,9 +29,14 @@ settings = { "system notification_cooldown_enabled" = "0", "global heads_up_noti
 setup = [
     "shell appops set {package} android:mock_location allow",
     "shell appops set {package} SYSTEM_ALERT_WINDOW allow",
+    # As in app-assets/gps-go/store.toml: no Live Update chip beside the clock. The plain notification left behind
+    # keeps its icon unless GuideScreenshots makes the session's channels silent, as StoreScreenshots does.
+    "shell appops set {package} POST_PROMOTED_NOTIFICATIONS deny",
     "shell cmd deviceidle whitelist +{package}",
     "shell appwidget grantbind --package {package} --user 0",
     "emu geo fix 2.2945 48.8584",
+    # Safety Center's "no screen lock" notification, whose shield the demo status bar keeps: snooze it.
+    "shell cmd notification snooze --for 3600000 '0|android|2345|ChFBbmRyb2lkTG9ja1NjcmVlbhIRTm9TY3JlZW5Mb2NrSXNzdWUYAA==|1000'",
 ]
 args = { backup = "@base64:$assets/gps-go/gpsgo-store-demo-v4.json" }
 
