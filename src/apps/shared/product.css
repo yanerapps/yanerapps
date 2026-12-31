@@ -85,6 +85,40 @@ html:has(.technical) {
   --ground: linear-gradient(180deg, #f3f6fa, #c5d5de 50%, #95acba 89%);
 }
 
+.product.addsteps {
+  --accent: light-dark(#583b95, #ccb4ff);
+  --tint: light-dark(#eee8fa, #281f39);
+  --cta: #f3edff;
+  --cta-ink: #35255f;
+  --end: #382960;
+  --ground: linear-gradient(#36245f, #684ba5 49%, #ae98d5);
+}
+
+.product.phrasedot {
+  --accent: light-dark(#0f5c63, #8edcd7);
+  --tint: light-dark(#deefeb, #152c30);
+  --cover-text: light-dark(#103638, #fbf9f4);
+  --cover-muted: light-dark(#315456, #c3dfdb);
+  --cta: light-dark(#0f5c63, #99e0db);
+  --cta-ink: light-dark(#fff, #103638);
+  --ground: linear-gradient(light-dark(#fbf9f4, #0b1b1d), light-dark(#b7ded9, #19494d));
+}
+
+.product.tlsdeck {
+  --accent: light-dark(#106543, #61e7a0);
+  --cta: #62e89f;
+  --tint: light-dark(#dfefeb, #11252b);
+  --start: #0d192b;
+  --end: #12253f;
+  --ground: linear-gradient(var(--start) var(--header-h), #172f4f);
+}
+
+.product:is(.addsteps, .phrasedot, .tlsdeck) .preview .device {
+  position: relative;
+  width: min(70vw, 310px);
+  margin: auto;
+}
+
 .product.admobdash {
   --accent: light-dark(#204ba3, #9dbaff);
   --tint: light-dark(#e6edfc, #131f39);
@@ -337,6 +371,9 @@ html:not(.js) .product .opening {
   line-height: 1.05;
   letter-spacing: -0.058em;
   max-width: 15ch;
+}
+.tlsdeck .ts-title {
+  max-width: 18ch;
 }
 .technical:not(.admobdash) .ts-title::after {
   content: '';
@@ -752,6 +789,9 @@ html:not(.js) .product .opening {
   }
   .technical .ts-title {
     font-size: min(10vw, 49px);
+  }
+  .tlsdeck .ts-title {
+    font-size: min(9vw, 49px);
   }
   .admobdash .ts-title {
     font-size: min(12vw, 55px);

@@ -1,0 +1,106 @@
+---
+import { apps } from '../../apps/registry';
+import Shell from '../../lib/ui/Shell.astro';
+import Product from '../../apps/shared/Product.astro';
+import FeatureStory from '../../apps/shared/FeatureStory.astro';
+import IndexList from '../../apps/shared/IndexList.astro';
+import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
+import listen from '../../apps/phrasedot/assets/listen.webp';
+import study from '../../apps/phrasedot/assets/study.webp';
+import review from '../../apps/phrasedot/assets/review.webp';
+
+const app = apps.phrasedot;
+const chapters = [
+  {
+    id: 'study',
+    title: 'Tap a phrase you missed',
+    body: 'Follow the highlighted sentence in Study. Tap a word to hear its pronunciation and see a simple meaning. Save words, phrasal verbs and idioms for later.',
+    image: study,
+    alt: 'The Study sheet shows meanings for “find out” and “find” with pronunciation and Save buttons.',
+  },
+  {
+    id: 'review',
+    title: 'Hear it again in context',
+    body: 'Spaced review brings a phrase back with the sentence you heard it in. Play the original sentence first when its audio is available.',
+    image: review,
+    alt: 'A review card for “find out” with its original sentence and the choices Again, Good and Easy.',
+  },
+];
+
+const more = [
+  'Listen with the words hidden. Flag what you missed and reveal just that sentence.',
+  'In Dictate, type what you hear. See which words you got right, nearly right or missed.',
+  'In Study, follow along with the highlighted sentences.',
+  'In Shadow, record yourself and compare your waveform with the original.',
+];
+
+const plans = [
+  { feature: 'All four practice modes', free: 'Included', pro: 'Included' },
+  { feature: 'Imported episodes at a time', free: '3', pro: 'Unlimited' },
+  { feature: 'Explore episodes at a time', free: '5', pro: 'Unlimited' },
+  { feature: 'Saved words at a time', free: '50', pro: 'Unlimited' },
+  { feature: 'Audio files per import', free: '1', pro: 'Up to 50' },
+  { feature: 'Import whole folders', free: 'No', pro: 'Yes' },
+  { feature: 'Ads', free: 'Yes', pro: 'None' },
+];
+
+const privacy = [
+  ['Can I use my own audio?', 'Download a speech model to transcribe English audio on your phone. Both models are free. A matching SRT or WebVTT file can supply the text, but you still need the model to align it.'],
+  ['What comes with an Explore episode?', 'Download public-domain audio from VOA Learning English and LibriVox with the transcript already aligned. Explore episodes need no speech model.'],
+  ['Where do my recordings go?', 'Audio, transcripts and recordings stay on your device and are never shared with the ad service. Moving to a new phone can copy your whole library. File backups exclude shadowing recordings.'],
+  ['When will I see ads?', 'The free version shows a banner in Library, Explore, Words and Progress, and sometimes a full-screen ad when you leave an episode after practicing. No ads appear while you practice or review.'],
+  ['What happens if Pro ends?', 'Nothing you have is deleted or locked. On the free plan, delete an episode or saved word to make room when you reach a limit.'],
+];
+
+// A decorative speech waveform on either side of the Listen screen.
+const levels = [6, 12, 9, 24, 37, 15, 9, 18, 45, 64, 52, 78, 49, 32, 17, 8, 6, 12, 25, 20, 42, 62, 91, 72, 39, 50, 24, 9, 17, 10, 6, 12, 18, 34, 27, 16];
+---
+
+<Shell
+  title="Phrasedot: Dictation Practice"
+  description="Practice English listening one sentence at a time. Add your own audio or download an Explore episode with its transcript ready."
+  siteName={app.name}
+  favicon={app.showcase.icon}
+  image="/phrasedot/og.png"
+  imageAlt="Train English listening one sentence at a time: flag misses, type, then shadow."
+>
+  <link slot="head" rel="stylesheet" href="/fonts/instrument-sans/font.css" />
+  <Product
+    id="phrasedot"
+    headline="Did you catch that?"
+    summary="Practice English listening one sentence at a time. Flag what you missed, type what you hear, then record yourself."
+    {plans}
+    terms="Free includes both speech models, on-device transcription, dictionary, translation, spaced review and backup. Choose monthly, yearly or lifetime Pro, or watch an ad for one hour of Pro without multi-file and folder import."
+    privacyTitle="Your audio and practice"
+    {privacy}
+  >
+    <div slot="preview">
+      <svg class="wave" viewBox="0 0 1080 200" preserveAspectRatio="none" aria-hidden="true">
+        <path id="phrase" d={levels.map((level, i) => `M${i * 10 + 5} ${100 - level}v${2 * level}`).join(' ')} />
+        <use href="#phrase" x="360" />
+        <use href="#phrase" x="720" />
+      </svg>
+      <div class="device">
+        <PhoneFrame image={listen} alt="Listen mode with the words hidden, two sentences flagged and the Missed that button." sizes="(min-width: 443px) 310px, 70vw" eager />
+      </div>
+    </div>
+    <FeatureStory {chapters} />
+    <IndexList title="Four ways to practice the same audio" items={more} />
+  </Product>
+</Shell>
+
+<style>
+  .wave {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: min(125vw, 1240px);
+    height: clamp(145px, 24vw, 300px);
+    max-width: none;
+    stroke: var(--accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    opacity: .45;
+    mask-image: linear-gradient(90deg, transparent, black 25% 75%, transparent);
+  }
+</style>

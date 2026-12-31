@@ -20,7 +20,7 @@ const jsonLd = {
 
 <Shell
   title="Yaner Apps — Independent Android studio"
-  description="Meet the independent studio behind GPS-Go, PingDeck, Paperdot, Compass and Tunedot. Find our Android apps, support and privacy policies."
+  description="Discover native Android apps from Yaner Apps, an independent studio. Find each app on Google Play or visit its product page, support and privacy policy."
   image="/og.png"
   favicon="/favicon.svg"
 >
@@ -293,6 +293,11 @@ const jsonLd = {
     .dock a:hover::after { opacity: 1; }
   }
   .dock a:active { scale: .92; }
+
+  /* Leave room for the motto and playback control beside the longer app dock. */
+  @media (min-width: 761px) and (max-width: 960px) {
+    .dock { left: 37%; gap: 8px; }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .intro, .masthead > header, .dock { animation: arrive .7s var(--ease) backwards; }

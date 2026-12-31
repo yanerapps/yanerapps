@@ -6,6 +6,9 @@ import hosts from '../../apps/pingdeck/assets/screens/list.webp';
 import today from '../../apps/paperdot/assets/today.webp';
 import compass from '../../apps/compass/assets/main.webp';
 import player from '../../apps/tunedot/assets/player-dark.webp';
+import walk from '../../apps/addsteps/assets/add.webp';
+import listen from '../../apps/phrasedot/assets/listen.webp';
+import certificates from '../../apps/tlsdeck/assets/overview.webp';
 import { publishedApps, appPaths, type AppId } from '../../apps/registry';
 import UiIcon from '../../lib/ui/UiIcon.astro';
 
@@ -17,6 +20,9 @@ const tiles: Partial<Record<AppId, { shot: ImageMetadata; alt: string; ground: s
   paperdot: { shot: today, alt: "Paperdot's daily log for Friday, October 16 with tasks, events and notes.", ground: 'light-dark(#f5e0c5,#2a211d)' },
   compass: { shot: compass, alt: 'A 238° west-southwest heading with accuracy of plus or minus two degrees.', ground: 'light-dark(#ebedef,#161a20)' },
   tunedot: { shot: player, alt: 'Tunedot playing Starting Count from Field Notes.', ground: 'light-dark(#eddaee,#2a1e2e)' },
+  addsteps: { shot: walk, alt: 'A brisk walk ready to log in Health Connect.', ground: 'light-dark(#e7dff8,#2b213e)' },
+  phrasedot: { shot: listen, alt: 'Two flagged sentences in Listen mode.', ground: 'light-dark(#d8ede9,#162e2f)' },
+  tlsdeck: { shot: certificates, alt: 'Three certificates need attention. The next expires in three days.', ground: 'light-dark(#dce6f2,#14263d)' },
 };
 
 // The section already says these are Android apps, so a small tile drops the blurb's closing "for Android".
@@ -210,6 +216,7 @@ const short = (blurb: string) => blurb.replace(/,? for Android$/, '');
 
   @media (max-width: 760px) {
     header p { display: none; }
+    .tile:not(.lead) h3 { font-size: min(6vw, 22px); }
     ul { grid-auto-rows: minmax(176px, auto); }
     .tile { border-radius: 26px; }
     .tile:not(.lead) .device { display: none; }

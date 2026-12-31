@@ -1,0 +1,98 @@
+---
+import { apps } from '../../apps/registry';
+import Shell from '../../lib/ui/Shell.astro';
+import Product from '../../apps/shared/Product.astro';
+import FeatureStory from '../../apps/shared/FeatureStory.astro';
+import IndexList from '../../apps/shared/IndexList.astro';
+import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
+import overview from '../../apps/tlsdeck/assets/overview.webp';
+import history from '../../apps/tlsdeck/assets/history.webp';
+import settings from '../../apps/tlsdeck/assets/settings.webp';
+
+const app = apps.tlsdeck;
+const chapters = [
+  {
+    id: 'history',
+    title: 'Check a renewal',
+    body: 'Recheck the certificate your phone sees after a renewal. Compare the old and new expiry dates, issuer and validation result.',
+    image: history,
+    alt: 'The certificate for cdn.example.com has a new issuer and a later expiry date. Validation passed.',
+  },
+  {
+    id: 'reminders',
+    title: 'Get reminders offline',
+    body: 'TLSDeck uses the last expiry date it saw to remind you 30, 7 and 1 day before expiry and once after. You can add reminders at 14 and 3 days.',
+    image: settings,
+    alt: 'Reminder settings with the extra 14-day reminder on and the 3-day reminder off.',
+  },
+];
+
+const more = [
+  'Add a hostname or HTTPS URL on any port, such as nas.local:5001. Only add services you run or are authorized to check.',
+  'Check the issuer, validity dates, hostname match and device trust.',
+  'Reach services on your LAN or VPN. If you’re offline or off your VPN, TLSDeck marks the service as unreachable.',
+  'See when each certificate was last verified. Background checks run about once a day and Android may delay them.',
+];
+
+const plans = [
+  { feature: 'Targets', free: 'Up to 5', pro: 'Unlimited' },
+  { feature: 'Expiry and problem reminders', free: 'All', pro: 'All' },
+  { feature: 'History', free: '7 days plus the latest change', pro: '90 days' },
+  { feature: 'Ads', free: 'Yes', pro: 'None' },
+];
+
+const privacy = [
+  ['Where do checks run?', 'Your phone checks only the services you add, directly. TLSDeck has no account or server of its own and never asks for private keys or passwords.'],
+  ['Where is my history stored?', 'Targets, certificates and history stay on your phone and are not backed up. Your targets never reach Google’s ad consent, advertising or billing services.'],
+  ['Why does Android ask for local network access?', 'Android 17 asks for permission so TLSDeck can reach services on your local network.'],
+  ['When do ads appear?', 'The free version shows a banner and an occasional full-screen ad after you recheck a healthy certificate yourself.'],
+];
+---
+
+<Shell
+  title="TLSDeck: SSL Checker & Monitor"
+  description={app.showcase.summary}
+  siteName={app.name}
+  favicon={app.showcase.icon}
+  image="/tlsdeck/og.png"
+  imageAlt={app.showcase.summary}
+>
+  <link slot="head" rel="stylesheet" href="/fonts/public-sans/font.css" />
+  <Product
+    id="tlsdeck"
+    headline="Which certificate expires next?"
+    summary="Track TLS certificates on your sites, NAS and homelab from your phone. Get expiry reminders even when you’re offline."
+    {plans}
+    terms="Monitor up to 5 targets for free. Buy TLSDeck Pro once with no subscription, or watch an ad for one hour of Pro."
+    privacyTitle="Your network and history"
+    {privacy}
+  >
+    <div slot="preview">
+      <div class="expiry" aria-hidden="true"></div>
+      <div class="device">
+        <PhoneFrame image={overview} alt="TLSDeck lists five targets. Three need attention and the next certificate expires in three days." sizes="(min-width: 443px) 310px, 70vw" eager />
+      </div>
+    </div>
+    <FeatureStory {chapters} />
+    <IndexList title="Checks from your phone" items={more} />
+  </Product>
+</Shell>
+
+<style>
+  .expiry {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: min(108vw, 680px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(var(--cta) 270deg, #42628a 270deg);
+    mask-image: radial-gradient(closest-side, transparent 85%, black 85.5% 86.5%, transparent 87%);
+  }
+  .expiry::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(transparent 0 11deg, #172b47 11deg 12deg);
+  }
+</style>

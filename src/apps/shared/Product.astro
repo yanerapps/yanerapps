@@ -8,7 +8,7 @@ interface Props {
   id: AppId;
   headline: string;
   summary: string;
-  android: string;
+  android?: string;
   plans: { feature: string; free: string; pro: string }[];
   terms: string;
   privacyTitle: string;
@@ -18,7 +18,7 @@ interface Props {
 const { id, headline, summary, android, plans, terms, privacyTitle, privacy } = Astro.props;
 const app = apps[id];
 const paths = appPaths(id);
-const technical = ['gps-go', 'pingdeck', 'admobdash'].includes(id);
+const technical = ['gps-go', 'pingdeck', 'admobdash', 'tlsdeck'].includes(id);
 const icon = 'showcase' in app ? app.showcase.icon : '/favicon.svg';
 const help = [{ href: paths.privacy, label: 'Privacy' }, { href: paths.support, label: 'Support' }];
 const guide = id === 'gps-go' ? [
@@ -102,7 +102,7 @@ const links = [
           <img class="launcher" src={icon} alt="" width="86" height="86" loading="lazy" />
           <div>
             <h2 id="get-title">{app.playStoreUrl ? 'Get ' + app.name : 'Coming soon to Google Play'}</h2>
-            <p>Android {android} or later{!app.playStoreUrl && ' · English'}</p>
+            <p>{android ? `Android ${android} or later` : 'For Android'}{!app.playStoreUrl && ' · English'}</p>
             {!app.playStoreUrl && <p>AdDash by YanerApps is an independent app with no affiliation to Google or AdMob.</p>}
           </div>
         </div>

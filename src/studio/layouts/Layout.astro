@@ -6,7 +6,7 @@ import SiteHeader from '../../lib/ui/SiteHeader.astro';
 import SiteFooter from '../../lib/ui/SiteFooter.astro';
 import ProseToc from '../../lib/ui/ProseToc.astro';
 import { cleanPath } from '../../lib/paths';
-import { appIds, appPaths, appsWithTerms, mailto, studio } from '../../apps/registry';
+import { appsWithSupport, appPaths, appsWithTerms, mailto, studio } from '../../apps/registry';
 
 interface Props {
   title?: string;
@@ -19,8 +19,8 @@ const {
 } = Astro.props;
 
 const currentPath = cleanPath(Astro.url.pathname);
-// Privacy and Support follow the app whose pages you are on; site-wide pages link the overviews.
-const app = appIds.find((id) => currentPath.startsWith(`/${id}/`));
+// Only switch from studio navigation when the app has both Privacy and Support.
+const app = appsWithSupport.find((id) => currentPath.startsWith(`/${id}/`));
 const privacy = app ? appPaths(app).privacy : '/privacy';
 const support = app ? appPaths(app).support : '/support';
 const year = new Date().getFullYear();

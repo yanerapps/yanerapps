@@ -1,15 +1,16 @@
 ---
-import { appIds, appPaths, apps } from '../../apps/registry';
+import { appIds, appPaths, apps, appsWithSupport } from '../../apps/registry';
 
 interface Props {
   destination: 'privacy' | 'support';
 }
 
 const { destination } = Astro.props;
+const ids = destination === 'support' ? appsWithSupport : appIds;
 ---
 
 <ul class="app-links">
-  {appIds.map((id) => {
+  {ids.map((id) => {
     const app = apps[id];
     return (
       <li>

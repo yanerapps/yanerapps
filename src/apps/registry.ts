@@ -67,6 +67,34 @@ export const apps = {
     // Not released yet: no showcase on the studio home page until it is on Google Play with its final icon.
     playStoreUrl: null as string | null,
   },
+  addsteps: {
+    name: 'AddSteps',
+    blurb: 'log missed walks in Health Connect',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.addsteps',
+    showcase: {
+      icon: '/addsteps/icon.png',
+      summary: 'Add treadmill and missed walks to Health Connect, at the time you pick.',
+    },
+  },
+  phrasedot: {
+    name: 'Phrasedot',
+    blurb: 'English listening and dictation practice',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.phrasedot',
+    showcase: {
+      icon: '/phrasedot/icon.png',
+      summary:
+        'Practice English one sentence at a time. Flag what you missed and type what you hear.',
+    },
+  },
+  tlsdeck: {
+    name: 'TLSDeck',
+    blurb: 'TLS certificate expiry reminders',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yanerapps.certmonitor',
+    showcase: {
+      icon: '/tlsdeck/icon.png',
+      summary: 'Track certificate expiry on your sites, NAS and homelab. Reminders work offline.',
+    },
+  },
 } as const;
 
 export type AppId = keyof typeof apps;
@@ -77,11 +105,20 @@ export const publishedApps = appIds.flatMap((id) => {
   return 'showcase' in app && app.playStoreUrl ? [{ id, app }] : [];
 });
 
-/** Each app's pages live under /<id>; its privacy policy and support page are always there. */
+/** Apps with a dedicated support page. Other apps use the studio contact page. */
+export const appsWithSupport: readonly AppId[] = [
+  'gps-go',
+  'pingdeck',
+  'paperdot',
+  'compass',
+  'tunedot',
+  'admobdash',
+];
+
 export const appPaths = (id: AppId) => ({
   home: `/${id}`,
   privacy: `/${id}/privacy`,
-  support: `/${id}/support`,
+  support: appsWithSupport.includes(id) ? `/${id}/support` : '/support',
 });
 
 /** Apps with a product site at /<id>; the rest have only privacy, support and terms pages. */
@@ -92,6 +129,9 @@ export const appsWithSite: readonly AppId[] = [
   'compass',
   'tunedot',
   'admobdash',
+  'addsteps',
+  'phrasedot',
+  'tlsdeck',
 ];
 
 /** Apps that publish a terms page at /<id>/terms. */

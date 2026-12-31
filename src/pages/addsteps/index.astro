@@ -1,0 +1,96 @@
+---
+import { apps } from '../../apps/registry';
+import Shell from '../../lib/ui/Shell.astro';
+import Product from '../../apps/shared/Product.astro';
+import FeatureStory from '../../apps/shared/FeatureStory.astro';
+import IndexList from '../../apps/shared/IndexList.astro';
+import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
+import add from '../../apps/addsteps/assets/add.webp';
+import result from '../../apps/addsteps/assets/result.webp';
+import detail from '../../apps/addsteps/assets/detail.webp';
+
+const app = apps.addsteps;
+const description = 'Left your phone behind or walked on a treadmill? AddSteps logs missed walks in Health Connect and shows how many steps were counted.';
+
+const chapters = [
+  {
+    id: 'counted',
+    title: 'See what counted',
+    body: 'After you save a walk, check how many steps Health Connect counted. If another source covers the same time, some steps may be excluded.',
+    image: result,
+    alt: 'Health Connect counted all 4,200 steps in this walk and saved the distance and exercise session.',
+  },
+  {
+    id: 'records',
+    title: 'Edit a past walk',
+    body: 'Pick a day in Records to find a walk you added. You can edit or delete your entries. AddSteps leaves other apps’ data alone.',
+    image: detail,
+    alt: 'A 35-minute morning walk in Records with Edit and Delete buttons.',
+  },
+];
+
+const more = [
+  'Enter your step count, or choose how many minutes you walked and at what speed.',
+  'Enter the distance you walked and AddSteps estimates your steps using your height.',
+  'Set the end time to now or any minute in the past 30 days.',
+  'See today’s total and start an entry from the home screen widget.',
+];
+
+const plans = [
+  { feature: 'Log, edit and delete walks', free: 'Included', pro: 'Included' },
+  { feature: 'Home screen widget', free: 'Included', pro: 'Included' },
+  { feature: 'Ads', free: 'Yes', pro: 'None' },
+];
+
+const privacy = [
+  ['How do I get Health Connect?', 'Health Connect is built into Android 14 and later. Install it from Google Play on Android 10 to 13.'],
+  ['What can AddSteps read and write?', 'AddSteps reads only step data. It writes steps, estimated distance and a walking or running exercise session. Check your permissions in Settings.'],
+  ['Will other apps show my walks?', 'That depends on the app and your Health Connect settings. Uninstalling AddSteps leaves the steps you already wrote to Health Connect.'],
+  ['Where are my entries stored?', 'Your entries stay on your phone. You don’t need an account. If you use Android backup, it can copy your height and settings to your Google account.'],
+];
+---
+
+<Shell
+  title="AddSteps: Log Missed Walks"
+  {description}
+  siteName={app.name}
+  favicon={app.showcase.icon}
+  image="/addsteps/og.png"
+  imageAlt={app.showcase.summary}
+>
+  <link slot="head" rel="stylesheet" href="/fonts/instrument-sans/font.css" />
+  <Product
+    id="addsteps"
+    headline="Log missed walks"
+    summary={description}
+    {plans}
+    terms="All features are free with ads. Monthly, yearly or lifetime Pro only removes ads. You can also watch an ad in Settings or Records for 3 ad-free saves."
+    privacyTitle="Your walks in Health Connect"
+    {privacy}
+  >
+    <div slot="preview">
+      <svg class="trail" viewBox="0 0 1200 460" fill="none" aria-hidden="true">
+        <path d="M0 202C260 60 414 307 650 158S982 94 1200 0V460H0Z" fill="currentColor" opacity=".13" />
+        <path d="M0 327C185 207 340 361 623 193S991 191 1200 88V460H0Z" fill="currentColor" opacity=".18" />
+        <path d="M0 406C285 236 382 379 658 220S1011 233 1200 133" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 26" opacity=".8" />
+      </svg>
+      <div class="device">
+        <PhoneFrame image={add} alt="A brisk walk from 6:37 PM to now, with options to log it by steps, duration or distance." sizes="(min-width: 443px) 310px, 70vw" eager />
+      </div>
+    </div>
+    <FeatureStory {chapters} />
+    <IndexList title="Ways to log a walk" items={more} />
+  </Product>
+</Shell>
+
+<style>
+  .trail {
+    position: absolute;
+    width: max(100vw, 760px);
+    max-width: none;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    mask-image: linear-gradient(black 60%, transparent);
+  }
+</style>
