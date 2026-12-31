@@ -5,7 +5,8 @@ import Product from '../../apps/shared/Product.astro';
 import MainScreen from '../../apps/shared/MainScreen.astro';
 import FeatureStory from '../../apps/shared/FeatureStory.astro';
 import IndexList from '../../apps/shared/IndexList.astro';
-import overview from '../../apps/tlsdeck/assets/overview.webp';
+import unfolded from '../../apps/tlsdeck/assets/main-unfolded.webp';
+import phone from '../../apps/tlsdeck/assets/main-phone.webp';
 import history from '../../apps/tlsdeck/assets/history.webp';
 import settings from '../../apps/tlsdeck/assets/settings.webp';
 
@@ -70,9 +71,10 @@ const privacy = [
     <div slot="preview">
       <div class="expiry" aria-hidden="true"></div>
       <MainScreen
-        unfoldedAlt="TLSDeck unfolded: the nearest expiry and the counts on the left, three targets that need attention on the right."
-        phone={overview}
-        phoneAlt="TLSDeck lists five targets. Three need attention and the next certificate expires in three days."
+        {unfolded}
+        unfoldedAlt="TLSDeck unfolded: five certificates by expiry date on the left, the one that expires in three days on the right."
+        {phone}
+        phoneAlt="TLSDeck lists five certificates by expiry date. One has expired and the next expires in three days."
       />
     </div>
     <FeatureStory {chapters} />

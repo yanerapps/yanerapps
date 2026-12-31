@@ -2,8 +2,8 @@
 import type { ImageMetadata } from 'astro';
 import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
 import map from '../../apps/gps-go/assets/screens/joystick-light.webp';
-import hosts from '../../apps/pingdeck/assets/screens/list.webp';
-import today from '../../apps/paperdot/assets/today.webp';
+import hosts from '../../apps/pingdeck/assets/screens/main-phone.webp';
+import today from '../../apps/paperdot/assets/main-phone.webp';
 import compass from '../../apps/compass/assets/main.webp';
 import player from '../../apps/tunedot/assets/player-dark.webp';
 import walk from '../../apps/addsteps/assets/add.webp';
@@ -18,8 +18,8 @@ const tiles: Partial<Record<AppId, { shot: ImageMetadata; alt: string; ground: s
   'gps-go': { shot: map, alt: 'GPS-Go with the floating joystick over a street map.', ground: 'light-dark(#dfebd2,#152018)' },
   pingdeck: { shot: hosts, alt: 'PingDeck listing 16 hosts in groups, 13 reachable and 3 unreachable.', ground: 'light-dark(#d8def7,#1d2034)' },
   paperdot: { shot: today, alt: "Paperdot's daily log for Friday, October 16 with tasks, events and notes.", ground: 'light-dark(#f5e0c5,#2a211d)' },
-  compass: { shot: compass, alt: 'A 238° west-southwest heading with accuracy of plus or minus two degrees.', ground: 'light-dark(#ebedef,#161a20)' },
-  tunedot: { shot: player, alt: 'Tunedot playing Starting Count from Field Notes.', ground: 'light-dark(#eddaee,#2a1e2e)' },
+  compass: { shot: compass, alt: 'A 128° southeast heading with accuracy of plus or minus two degrees.', ground: 'light-dark(#ebedef,#161a20)' },
+  tunedot: { shot: player, alt: 'Tunedot’s player with Cold Frame from Field Notes.', ground: 'light-dark(#eddaee,#2a1e2e)' },
   addsteps: { shot: walk, alt: 'A brisk walk ready to log in Health Connect.', ground: 'light-dark(#e7dff8,#2b213e)' },
   phrasedot: { shot: listen, alt: 'Two flagged sentences in Listen mode.', ground: 'light-dark(#d8ede9,#162e2f)' },
   tlsdeck: { shot: certificates, alt: 'Three certificates need attention. The next expires in three days.', ground: 'light-dark(#dce6f2,#14263d)' },

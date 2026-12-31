@@ -17,14 +17,14 @@ images=(
   "gps-go/assets/showcase/map-dark|gps-go/captures/phone/feature-route-dark|0 170 2880 2522|620x543"
   "gps-go/assets/showcase/joystick-light|gps-go/captures/phone/feature-joystick-light|144 800 1640 1403|472x404"
   "gps-go/assets/showcase/joystick-dark|gps-go/captures/phone/feature-joystick-dark|144 800 1640 1403|472x404"
-  "pingdeck/assets/screens/list|pingdeck/captures/phone/list|0 0 2160 4680|1080x2340"
+  "pingdeck/assets/screens/main-phone|pingdeck/captures/phone/list|0 0 2160 4680|1080x2340"
   "pingdeck/assets/screens/attention|pingdeck/captures/phone/attention|0 0 2160 4680|1080x2340"
   "pingdeck/assets/screens/add-network|pingdeck/captures/phone/add-network|0 0 2160 4680|1080x2340"
   "pingdeck/assets/screens/summary|pingdeck/captures/phone/summary|0 0 2160 4680|1080x2340"
   "pingdeck/assets/screens/alerts|pingdeck/captures/phone/alerts-shade|80 2432 2000 532|1000x266"
   "pingdeck/assets/screens/ongoing|pingdeck/captures/phone/alerts-shade|82 1218 2000 1128|1000x564"
   "pingdeck/assets/screens/chart|pingdeck/captures/phone/detail-chart-dark|80 2404 2000 1942|1000x971"
-  "pingdeck/assets/screens/dashboard|pingdeck/captures/phone/dashboard|40 280 2080 2652|1040x1326"
+  "pingdeck/assets/screens/dashboard|pingdeck/captures/phone/dashboard|0 0 2160 4680|1080x2340"
   "pingdeck/assets/screens/widget-overview|pingdeck/captures/phone/widget-overview|132 342 1386 966|1000x697"
 )
 

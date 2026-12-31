@@ -3,7 +3,7 @@ import HeadingExample from '../../apps/compass/HeadingExample.astro';
 import { apps } from '../../apps/registry';
 import mainShot from '../../apps/compass/assets/main.webp';
 import interferenceShot from '../../apps/compass/assets/interference.webp';
-import tabletShot from '../../apps/compass/assets/tablet.webp';
+import unfolded from '../../apps/compass/assets/main-unfolded.webp';
 import Shell from '../../lib/ui/Shell.astro';
 import Product from '../../apps/shared/Product.astro';
 import MainScreen from '../../apps/shared/MainScreen.astro';
@@ -21,14 +21,14 @@ const chapters = [
     title: 'Spot magnetic interference',
     body: 'A car, laptop or magnetic case can pull the needle off course. Compass checks the field strength and dip angle against expected values, then tells you how to improve the reading.',
     image: interferenceShot,
-    alt: 'The interference warning compares the measured dip angle with the expected value.',
+    alt: 'The interference warning compares the measured field strength with the expected value.',
   },
   {
     id: 'waypoints',
     title: 'Find a saved spot',
     body: 'Save your current position or enter coordinates. An arrow, bearing and straight-line distance lead you back. On tablets and unfolded foldables, waypoints sit beside the dial.',
-    image: tabletShot,
-    alt: 'The live dial appears beside the list of saved waypoints on a tablet.',
+    image: unfolded,
+    alt: 'The live dial appears beside the list of saved waypoints on an unfolded foldable.',
   },
 ];
 
@@ -88,9 +88,10 @@ const privacy = [
         ))}
       </div>
       <MainScreen
+        {unfolded}
         unfoldedAlt="Compass unfolded: the heading dial on the left and the list of waypoints on the right."
         phone={mainShot}
-        phoneAlt="Compass showing 238° WSW with an accuracy of plus or minus two degrees."
+        phoneAlt="Compass showing 128° SE with an accuracy of plus or minus two degrees."
       />
     </div>
     <FeatureStory {chapters}>

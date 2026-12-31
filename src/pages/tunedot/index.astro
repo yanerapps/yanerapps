@@ -26,7 +26,7 @@ const chapters = [
     title: 'A dot marks your place',
     body: 'Each album, playlist, folder and track of 20 minutes or longer keeps its own position. Look for the white dot on the cover to see where you can resume.',
     image: albumsLight, dark: albumsDark,
-    alt: 'Album covers with white dots showing saved listening positions.',
+    alt: 'Album covers, one with a white dot that shows a saved listening position.',
   },
   {
     id: 'queue',
@@ -94,10 +94,10 @@ const privacy = [
       <div class="record" aria-hidden="true"></div>
       <MainScreen
         {unfolded}
-        unfoldedAlt="Tunedot unfolded: Home with the last album and saved positions on the left, the player on the right."
+        unfoldedAlt="Tunedot unfolded: Home with the last album and a saved position on the left, the player on the right."
         phone={homeLight}
         phoneDark={homeDark}
-        phoneAlt="The last track and a row of saved listening positions on Tunedot Home."
+        phoneAlt="The last album and a saved listening position on Tunedot Home."
       />
     </div>
     <FeatureStory {chapters} />
