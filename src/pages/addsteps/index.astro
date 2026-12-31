@@ -2,9 +2,10 @@
 import { apps } from '../../apps/registry';
 import Shell from '../../lib/ui/Shell.astro';
 import Product from '../../apps/shared/Product.astro';
+import MainScreen from '../../apps/shared/MainScreen.astro';
 import FeatureStory from '../../apps/shared/FeatureStory.astro';
 import IndexList from '../../apps/shared/IndexList.astro';
-import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
+import unfolded from '../../apps/addsteps/assets/main-unfolded.webp';
 import add from '../../apps/addsteps/assets/add.webp';
 import result from '../../apps/addsteps/assets/result.webp';
 import detail from '../../apps/addsteps/assets/detail.webp';
@@ -74,9 +75,12 @@ const privacy = [
         <path d="M0 327C185 207 340 361 623 193S991 191 1200 88V460H0Z" fill="currentColor" opacity=".18" />
         <path d="M0 406C285 236 382 379 658 220S1011 233 1200 133" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 26" opacity=".8" />
       </svg>
-      <div class="device">
-        <PhoneFrame image={add} alt="A brisk walk from 6:37 PM to now, with options to log it by steps, duration or distance." sizes="(min-width: 443px) 310px, 70vw" eager />
-      </div>
+      <MainScreen
+        {unfolded}
+        unfoldedAlt="AddSteps unfolded: 4,200 steps ready to add on the left, the week and today’s records on the right."
+        phone={add}
+        phoneAlt="A brisk walk from 6:37 PM to now, with options to log it by steps, duration or distance."
+      />
     </div>
     <FeatureStory {chapters} />
     <IndexList title="Ways to log a walk" items={more} />
@@ -86,7 +90,7 @@ const privacy = [
 <style>
   .trail {
     position: absolute;
-    width: max(100vw, 760px);
+    width: max(116vw, 760px);
     max-width: none;
     left: 50%;
     top: 50%;

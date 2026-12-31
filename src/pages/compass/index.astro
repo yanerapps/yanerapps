@@ -1,12 +1,12 @@
 ---
 import HeadingExample from '../../apps/compass/HeadingExample.astro';
 import { apps } from '../../apps/registry';
-import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
 import mainShot from '../../apps/compass/assets/main.webp';
 import interferenceShot from '../../apps/compass/assets/interference.webp';
 import tabletShot from '../../apps/compass/assets/tablet.webp';
 import Shell from '../../lib/ui/Shell.astro';
 import Product from '../../apps/shared/Product.astro';
+import MainScreen from '../../apps/shared/MainScreen.astro';
 import FeatureStory from '../../apps/shared/FeatureStory.astro';
 import IndexList from '../../apps/shared/IndexList.astro';
 
@@ -87,9 +87,11 @@ const privacy = [
           i !== 1 && i !== 5 && <span style={{'--angle': (i * 45 - 238) + 'deg'}}>{point}</span>
         ))}
       </div>
-      <div class="device">
-        <PhoneFrame image={mainShot} alt="Compass showing 238° WSW with an accuracy of plus or minus two degrees." sizes="(min-width: 420px) 292px, 70vw" eager />
-      </div>
+      <MainScreen
+        unfoldedAlt="Compass unfolded: the heading dial on the left and the list of waypoints on the right."
+        phone={mainShot}
+        phoneAlt="Compass showing 238° WSW with an accuracy of plus or minus two degrees."
+      />
     </div>
     <FeatureStory {chapters}>
       <HeadingExample />
@@ -100,7 +102,6 @@ const privacy = [
 
 <style>
   .instrument { position: relative; }
-  .device { position: relative; width: min(70vw, 292px); margin: auto; }
   .bezel {
     position: absolute;
     width: min(108vw, 730px);
@@ -136,4 +137,16 @@ const privacy = [
     opacity: 1;
   }
   .bezel span:first-child { color: light-dark(#68180c,#ffe2de); }
+  /* Around the unfolded phone the dial stands at its sides, clear of the buttons above. */
+  @media (min-width: 621px) {
+    .bezel { width: calc(var(--fold) * 1.4); mask-image: linear-gradient(transparent 24%, black 38% 90%, transparent); }
+  }
+  /* The corner of the unfolded phone would cut the S. */
+  @media (min-width: 1001px) {
+    .bezel span:nth-child(4) { display: none; }
+  }
+  /* No room beside the device for the letters. */
+  @media (min-width: 621px) and (max-width: 1000px) {
+    .bezel span { display: none; }
+  }
 </style>

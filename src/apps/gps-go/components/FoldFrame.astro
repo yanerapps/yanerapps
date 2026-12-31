@@ -3,7 +3,8 @@ import type { ImageMetadata } from 'astro';
 import Screenshot from './Screenshot.astro';
 
 interface Props {
-  image: ImageMetadata;
+  /** Without a picture the screen is an empty 4:3 placeholder. */
+  image?: ImageMetadata | undefined;
   alt: string;
   /** Rendered width hint for responsive images. */
   sizes: string;
@@ -14,8 +15,8 @@ const { image, alt, sizes } = Astro.props;
 
 <div class="fold">
   <div class="fold-body">
-    <div class="fold-screen" style={{ '--screen-ratio': `${image.width} / ${image.height}` }}>
-      <Screenshot src={image} {alt} {sizes} widths={[720, 1080, 1440, 1800]} />
+    <div class="fold-screen" style={{ '--screen-ratio': image ? `${image.width} / ${image.height}` : '4 / 3' }}>
+      {image && <Screenshot src={image} {alt} {sizes} widths={[720, 1080, 1440, 1800]} />}
       <span class="fold-camera" aria-hidden="true"></span>
     </div>
   </div>
@@ -66,17 +67,6 @@ const { image, alt, sizes } = Astro.props;
     overflow: hidden;
     background: #05060e;
     isolation: isolate;
-  }
-
-  /* The crease: a fine line with a little light on one side and shade on the other. */
-  .fold-screen::after {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 50%;
-    width: 1.6cqi;
-    translate: -50% 0;
-    background: linear-gradient(90deg, transparent, #0000000f 46%, #00000038 50%, #ffffff30 54%, transparent);
-    pointer-events: none;
   }
 
   .fold-screen :global(:is(picture, img)) {

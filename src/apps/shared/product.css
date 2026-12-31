@@ -24,6 +24,8 @@ html:has(.technical) {
   --on-accent: light-dark(#fff, #161719);
   --nav-size: 16px;
   --curve: 18px;
+  /* Width of the unfolded phone; a sign behind it takes its size from this. */
+  --fold: min(100vw - 2 * var(--gutter), max(540px, 98svh), 860px);
   --air: clamp(70px, 8.35vw, 140px);
   --nav-bg: color-mix(in srgb, var(--bg) 90%, transparent);
   --title: clamp(2.5rem, 6.2vw, 6rem);
@@ -111,12 +113,6 @@ html:has(.technical) {
   --start: #0d192b;
   --end: #12253f;
   --ground: linear-gradient(var(--start) var(--header-h), #172f4f);
-}
-
-.product:is(.addsteps, .phrasedot, .tlsdeck) .preview .device {
-  position: relative;
-  width: min(70vw, 310px);
-  margin: auto;
 }
 
 .product.admobdash {

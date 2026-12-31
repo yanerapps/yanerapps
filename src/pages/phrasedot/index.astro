@@ -2,9 +2,9 @@
 import { apps } from '../../apps/registry';
 import Shell from '../../lib/ui/Shell.astro';
 import Product from '../../apps/shared/Product.astro';
+import MainScreen from '../../apps/shared/MainScreen.astro';
 import FeatureStory from '../../apps/shared/FeatureStory.astro';
 import IndexList from '../../apps/shared/IndexList.astro';
-import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
 import listen from '../../apps/phrasedot/assets/listen.webp';
 import study from '../../apps/phrasedot/assets/study.webp';
 import review from '../../apps/phrasedot/assets/review.webp';
@@ -80,9 +80,11 @@ const levels = [6, 12, 9, 24, 37, 15, 9, 18, 45, 64, 52, 78, 49, 32, 17, 8, 6, 1
         <use href="#phrase" x="360" />
         <use href="#phrase" x="720" />
       </svg>
-      <div class="device">
-        <PhoneFrame image={listen} alt="Listen mode with the words hidden, two sentences flagged and the Missed that button." sizes="(min-width: 443px) 310px, 70vw" eager />
-      </div>
+      <MainScreen
+        unfoldedAlt="Phrasedot unfolded."
+        phone={listen}
+        phoneAlt="Listen mode with the words hidden, two sentences flagged and the Missed that button."
+      />
     </div>
     <FeatureStory {chapters} />
     <IndexList title="Four ways to practice the same audio" items={more} />

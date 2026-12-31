@@ -1,6 +1,6 @@
 ---
 import { apps } from '../../apps/registry';
-import PhoneFrame from '../../apps/gps-go/components/PhoneFrame.astro';
+import unfolded from '../../apps/tunedot/assets/main-unfolded.webp';
 import homeLight from '../../apps/tunedot/assets/home-light.webp';
 import homeDark from '../../apps/tunedot/assets/home-dark.webp';
 import playerLight from '../../apps/tunedot/assets/player-light.webp';
@@ -11,6 +11,7 @@ import queueLight from '../../apps/tunedot/assets/queue-light.webp';
 import queueDark from '../../apps/tunedot/assets/queue-dark.webp';
 import Shell from '../../lib/ui/Shell.astro';
 import Product from '../../apps/shared/Product.astro';
+import MainScreen from '../../apps/shared/MainScreen.astro';
 import FeatureStory from '../../apps/shared/FeatureStory.astro';
 import IndexList from '../../apps/shared/IndexList.astro';
 
@@ -91,9 +92,13 @@ const privacy = [
   >
     <div class="record-player" slot="preview">
       <div class="record" aria-hidden="true"></div>
-      <div class="device">
-        <PhoneFrame image={homeLight} dark={homeDark} alt="The last track and a row of saved listening positions on Tunedot Home." sizes="(min-width: 600px) 315px, 68vw" eager />
-      </div>
+      <MainScreen
+        {unfolded}
+        unfoldedAlt="Tunedot unfolded: Home with the last album and saved positions on the left, the player on the right."
+        phone={homeLight}
+        phoneDark={homeDark}
+        phoneAlt="The last track and a row of saved listening positions on Tunedot Home."
+      />
     </div>
     <FeatureStory {chapters} />
     <IndexList title="What you can play" items={more} />
@@ -101,14 +106,16 @@ const privacy = [
 </Shell>
 
 <style>
-  .record-player { width: min(100%, 800px); position: relative; margin: auto; }
-  .device { position: relative; width: min(68vw, 315px); margin: auto; translate: -22%; }
+  .record-player { position: relative; }
+  @media (min-width: 1000px) {
+    .record-player :global(.main-screen) { translate: -5%; }
+  }
   .record {
     position: absolute;
     top: 50%;
-    left: 55%;
-    width: min(94vw, 620px);
-    translate: -42% -50%;
+    left: 50%;
+    width: calc(var(--fold) * .7);
+    translate: 8% -50%;
     aspect-ratio: 1;
     border-radius: 50%;
     box-shadow: inset 0 0 0 2px #ffffff38, 0 18px 32px -18px #0006;
@@ -128,8 +135,8 @@ const privacy = [
     }
   }
   @keyframes spin { to { rotate: 160deg; } }
-  @media (max-width: 600px) {
-    .device { translate: -10%; }
-    .record { top: 39%; translate: -29% -50%; }
+  @media (max-width: 620px) {
+    .record-player :global(.main-screen) { translate: -7%; }
+    .record { top: 39%; left: 55%; width: 94vw; translate: -29% -50%; }
   }
 </style>
