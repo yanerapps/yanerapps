@@ -61,7 +61,7 @@ A small studio that builds native apps per platform and looks after each one unt
 
 - GPS-Go: light/dark app captures in `src/apps/gps-go/assets/screens/` and store-graphic crops in `src/apps/gps-go/assets/showcase/`; Play listing live.
 - PingDeck: light captures from the Galaxy_S26 store screenshot run in `src/apps/pingdeck/assets/screens/` (the latency chart is dark only), cut by `scripts/store-crops.sh`; no dark pairs yet. Play listing live.
-- Paperdot: launcher icon, social preview from the Play feature graphic and phone and tablet captures of the daily log, desk, month view, monthly review, habits and collections in `src/apps/paperdot/assets/`; Play listing live.
+- Paperdot: launcher icon, social preview from the Play feature graphic and phone and unfolded captures of the daily log, phone captures of the month view, monthly review, habits and collections in `src/apps/paperdot/assets/`; Play listing live.
 - Each app's privacy policy is the source for every data claim.
 - No testimonials, reviews, download counts, press or pricing exist. Do not invent them.
 

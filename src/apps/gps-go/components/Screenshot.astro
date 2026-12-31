@@ -10,12 +10,14 @@ interface Props {
   /** Rendered width hint, e.g. "(min-width: 960px) 20rem, 80vw". */
   sizes: string;
   eager?: boolean;
+  /** Widths to encode, for a picture shown larger than a phone. */
+  widths?: number[];
   class?: string;
 }
 
-const { src, dark, alt, sizes, eager = false, class: className } = Astro.props;
+const { src, dark, alt, sizes, eager = false, widths: steps = [360, 540, 720, 1080], class: className } = Astro.props;
 const shots = dark ? [{ image: src, theme: 'shot-light' }, { image: dark, theme: 'shot-dark' }] : [{ image: src, theme: '' }];
-const widths = [...new Set([360, 540, 720, 1080].map((w) => Math.min(w, src.width)))];
+const widths = [...new Set(steps.map((w) => Math.min(w, src.width)))];
 ---
 
 {

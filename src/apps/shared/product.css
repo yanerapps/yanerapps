@@ -451,6 +451,18 @@ html:not(.js) .product .opening {
   position: relative;
   perspective: 1400px;
 }
+/* Lift the unfolded phone so that its upper half stands in the first screen. */
+@media (min-width: 621px) {
+  .product .opening:has(.main-screen) {
+    padding-top: 116px;
+  }
+  .opening:has(.main-screen) .choices {
+    margin-top: 24px;
+  }
+  .product .preview:has(.main-screen) {
+    margin-top: 36px;
+  }
+}
 .product .block {
   position: relative;
   padding-block: var(--air);

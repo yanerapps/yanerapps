@@ -1,17 +1,8 @@
 ---
-import PhoneFrame from './PhoneFrame.astro';
-import map from '../assets/screens/route-running-light.webp';
-import mapDark from '../assets/screens/route-running-dark.webp';
-import teleport from '../assets/screens/teleport-light.webp';
-import teleportDark from '../assets/screens/teleport-dark.webp';
-import steering from '../assets/screens/detour-light.webp';
-import steeringDark from '../assets/screens/detour-dark.webp';
-
-const modes = [
-  { name: 'Route', image: map, dark: mapDark, alt: 'Following the highlighted path on the GPS-Go map.' },
-  { name: 'Teleport', image: teleport, dark: teleportDark, alt: 'GPS-Go simulating a single location on the map.' },
-  { name: 'Detour', image: steering, dark: steeringDark, alt: 'Steering away from a planned route with the joystick.' },
-];
+import MainScreen from '../../shared/MainScreen.astro';
+import unfolded from '../assets/screens/main-unfolded.webp';
+import phone from '../assets/screens/route-running-light.webp';
+import phoneDark from '../assets/screens/route-running-dark.webp';
 ---
 
 <div class="route-stage">
@@ -33,31 +24,14 @@ const modes = [
       </g>
     ))}
   </svg>
-  <div class="switches" role="group" aria-label="GPS-Go screen">
-    {modes.map(({ name }, i) => (
-      <button type="button" aria-pressed={i === 0} aria-controls={'demo-'+i}>{name}</button>
-    ))}
-  </div>
-  {modes.map(({ image, dark, alt },i) => (
-    <div id={'demo-'+i} class="device" hidden={i > 0}>
-      <PhoneFrame {image} {dark} {alt} sizes="(min-width: 480px) 320px, 68vw" eager={i === 0} />
-    </div>
-  ))}
+  <MainScreen
+    {unfolded}
+    unfoldedAlt="GPS-Go unfolded: a map of San Francisco with the floating joystick walking the simulated location at 0.9 mph."
+    {phone}
+    {phoneDark}
+    phoneAlt="GPS-Go’s map following a dashed route around the Champ de Mars in Paris."
+  />
 </div>
-
-<script>
-  const controls = document.querySelectorAll<HTMLButtonElement>('.switches button');
-  controls.forEach((control) => {
-    control.addEventListener('click', () => {
-      controls.forEach((button) => {
-        const active = control === button;
-        button.setAttribute('aria-pressed', String(active));
-        const screen = document.getElementById(button.getAttribute('aria-controls') ?? '');
-        if (screen) screen.hidden = !active;
-      });
-    });
-  });
-</script>
 
 <style>
   .route-stage { position: relative; }
@@ -70,38 +44,11 @@ const modes = [
     color: var(--cta);
     mask-image: radial-gradient(ellipse closest-side, #000 42%, transparent);
   }
-  .device { width: min(68vw, 320px); margin: auto; position: relative; }
-  .switches {
-    position: relative;
-    display: inline-flex;
-    padding: 4px;
-    background: #07151075;
-    border: 1px solid #ffffff26;
-    border-radius: 12px;
-    margin: 0 auto 32px;
-    gap: 3px;
-  }
-  :global(html:not(.js)) .switches { display: none; }
-  button {
-    background: none;
-    font-size: 16px;
-    font-weight: 500;
-    border-radius: 8px;
-    border: none;
-    min-height: 44px;
-    cursor: pointer;
-    padding: 6px 18px;
-    transition: color .2s, background-color .2s;
-  }
-  button:hover { background: #fff2; }
-  button[aria-pressed='true'] { background: #f4ffeb; color: #0c2115; }
-  .switches button:focus-visible { outline: 2px solid #b9ea8e; }
   @media (max-width: 760px) {
     .course { width: 182%; left: -41%; top: 17%; }
-    button { font-size: 15px; padding-inline: 12px; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .device { animation: slide .32s var(--ease); }
+    .route-stage :global(.main-screen) { animation: slide .32s var(--ease); }
     .trail { animation: follow 3.5s ease-out; }
   }
   @keyframes slide {

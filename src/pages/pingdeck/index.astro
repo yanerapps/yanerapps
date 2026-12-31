@@ -3,6 +3,9 @@ import Base from '../../apps/pingdeck/layouts/Base.astro';
 import Features from '../../apps/pingdeck/components/Features.astro';
 import { FREE_HOST_LIMIT, site } from '../../apps/pingdeck/data/site';
 import Product from '../../apps/shared/Product.astro';
+import MainScreen from '../../apps/shared/MainScreen.astro';
+import unfolded from '../../apps/pingdeck/assets/screens/main-unfolded.webp';
+import phone from '../../apps/pingdeck/assets/screens/main-phone.webp';
 import MetricChart from '../../apps/shared/MetricChart.astro';
 
 const plans = [
@@ -36,7 +39,18 @@ const privacy = [
     privacyTitle="Your network data"
     {privacy}
   >
-    <MetricChart slot="preview" metric="latency" />
+    <MainScreen
+      slot="preview"
+      unfolded={unfolded}
+      unfoldedAlt="PingDeck unfolded: a list of sixteen hosts with three unreachable on the left, the latency chart of the selected host on the right."
+      phone={phone}
+      phoneAlt="PingDeck’s host list with two unreachable hosts at the top and latency and packet loss for the others."
+    />
+    <div class="wrap latency"><MetricChart metric="latency" /></div>
     <Features />
   </Product>
 </Base>
+
+<style>
+  .latency { padding-block: var(--air); }
+</style>

@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import FoldFrame from '../gps-go/components/FoldFrame.astro';
+import PhoneFrame from '../gps-go/components/PhoneFrame.astro';
+
+/** The app's main screen: unfolded on wide windows, a normal phone on upright phones. */
+interface Props {
+  unfolded: ImageMetadata;
+  unfoldedAlt: string;
+  phone: ImageMetadata;
+  phoneDark?: ImageMetadata;
+  phoneAlt: string;
+}
+
+const { unfolded, unfoldedAlt, phone, phoneDark, phoneAlt } = Astro.props;
+---
+
+{/* Both pictures stay lazy: a lazy picture inside display: none is never downloaded. */}
+<div class="main-screen">
+  <div class="wide"><FoldFrame image={unfolded} alt={unfoldedAlt} sizes="(min-width: 1000px) 860px, 88vw" /></div>
+  <div class="upright"><PhoneFrame image={phone} {...phoneDark ? { dark: phoneDark } : {}} alt={phoneAlt} sizes="(min-width: 440px) 300px, 68vw" /></div>
+</div>
+
+<style>
+  .main-screen { position: relative; }
+  .wide { display: none; width: min(100%, max(540px, 98svh), 860px); margin: auto; }
+  .upright { width: min(68vw, 300px); margin: auto; }
+  @media (min-width: 621px) {
+    .wide { display: block; }
+    .upright { display: none; }
+  }
+</style>
