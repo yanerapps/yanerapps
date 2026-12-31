@@ -85,7 +85,7 @@ export const pointChapters: readonly Chapter[] = [
       {
         title: 'Address and coordinates',
         body: 'Filled in for you. Save, tag or share the place from the menu.',
-        rect: [5.8, 68.4, 88.3, 12],
+        rect: [5.8, 70.6, 88.3, 10.1],
       },
       {
         title: 'Start mock here',
@@ -96,12 +96,12 @@ export const pointChapters: readonly Chapter[] = [
   },
   {
     id: 'start',
-    mobileCrop: [40, 92],
+    mobileCrop: [40, 90],
     title: 'Mocking starts',
     body: 'The sheet closes and the mocked position takes over. The bar at the bottom shows what is running and stops it.',
     image: runningLight,
     dark: runningDark,
-    alt: 'The map of Paris during a session. The mocked position sits on the Eiffel Tower, a Stopped status sits above a bar with follow, joystick and Stop buttons.',
+    alt: 'The map of Paris during a session. The mocked position sits on the Eiffel Tower, a Mocking · Stationary status sits above a bar with follow, joystick and Stop buttons.',
     hotspots: [
       {
         title: 'Mocked position',
@@ -110,8 +110,8 @@ export const pointChapters: readonly Chapter[] = [
       },
       {
         title: 'Status',
-        body: 'Stopped, running, or off a route, with the current speed.',
-        rect: [40.5, 76.6, 19.5, 3.2],
+        body: 'Stationary, running, or off a route, with the current speed.',
+        rect: [30.7, 76.2, 38.8, 4],
       },
       {
         title: 'Follow and joystick',
@@ -218,7 +218,7 @@ export const routeChapters: readonly Chapter[] = [
   },
   {
     id: 'draw',
-    mobileCrop: [28, 92],
+    mobileCrop: [28, 90],
     title: 'Draw a route',
     body: 'Draw on the map with a finger. Add as many strokes as you like; each one continues from where the last one ended.',
     image: drawLight,
@@ -244,7 +244,7 @@ export const routeChapters: readonly Chapter[] = [
   },
   {
     id: 'run',
-    mobileCrop: [27, 93],
+    mobileCrop: [27, 97],
     title: 'Run it your way',
     body: 'Before you start, choose the pace, and under Advanced settings one-way or round trip, how many laps and what happens at the end. You can change the pace while it runs.',
     image: routeSheetLight,
@@ -271,7 +271,7 @@ export const routeChapters: readonly Chapter[] = [
   },
   {
     id: 'follow',
-    mobileCrop: [25, 85],
+    mobileCrop: [25, 81],
     title: 'Follow it exactly',
     body: 'The position follows the line you drew, not an approximation of it. What you have covered and what is left look different on the map.',
     image: routeRunningLight,

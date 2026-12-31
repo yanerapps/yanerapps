@@ -4,6 +4,7 @@
 # store-kit builds the -PstoreDemo=true app, boots the AVD if needed, sets it up as for the store shots (demo status
 # bar, permissions, the store demo backup) and puts every setting back afterwards.
 # Run store-kit's galaxy-avd-setup.sh on the AVD once first (and again after Wipe Data), so the status bar clears the camera.
+# After an emulator start, wait until Play services has updated itself (seen after about 65 s): the update restarts the app mid-run.
 # Raw PNGs land in scripts/gps-go/captures/guide/ (git-ignored); guide-images.sh turns them into src/apps/gps-go/assets/screens/.
 set -euo pipefail
 
@@ -29,8 +30,8 @@ settings = { "system notification_cooldown_enabled" = "0", "global heads_up_noti
 setup = [
     "shell appops set {package} android:mock_location allow",
     "shell appops set {package} SYSTEM_ALERT_WINDOW allow",
-    # As in app-assets/gps-go/store.toml: no Live Update chip beside the clock. The plain notification left behind
-    # keeps its icon unless GuideScreenshots makes the session's channels silent, as StoreScreenshots does.
+    # As in app-assets/gps-go/store.toml: no Live Update chip beside the clock. The test makes the session's channels
+    # silent (ScreenshotTest.kt), which keeps the icon of the plain notification left behind out too.
     "shell appops set {package} POST_PROMOTED_NOTIFICATIONS deny",
     "shell cmd deviceidle whitelist +{package}",
     "shell appwidget grantbind --package {package} --user 0",

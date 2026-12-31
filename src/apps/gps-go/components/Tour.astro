@@ -349,7 +349,7 @@ const first = chapters[0]?.image;
 
   .crop-window {
     position: relative;
-    height: calc(224.444cqw * var(--crop-height));
+    height: calc(216.667cqw * var(--crop-height));
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -358,10 +358,10 @@ const first = chapters[0]?.image;
 
   .crop-image {
     position: absolute;
-    top: calc(-224.444cqw * var(--crop-top));
+    top: calc(-216.667cqw * var(--crop-top));
     left: 0;
     width: 100%;
-    aspect-ratio: 1080 / 2424;
+    aspect-ratio: 1080 / 2340;
   }
 
   .crop-image :global(picture),
